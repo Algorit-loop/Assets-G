@@ -1,5 +1,6 @@
 .studio.pid
 .studio.log
+.node/
 assets/.trash/
 *.tmp
 .DS_Store

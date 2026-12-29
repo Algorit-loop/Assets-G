@@ -7,8 +7,11 @@ Mỗi asset được tách thành **một thư mục riêng**, tự chứa yêu 
 
 ```text
 .
-├── start.sh                   # Khởi động server nền (bind 0.0.0.0:4173)
-├── stop.sh                    # Dừng server
+├── studio.mjs                 # Script điều khiển đa nền tảng (Windows/Linux/macOS)
+├── start.bat                  # Khởi động server nền trên Windows (ưu tiên .node/ cục bộ)
+├── stop.bat                   # Dừng server trên Windows
+├── start.sh                   # Khởi động server nền trên Linux/macOS (bind 0.0.0.0:4173)
+├── stop.sh                    # Dừng server trên Linux/macOS
 ├── .agents/skills/
 │   ├── frontend-design/       # Skill thiết kế giao diện (clone từ anthropics/skills)
 │   └── game-assets/           # Skill vẽ sprite/pixel art (từ PlayableIntelligence/game-creator)
@@ -30,13 +33,28 @@ Mỗi asset được tách thành **một thư mục riêng**, tự chứa yêu 
 ```
 
 ## Chạy & dừng server
+Trên Windows (tự ưu tiên dùng Node.js cục bộ trong `.node/`, không cần cài global):
+```powershell
+.\start.bat   # Khởi động tại http://localhost:4173 (bind 0.0.0.0:4173)
+.\stop.bat    # Dừng server
+```
+
+Hoặc dùng trực tiếp script đa nền tảng (Windows, Linux, macOS):
+```bash
+node studio.mjs start     # Khởi động tại http://localhost:4173 (bind 0.0.0.0:4173)
+node studio.mjs stop      # Dừng server
+node studio.mjs restart   # Khởi động lại server
+node studio.mjs status    # Kiểm tra trạng thái server
+```
+
+Trên Linux/macOS vẫn có thể dùng script shell cũ:
 ```bash
 ./start.sh    # Khởi động tại http://localhost:4173 (bind 0.0.0.0:4173)
 ./stop.sh     # Dừng server
 ```
-Đổi cổng nếu cần: `PORT=8080 ./start.sh`. Chỉ mở trên máy này: `HOST=127.0.0.1 ./start.sh`.
+Đổi cổng nếu cần: `PORT=8080 node studio.mjs start` (PowerShell: `$env:PORT=8080; .\start.bat`, CMD: `set PORT=8080 && start.bat`). Chỉ mở trên máy này: đặt `HOST=127.0.0.1`.
 
-Sau khi sửa `studio/server.mjs` hoặc `studio/public/presets.js`, chạy lại `./stop.sh && ./start.sh`.
+Sau khi sửa `studio/server.mjs` hoặc `studio/public/presets.js`, chạy lại `.\stop.bat` rồi `.\start.bat` (hoặc `node studio.mjs restart`).
 
 ## Quy trình giao việc cho AI (dùng được với mọi AI)
 1. *(Tùy chọn)* Mở tab **Mẫu tham khảo** để xem 2 chủ đề **Hiệp sĩ** (26 mẫu và 8 mẫu so sánh cách tạo) và **Rồng** (22/26 mẫu, còn chờ 4 ảnh Image Gen). Bấm **Dùng lựa chọn này** để mở form đã chọn sẵn cấu hình.
