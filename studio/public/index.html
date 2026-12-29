@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
@@ -54,13 +54,10 @@
           <div class="examples-prompt">
             <div class="examples-title-row">
               <h2 id="exampleBannerHeading">Mẫu tham khảo</h2>
-              <span class="size-tag">SVG 256×256 · Image Gen 1024×1024</span>
+              <span class="size-tag">SVG 256×256, Image Gen 1024×1024</span>
             </div>
-            <p>
-              <strong>Tên:</strong> <span id="examplePromptTitle"></span>
-              <span class="sep">|</span>
-              <strong>Mô tả:</strong> <span id="examplePromptDesc"></span>
-            </p>
+            <p><strong id="examplePromptTitle"></strong></p>
+            <p id="examplePromptDesc"></p>
           </div>
           <div class="examples-controls">
             <div class="mode-switch" id="exampleModeSwitch"></div>
@@ -81,7 +78,6 @@
               <h2 id="detailTitle"></h2>
               <span class="status-pill" id="detailStatusBadge"></span>
             </div>
-            <p class="sheet-meta" id="detailMeta"></p>
           </div>
           <button type="button" class="close-btn" id="closeDetailBtn" aria-label="Đóng">✕</button>
         </header>
@@ -113,7 +109,7 @@
 
           <!-- Right: Handoff, Brief & Review -->
           <aside class="inspector">
-            <section class="handoff-box">
+            <section class="handoff-box" id="handoffSection">
               <div class="handoff-head">
                 <span class="handoff-label">Giao việc cho AI</span>
                 <code class="file-path" id="detailFilePath"></code>
@@ -138,11 +134,9 @@
               <textarea id="detailPrompt" class="textarea" rows="4"></textarea>
             </section>
 
-            <section class="inspector-section">
-              <div class="section-head">
-                <span>Đánh giá & chỉnh sửa</span>
-                <button type="button" id="approveBtn" class="btn btn-approve btn-sm">Duyệt</button>
-              </div>
+            <section class="inspector-section" id="reviewSection">
+              <div class="section-head"><span>Đánh giá & chỉnh sửa</span></div>
+              <button type="button" id="approveBtn" class="btn btn-approve btn-full">Duyệt</button>
 
               <div class="feedback-list" id="feedbackList"></div>
 
@@ -160,8 +154,8 @@
               </form>
             </section>
 
-            <section class="inspector-section">
-              <button type="button" id="deleteBtn" class="btn btn-delete btn-full">Xóa asset</button>
+            <section class="inspector-section danger-section">
+              <button type="button" id="deleteBtn" class="btn btn-delete btn-sm">Xóa asset</button>
             </section>
           </aside>
         </div>
@@ -177,7 +171,6 @@
               <h2 id="exModalTitle"></h2>
               <span class="fit-badge fit-high hidden" id="exModalScore"></span>
             </div>
-            <p class="sheet-meta" id="exModalMeta"></p>
           </div>
           <button type="button" class="close-btn" id="closeExModalBtn" aria-label="Đóng">✕</button>
         </header>
@@ -268,7 +261,7 @@
             </div>
             <div class="field">
               <label for="newSize">Kích thước</label>
-              <select id="newSize" class="input mono"></select>
+              <select id="newSize" class="input"></select>
             </div>
           </div>
 

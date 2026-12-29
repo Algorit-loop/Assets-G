@@ -74,13 +74,14 @@ const els = {
   closeDetailBtn: document.getElementById('closeDetailBtn'),
   detailTitle: document.getElementById('detailTitle'),
   detailStatusBadge: document.getElementById('detailStatusBadge'),
-  detailMeta: document.getElementById('detailMeta'),
   versionTabs: document.getElementById('versionTabs'),
   cycleBgBtn: document.getElementById('cycleBgBtn'),
   pixelToggleBtn: document.getElementById('pixelToggleBtn'),
   previewStage: document.getElementById('previewStage'),
   previewImg: document.getElementById('previewImg'),
   previewEmpty: document.getElementById('previewEmpty'),
+  handoffSection: document.getElementById('handoffSection'),
+  reviewSection: document.getElementById('reviewSection'),
   detailFilePath: document.getElementById('detailFilePath'),
   copyAiBtn: document.getElementById('copyAiBtn'),
   detailSpecGrid: document.getElementById('detailSpecGrid'),
@@ -96,7 +97,6 @@ const els = {
   closeExModalBtn: document.getElementById('closeExModalBtn'),
   exModalTitle: document.getElementById('exModalTitle'),
   exModalScore: document.getElementById('exModalScore'),
-  exModalMeta: document.getElementById('exModalMeta'),
   exModalSize: document.getElementById('exModalSize'),
   exCycleBgBtn: document.getElementById('exCycleBgBtn'),
   exPixelToggleBtn: document.getElementById('exPixelToggleBtn'),
@@ -340,6 +340,23 @@ async function copyText(text) {
   return ok;
 }
 
+function getAssetIdFromUrl() {
+  const match = window.location.pathname.match(/^\/asset\/([^/]+)$/);
+  if (!match) return null;
+  try {
+    return decodeURIComponent(match[1]);
+  } catch {
+    return null;
+  }
+}
+
+function syncAssetUrl(id, replace = false) {
+  const target = id ? `/asset/${encodeURIComponent(id)}` : '/';
+  if (window.location.pathname === target) return;
+  if (replace) history.replaceState({ assetId: id || null }, '', target);
+  else history.pushState({ assetId: id || null }, '', target);
+}
+
 async function loadAssets() {
   const res = await fetch('/api/assets', { cache: 'no-store' });
   if (!res.ok) throw new Error('Không tải được danh sách asset');
@@ -412,6 +429,7 @@ function renderTabs() {
       state.activeTab = btn.dataset.tab;
       renderTabs();
       renderCurrentView();
+      window.scrollTo(0, 0);
     });
   });
 }
@@ -466,37 +484,37 @@ function renderGrid() {
       const latest = getLatestVersion(asset);
       const st = STATUS_META[asset.status] || STATUS_META.idea;
       const thumb = latest
-        ? `<img src="${escapeHtml(latest.url)}?t=${encodeURIComponent(asset.updatedAt || '')}" alt="${escapeHtml(asset.title)}" />`
-        : `<div class="artwork-placeholder">Chưa có bản vẽ<code>${escapeHtml(asset.specPath)}</code></div>`;
+        ? `<img src="${escapeHtml(latest.url)}?t=${encodeURIComponent(asset.updatedAt || '')}" alt="${escapeHtml(asset.title)}" class="${asset.style === 'pixel-16bit' ? 'pixelated' : ''}" />`
+        : `<div class="artwork-placeholder">Chưa có bản vẽ</div>`;
 
-      const catShort = categoryDisplay(asset.category).split(' (')[0];
-      const stShort = asset.style ? styleShort(asset.style) : '';
+      // Thẻ hẹp nên chỉ lấy phần đầu của nhãn, ví dụ "Sprite / Nhân vật game" thành "Sprite"
+      const catShort = categoryDisplay(asset.category).split(/ [(/]/)[0];
+      const stShort = asset.style ? styleShort(asset.style).split(' / ')[0] : '';
       return `
-        <button type="button" class="artwork-tile" data-id="${escapeHtml(asset.id)}">
+        <a href="/asset/${encodeURIComponent(asset.id)}" class="artwork-tile" data-id="${escapeHtml(asset.id)}">
           <div class="artwork-frame">${thumb}</div>
           <div class="artwork-caption">
             <div class="artwork-row">
               <span class="artwork-name">${escapeHtml(asset.title)}</span>
-              <span class="artwork-ver">${latest ? escapeHtml(latest.version) : '—'}</span>
-            </div>
-            <div class="meta-tags">
-              <span class="meta-tag">${escapeHtml(catShort)}</span>
-              ${stShort ? `<span class="meta-tag">${escapeHtml(stShort)}</span>` : ''}
-              <span class="meta-tag meta-tag-mono">${escapeHtml(asset.size || '256x256')}</span>
-            </div>
-            <div class="artwork-sub">
-              <span>${escapeHtml(METHOD_LABELS[asset.method] || asset.method)}</span>
               <span class="status-pill ${st.cls}">${st.label}</span>
             </div>
+            <div class="artwork-row artwork-sub">
+              <span class="artwork-kind">${escapeHtml([catShort, stShort].filter(Boolean).join(', '))}</span>
+              <span class="artwork-ver">${escapeHtml([asset.size, latest?.version].filter(Boolean).join(', '))}</span>
+            </div>
           </div>
-        </button>
+        </a>
       `;
     })
     .join('');
   els.assetGrid.innerHTML = errorCards + tiles;
 
   els.assetGrid.querySelectorAll('.artwork-tile').forEach((tile) => {
-    tile.addEventListener('click', () => openDetail(tile.dataset.id));
+    tile.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      openDetail(tile.dataset.id);
+    });
   });
 }
 
@@ -540,7 +558,7 @@ function renderExamples() {
     });
   });
 
-  els.exampleBannerHeading.textContent = `Mẫu tham khảo — Chủ đề ${theme.label}`;
+  els.exampleBannerHeading.textContent = `Mẫu chủ đề ${theme.label}`;
   els.examplePromptTitle.textContent = theme.title;
   els.examplePromptDesc.textContent = theme.description;
 
@@ -649,18 +667,13 @@ function renderExamples() {
             <span class="artwork-name">${escapeHtml(heading)}</span>
             ${rightBadge}
           </div>
-          <div class="meta-tags">
-            <span class="meta-tag">${escapeHtml(catShort)}</span>
-            <span class="meta-tag">${escapeHtml(styleShort(item.style))}</span>
-            <span class="meta-tag meta-tag-mono">${escapeHtml(theme.size)}</span>
-          </div>
           <span class="example-method">${escapeHtml(METHOD_LABELS[item.method] || item.method)}</span>
           <p class="example-note">${escapeHtml(item.note)}</p>
           <div class="example-actions">
             <button type="button" class="btn btn-ghost btn-sm view-example-btn" data-id="${escapeHtml(item.id)}" ${item.file ? '' : 'disabled'}>
               Xem
             </button>
-            <button type="button" class="btn btn-primary btn-sm use-preset-btn" data-id="${escapeHtml(item.id)}">
+            <button type="button" class="btn btn-soft btn-sm use-preset-btn" data-id="${escapeHtml(item.id)}">
               Dùng lựa chọn này
             </button>
           </div>
@@ -696,7 +709,7 @@ function specGridHtml(item, size) {
     <dt>Loại</dt><dd>${escapeHtml(categoryDisplay(item.category))}</dd>
     <dt>Phong cách</dt><dd>${escapeHtml(styleDisplay(item.style) || '—')}</dd>
     <dt>Cách tạo</dt><dd>${escapeHtml(METHOD_LABELS[item.method] || item.method)}</dd>
-    <dt>Kích thước</dt><dd class="mono">${escapeHtml(size)}</dd>
+    <dt>Kích thước</dt><dd>${escapeHtml(size)}</dd>
   `;
 }
 
@@ -709,7 +722,6 @@ function openExampleModal(item) {
 
   const catShort = categoryDisplay(item.category).split(' (')[0];
   els.exModalTitle.textContent = `${catShort} × ${styleShort(item.style)}`;
-  els.exModalMeta.textContent = `${METHOD_LABELS[item.method] || item.method} / ${theme.size}`;
   els.exModalSize.textContent = theme.size;
 
   if (typeof item.score === 'number') {
@@ -740,9 +752,9 @@ function closeExampleModal() {
   els.exampleModal.classList.add('hidden');
 }
 
-function openDetail(id) {
+function openDetail(id, { updateUrl = true } = {}) {
   const asset = state.assets.find((a) => a.id === id);
-  if (!asset) return;
+  if (!asset) return false;
   state.activeId = id;
   const latest = getLatestVersion(asset);
   state.activeVersion = latest ? latest.version : null;
@@ -752,18 +764,22 @@ function openDetail(id) {
   els.detailPrompt.value = state.originalPrompt = asset.prompt || '';
   renderDetail(asset);
   els.detailModal.classList.remove('hidden');
+  if (updateUrl) syncAssetUrl(id);
+  return true;
 }
 
-function closeDetail(force = false) {
+function closeDetail(force = false, { updateUrl = true } = {}) {
   if (!force && state.activeId && els.detailPrompt.value !== state.originalPrompt) {
     if (!window.confirm('Mô tả yêu cầu có thay đổi chưa lưu. Đóng và bỏ thay đổi?')) {
-      return;
+      return false;
     }
   }
   state.activeId = null;
   state.zoomed = false;
   applyStageZoom(els.previewStage, els.previewImg, false);
   els.detailModal.classList.add('hidden');
+  if (updateUrl) syncAssetUrl(null);
+  return true;
 }
 
 function renderDetail(asset) {
@@ -772,13 +788,16 @@ function renderDetail(asset) {
   els.detailStatusBadge.textContent = st.label;
   els.detailStatusBadge.className = `status-pill ${st.cls}`;
 
-  const metaParts = [
-    categoryDisplay(asset.category),
-    METHOD_LABELS[asset.method] || asset.method,
-    asset.size,
-    asset.style ? styleShort(asset.style) : null,
-  ].filter(Boolean);
-  els.detailMeta.textContent = metaParts.join(' / ');
+  // Việc cần làm tiếp nằm trên cùng: đã có bản để xem thì đánh giá trước, còn lại thì giao AI trước.
+  // Chỉ đổi chỗ khi cần, để không mất con trỏ đang gõ lúc trang tự tải lại.
+  const reviewFirst = asset.status === 'review' || asset.status === 'approved';
+  const [first, second] = reviewFirst
+    ? [els.reviewSection, els.handoffSection]
+    : [els.handoffSection, els.reviewSection];
+  if (first.parentElement.firstElementChild !== first) first.parentElement.prepend(first);
+  if (first.nextElementSibling !== second) first.after(second);
+  els.copyAiBtn.classList.toggle('btn-primary', !reviewFirst);
+  els.copyAiBtn.classList.toggle('btn-ghost', reviewFirst);
 
   els.detailFilePath.textContent = asset.specPath;
   els.detailSpecGrid.innerHTML = specGridHtml(asset, asset.size);
@@ -833,7 +852,7 @@ function renderDetail(asset) {
         .map(
           (item) => `
           <div class="feedback-item">
-            <div class="feedback-meta">${item.version ? `${escapeHtml(item.version)} • ` : ''}${formatTime(item.createdAt)}</div>
+            <div class="feedback-meta">${item.version ? `${escapeHtml(item.version)}, ` : ''}${formatTime(item.createdAt)}</div>
             <div>${escapeHtml(item.comment)}</div>
           </div>
         `
@@ -845,7 +864,7 @@ function renderDetail(asset) {
 // Events
 els.searchInput.addEventListener('input', renderGrid);
 
-els.closeDetailBtn.addEventListener('click', closeDetail);
+els.closeDetailBtn.addEventListener('click', () => closeDetail());
 els.detailModal.addEventListener('click', (e) => {
   if (e.target === els.detailModal) closeDetail();
 });
@@ -1157,13 +1176,35 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
+window.addEventListener('popstate', () => {
+  const id = getAssetIdFromUrl();
+  if (id) {
+    if (!openDetail(id, { updateUrl: false })) {
+      syncAssetUrl(null, true);
+      showToast('Không tìm thấy asset trong đường dẫn');
+    }
+  } else if (state.activeId) {
+    if (!closeDetail(false, { updateUrl: false })) {
+      syncAssetUrl(state.activeId, true);
+    }
+  }
+});
+
 // Initialize dropdown options
 populateSelect(els.newCategory, CATEGORIES, 'icon');
 populateSelect(els.newMethod, METHODS, 'code-svg');
 populateSelect(els.newSize, SIZES, '256x256');
 renderRankedStyleDropdown(true);
 
-loadAssets().catch((err) => {
-  console.error(err);
-  showToast('Không kết nối được tới server');
-});
+loadAssets()
+  .then(() => {
+    const initialId = getAssetIdFromUrl();
+    if (initialId && !openDetail(initialId, { updateUrl: false })) {
+      syncAssetUrl(null, true);
+      showToast('Không tìm thấy asset trong đường dẫn');
+    }
+  })
+  .catch((err) => {
+    console.error(err);
+    showToast('Không kết nối được tới server');
+  });

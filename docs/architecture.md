@@ -42,6 +42,7 @@ Test tự chạy server riêng ở cổng trống với thư mục tạm, không
 
 ## Hành vi giao diện cần giữ
 
+- **Đường dẫn theo asset:** bấm vào một asset sẽ đổi URL sang `/asset/<id>` (hỗ trợ Back/Forward, mở trực tiếp bằng link hoặc mở tab mới); đóng cửa sổ sẽ đưa URL về `/`.
 - **Mô tả đang gõ dở** được giữ khi trang tự tải lại. "Copy lệnh giao AI" và "Yêu cầu sửa" tự lưu mô tả trước; lưu lỗi thì dừng lại. Đóng cửa sổ khi chưa lưu sẽ hỏi xác nhận trước khi bỏ thay đổi.
 - **Phiên bản:** đang xem bản mới nhất thì tự chuyển sang bản mới hơn. Đang xem bản cũ thì giữ nguyên.
 - **Ghi chú sửa** được gắn với bản đang xem lúc bấm gửi.
@@ -49,4 +50,5 @@ Test tự chạy server riêng ở cổng trống với thư mục tạm, không
 - **Lệnh giao AI** chỉ kèm ghi chú gần nhất khi asset chưa ở trạng thái chờ duyệt hoặc đã duyệt.
 - **Copy lỗi** không làm dừng việc tạo yêu cầu hay gửi ghi chú; trang báo để người dùng bấm copy lại.
 - **`asset.json` hỏng** hiện thành thẻ lỗi ở mọi tab trạng thái.
+- **Thứ tự trong chi tiết asset:** chờ duyệt hoặc đã duyệt thì phần đánh giá nằm trên; các trạng thái khác thì phần giao việc cho AI nằm trên.
 - **Thông số lựa chọn** (Loại, Phong cách, Cách tạo, Kích thước) hiện ở cả chi tiết asset và cửa sổ xem mẫu, dùng chung hàm `specGridHtml`.
