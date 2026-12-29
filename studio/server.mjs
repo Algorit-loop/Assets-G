@@ -463,7 +463,7 @@ const server = http.createServer(async (req, res) => {
       });
     }
 
-    if (pathname === '/' || pathname === '/index.html') {
+    if (pathname === '/' || pathname === '/index.html' || /^\/asset\/[^/]+$/.test(pathname)) {
       return serveStatic(res, PUBLIC_DIR, 'index.html');
     }
 

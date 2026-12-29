@@ -161,3 +161,9 @@ test('chặn request khác nguồn', async () => {
   const res = await api('POST', '/api/assets', { title: 'x' }, { Origin: 'http://evil.example' });
   assert.equal(res.status, 403);
 });
+
+test('truy cập trực tiếp /asset/<id> trả về trang index.html', async () => {
+  const res = await fetch(`${base}/asset/gold-coin`);
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('content-type') || '', /text\/html/);
+});
