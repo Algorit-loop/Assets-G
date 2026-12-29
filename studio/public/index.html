@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2D Asset Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-inner">
+        <div class="title-block">
+          <h1>2D Asset Studio</h1>
+          <span class="workspace-path" id="workspacePath">assets/</span>
+        </div>
+
+        <div class="header-controls">
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Tìm asset..."
+            aria-label="Tìm asset"
+          />
+          <button type="button" id="newAssetBtn" class="btn btn-primary">+ Yêu cầu mới</button>
+        </div>
+      </div>
+
+      <nav class="status-tabs" id="statusTabs" aria-label="Lọc theo trạng thái"></nav>
+    </header>
+
+    <main class="main">
+      <!-- Assets view -->
+      <section id="assetsView">
+        <div class="contact-sheet" id="assetGrid"></div>
+
+        <div class="empty-state hidden" id="emptyState">
+          <p>Chưa có asset nào trong mục này.</p>
+          <button type="button" id="emptyNewBtn" class="btn btn-primary">+ Tạo yêu cầu đầu tiên</button>
+        </div>
+      </section>
+
+      <!-- Example Comparison Gallery view -->
+      <section id="examplesView" class="hidden">
+        <div class="theme-subtabs" id="exampleThemeTabs" role="tablist" aria-label="Chủ đề mẫu tham khảo"></div>
+
+        <div class="examples-banner">
+          <div class="examples-prompt">
+            <div class="examples-title-row">
+              <h2 id="exampleBannerHeading">Mẫu tham khảo</h2>
+              <span class="size-tag">SVG 256×256 · Image Gen 1024×1024</span>
+            </div>
+            <p>
+              <strong>Tên:</strong> <span id="examplePromptTitle"></span>
+              <span class="sep">|</span>
+              <strong>Mô tả:</strong> <span id="examplePromptDesc"></span>
+            </p>
+          </div>
+          <div class="examples-controls">
+            <div class="mode-switch" id="exampleModeSwitch"></div>
+            <div class="method-pills" id="exampleMethodFilter"></div>
+          </div>
+        </div>
+
+        <div class="contact-sheet" id="examplesGrid"></div>
+      </section>
+    </main>
+
+    <!-- Inspection Sheet Modal -->
+    <div class="backdrop hidden" id="detailModal">
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+        <header class="sheet-header">
+          <div>
+            <div class="sheet-title-row">
+              <h2 id="detailTitle"></h2>
+              <span class="status-pill" id="detailStatusBadge"></span>
+            </div>
+            <p class="sheet-meta" id="detailMeta"></p>
+          </div>
+          <button type="button" class="close-btn" id="closeDetailBtn" aria-label="Đóng">✕</button>
+        </header>
+
+        <div class="sheet-body">
+          <!-- Left: Light-Table Preview -->
+          <div class="light-table">
+            <div class="light-table-bar">
+              <div class="version-tabs" id="versionTabs"></div>
+              <div class="preview-tools">
+                <button type="button" id="cycleBgBtn" class="btn btn-ghost btn-sm" title="Đổi nền kiểm tra alpha">
+                  Nền: Caro
+                </button>
+                <button type="button" id="pixelToggleBtn" class="btn btn-ghost btn-sm" aria-pressed="false">
+                  Pixel
+                </button>
+              </div>
+            </div>
+
+            <div class="stage bg-checker" id="previewStage" title="Bấm vào ảnh để phóng to 2×">
+              <img id="previewImg" alt="" />
+              <div id="previewEmpty" class="stage-empty hidden">
+                <p>Chưa có bản vẽ cho yêu cầu này.</p>
+                <span>Bấm "Copy lệnh giao AI" bên phải rồi dán vào khung chat.</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right: Handoff, Brief & Review -->
+          <aside class="inspector">
+            <section class="handoff-box">
+              <div class="handoff-head">
+                <span class="handoff-label">Giao việc cho AI</span>
+                <code class="file-path" id="detailFilePath"></code>
+              </div>
+              <button type="button" id="copyAiBtn" class="btn btn-primary btn-full">
+                Copy lệnh giao AI
+              </button>
+            </section>
+
+            <section class="inspector-section">
+              <div class="section-head"><span>Thông số lựa chọn</span></div>
+              <dl class="spec-grid" id="detailSpecGrid"></dl>
+            </section>
+
+            <section class="inspector-section">
+              <div class="section-head">
+                <label for="detailPrompt">Mô tả yêu cầu</label>
+                <button type="button" id="savePromptBtn" class="btn btn-ghost btn-sm hidden">
+                  Lưu thay đổi
+                </button>
+              </div>
+              <textarea id="detailPrompt" class="textarea" rows="4"></textarea>
+            </section>
+
+            <section class="inspector-section">
+              <div class="section-head">
+                <span>Đánh giá & chỉnh sửa</span>
+                <button type="button" id="approveBtn" class="btn btn-approve btn-sm">Duyệt</button>
+              </div>
+
+              <div class="feedback-list" id="feedbackList"></div>
+
+              <form id="revisionForm" class="revision-form">
+                <textarea
+                  id="feedbackInput"
+                  class="textarea"
+                  rows="2"
+                  placeholder="Ghi chú cần AI chỉnh sửa ở bản tiếp theo..."
+                  required
+                ></textarea>
+                <button type="submit" class="btn btn-revision btn-full">
+                  Yêu cầu sửa & Copy lệnh cho AI
+                </button>
+              </form>
+            </section>
+
+            <section class="inspector-section">
+              <button type="button" id="deleteBtn" class="btn btn-delete btn-full">Xóa asset</button>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <!-- Example Preview Modal (Light-Table) -->
+    <div class="backdrop hidden" id="exampleModal">
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="exModalTitle">
+        <header class="sheet-header">
+          <div>
+            <div class="sheet-title-row">
+              <h2 id="exModalTitle"></h2>
+              <span class="fit-badge fit-high hidden" id="exModalScore"></span>
+            </div>
+            <p class="sheet-meta" id="exModalMeta"></p>
+          </div>
+          <button type="button" class="close-btn" id="closeExModalBtn" aria-label="Đóng">✕</button>
+        </header>
+
+        <div class="sheet-body">
+          <div class="light-table">
+            <div class="light-table-bar">
+              <span class="artwork-ver" id="exModalSize">256×256</span>
+              <div class="preview-tools">
+                <button type="button" id="exCycleBgBtn" class="btn btn-ghost btn-sm" title="Đổi nền kiểm tra alpha">
+                  Nền: Caro
+                </button>
+                <button type="button" id="exPixelToggleBtn" class="btn btn-ghost btn-sm" aria-pressed="false">
+                  Pixel
+                </button>
+              </div>
+            </div>
+
+            <div class="stage bg-checker" id="exPreviewStage" title="Bấm vào ảnh để phóng to 2×">
+              <img id="exPreviewImg" alt="" />
+            </div>
+
+            <p class="version-caption" id="exModalNote"></p>
+          </div>
+
+          <aside class="inspector">
+            <section class="inspector-section">
+              <div class="section-head"><span>Thông số lựa chọn</span></div>
+              <dl class="spec-grid" id="exSpecGrid"></dl>
+            </section>
+
+            <section class="inspector-section">
+              <div class="section-head"><span>Prompt mẫu dùng chung</span></div>
+              <div class="prompt-readonly" id="exPromptBox"></div>
+            </section>
+
+            <button type="button" id="exUsePresetBtn" class="btn btn-primary btn-full">
+              Dùng lựa chọn này để tạo yêu cầu
+            </button>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <!-- New Request Modal -->
+    <div class="backdrop hidden" id="newModal">
+      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="newModalTitle">
+        <header class="dialog-header">
+          <h2 id="newModalTitle">Tạo yêu cầu asset mới</h2>
+          <button type="button" class="close-btn" id="closeNewBtn" aria-label="Đóng">✕</button>
+        </header>
+
+        <form id="newAssetForm" class="dialog-form">
+          <div class="field">
+            <label for="newTitle">Tên asset</label>
+            <input id="newTitle" class="input" required placeholder="Ví dụ: Khiên gỗ hiệp sĩ" />
+          </div>
+
+          <div class="field">
+            <label for="newCategory">1. Chọn loại asset</label>
+            <select id="newCategory" class="input"></select>
+          </div>
+
+          <div class="field">
+            <label for="styleTrigger">2. Chọn phong cách (sắp xếp theo độ phù hợp với loại)</label>
+            <div class="ranked-select" id="styleDropdown">
+              <button
+                type="button"
+                class="input ranked-trigger"
+                id="styleTrigger"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+              >
+                <span class="ranked-trigger-label" id="styleTriggerLabel"></span>
+                <span class="ranked-trigger-right">
+                  <span class="fit-badge" id="styleTriggerScore"></span>
+                  <span class="chevron" aria-hidden="true">▾</span>
+                </span>
+              </button>
+              <ul class="ranked-menu hidden" id="styleMenu" role="listbox"></ul>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="newMethod">Cách tạo ưu tiên</label>
+              <select id="newMethod" class="input"></select>
+            </div>
+            <div class="field">
+              <label for="newSize">Kích thước</label>
+              <select id="newSize" class="input mono"></select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="newPrompt">Mô tả chi tiết</label>
+            <textarea
+              id="newPrompt"
+              class="textarea"
+              rows="4"
+              required
+              placeholder="Màu sắc, bố cục, độ dày viền, góc nhìn, nền trong suốt..."
+            ></textarea>
+          </div>
+
+          <footer class="dialog-footer">
+            <button type="button" id="cancelNewBtn" class="btn btn-ghost">Hủy</button>
+            <button type="submit" class="btn btn-primary">Tạo & Copy lệnh giao AI</button>
+          </footer>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

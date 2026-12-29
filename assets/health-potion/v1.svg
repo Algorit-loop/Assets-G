@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E2F1FF" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#90B4D4" stop-opacity="0.55" />
+    </linearGradient>
+    <linearGradient id="liquid" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF5E7E" />
+      <stop offset="60%" stop-color="#E11D48" />
+      <stop offset="100%" stop-color="#9F1239" />
+    </linearGradient>
+    <linearGradient id="cork" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C8935B" />
+      <stop offset="100%" stop-color="#8A572A" />
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000000" flood-opacity="0.32" />
+    </filter>
+  </defs>
+
+  <g filter="url(#shadow)">
+    <!-- Cork -->
+    <rect x="104" y="28" width="48" height="28" rx="6" fill="url(#cork)" stroke="#4A2C13" stroke-width="6" />
+    <!-- Neck -->
+    <rect x="102" y="54" width="52" height="36" rx="8" fill="url(#glass)" stroke="#243044" stroke-width="6" />
+    <!-- Body -->
+    <circle cx="128" cy="154" r="70" fill="url(#glass)" stroke="#243044" stroke-width="7" />
+    <!-- Liquid inside -->
+    <path
+      d="M66 150 Q98 138 128 152 Q158 166 190 150 A62 62 0 1 1 66 150 Z"
+      fill="url(#liquid)"
+    />
+    <!-- Liquid top highlight -->
+    <path
+      d="M74 150 Q100 140 128 152 Q154 162 182 150"
+      fill="none"
+      stroke="#FFB3C1"
+      stroke-width="5"
+      stroke-linecap="round"
+      opacity="0.8"
+    />
+    <!-- Glass specular -->
+    <path
+      d="M84 134 C86 112, 100 100, 114 96"
+      fill="none"
+      stroke="#FFFFFF"
+      stroke-width="8"
+      stroke-linecap="round"
+      opacity="0.7"
+    />
+    <circle cx="106" cy="176" r="7" fill="#FFC2D1" opacity="0.65" />
+    <circle cx="148" cy="186" r="5" fill="#FFC2D1" opacity="0.55" />
+    <!-- Rim -->
+    <rect x="94" y="50" width="68" height="14" rx="7" fill="#CBD5E1" stroke="#243044" stroke-width="5" />
+  </g>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Flat Minimal Knight: clean geometric shapes, no outlines, no gradients -->
+  <!-- Cape -->
+  <path d="M84 106 L58 214 L198 214 L172 106 Z" fill="#1D4ED8"/>
+  <path d="M98 106 L84 214 L172 214 L158 106 Z" fill="#2563EB"/>
+
+  <!-- Legs -->
+  <rect x="104" y="182" width="20" height="44" rx="6" fill="#64748B"/>
+  <rect x="132" y="182" width="20" height="44" rx="6" fill="#475569"/>
+  <rect x="100" y="216" width="26" height="12" rx="6" fill="#334155"/>
+  <rect x="130" y="216" width="26" height="12" rx="6" fill="#1E293B"/>
+
+  <!-- Torso -->
+  <rect x="92" y="108" width="72" height="78" rx="14" fill="#CBD5E1"/>
+  <rect x="92" y="154" width="72" height="12" fill="#92400E"/>
+  <rect x="120" y="152" width="16" height="16" rx="3" fill="#F59E0B"/>
+  <path d="M128 112 L140 124 L128 148 L116 124 Z" fill="#1D4ED8"/>
+
+  <!-- Pauldrons -->
+  <circle cx="88" cy="118" r="20" fill="#94A3B8"/>
+  <circle cx="168" cy="118" r="20" fill="#94A3B8"/>
+
+  <!-- Sword (Right Hand) -->
+  <rect x="184" y="56" width="12" height="84" rx="6" fill="#E2E8F0"/>
+  <path d="M190 42 L196 58 L184 58 Z" fill="#CBD5E1"/>
+  <rect x="172" y="136" width="36" height="8" rx="4" fill="#F59E0B"/>
+  <rect x="186" y="144" width="8" height="22" rx="3" fill="#78350F"/>
+  <circle cx="190" cy="168" r="6" fill="#F59E0B"/>
+
+  <!-- Shield (Left Hand) -->
+  <path d="M46 126 L98 126 L98 164 C98 186 72 204 72 204 C72 204 46 186 46 164 Z" fill="#1E40AF"/>
+  <path d="M54 134 L90 134 L90 162 C90 178 72 192 72 192 C72 192 54 178 54 162 Z" fill="#E2E8F0"/>
+  <path d="M72 140 L72 184 M60 156 L84 156" stroke="#F59E0B" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Plume -->
+  <path d="M128 32 C152 24 168 38 162 56 C148 52 136 52 128 56 Z" fill="#DC2626"/>
+
+  <!-- Helmet -->
+  <rect x="96" y="48" width="64" height="62" rx="26" fill="#E2E8F0"/>
+  <rect x="102" y="74" width="52" height="16" rx="8" fill="#1E293B"/>
+  <rect x="112" y="79" width="12" height="5" rx="2.5" fill="#93C5FD"/>
+  <rect x="132" y="79" width="12" height="5" rx="2.5" fill="#93C5FD"/>
+  <rect x="123" y="48" width="10" height="22" rx="4" fill="#94A3B8"/>
+</svg>

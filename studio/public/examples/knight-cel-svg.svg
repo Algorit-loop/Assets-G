@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Cel-Shaded 2D Game Knight: bold outlines, crisp 2-tone shading -->
+  <g stroke="#1E2433" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Cape -->
+    <path d="M84 102 C56 130 46 184 52 218 L204 218 C206 182 194 128 172 102 Z" fill="#1D4ED8"/>
+    <path d="M90 108 C72 138 66 178 72 214 L126 214 L120 108 Z" fill="#2563EB" stroke="none"/>
+
+    <!-- Sword behind right shoulder -->
+    <path d="M188 38 L202 60 L198 134 L180 134 L178 60 Z" fill="#E2E8F0"/>
+    <path d="M188 38 L190 134 L180 134 L178 60 Z" fill="#FFFFFF" stroke="none"/>
+    <rect x="166" y="132" width="46" height="12" rx="5" fill="#F59E0B"/>
+    <rect x="183" y="144" width="12" height="24" rx="3" fill="#92400E"/>
+    <circle cx="189" cy="172" r="8" fill="#F59E0B"/>
+
+    <!-- Legs -->
+    <rect x="98" y="176" width="26" height="44" rx="6" fill="#94A3B8"/>
+    <rect x="132" y="176" width="26" height="44" rx="6" fill="#64748B"/>
+    <path d="M92 214 L126 214 C128 226 122 232 108 232 L92 232 C88 232 88 218 92 214 Z" fill="#475569"/>
+    <path d="M130 214 L164 214 C168 218 168 232 164 232 L148 232 C134 232 128 226 130 214 Z" fill="#334155"/>
+
+    <!-- Torso -->
+    <path d="M88 106 L168 106 L160 182 L96 182 Z" fill="#CBD5E1"/>
+    <path d="M94 112 L130 112 L126 176 L101 176 Z" fill="#F1F5F9" stroke="none"/>
+    <path d="M112 110 L144 110 L128 152 Z" fill="#2563EB"/>
+    <rect x="93" y="154" width="70" height="14" rx="4" fill="#92400E"/>
+    <rect x="118" y="151" width="20" height="20" rx="4" fill="#FBBF24"/>
+
+    <!-- Pauldrons -->
+    <path d="M62 122 C62 100 84 96 98 106 L96 136 L68 136 Z" fill="#CBD5E1"/>
+    <path d="M194 122 C194 100 172 96 158 106 L160 136 L188 136 Z" fill="#94A3B8"/>
+
+    <!-- Shield -->
+    <path d="M40 120 L102 120 L102 166 C102 190 71 210 71 210 C71 210 40 190 40 166 Z" fill="#FBBF24"/>
+    <path d="M49 129 L93 129 L93 163 C93 181 71 198 71 198 C71 198 49 181 49 163 Z" fill="#1D4ED8"/>
+    <path d="M71 135 L71 188 M56 154 L86 154" stroke="#FDE68A" stroke-width="7"/>
+
+    <!-- Plume -->
+    <path d="M126 36 C150 18 180 28 176 58 C162 48 144 48 128 56 Z" fill="#EF4444"/>
+    <path d="M132 34 C150 24 166 28 170 44 C156 38 142 38 132 46 Z" fill="#FCA5A5" stroke="none"/>
+
+    <!-- Helmet -->
+    <path d="M90 88 C90 50 108 38 128 38 C148 38 166 50 166 88 L160 112 C142 122 114 122 96 112 Z" fill="#E2E8F0"/>
+    <path d="M98 84 C98 56 112 45 128 45 L128 112 C114 112 103 108 98 102 Z" fill="#FFFFFF" stroke="none" opacity="0.65"/>
+    <path d="M96 74 L160 74 L156 96 C142 104 114 104 100 96 Z" fill="#1E293B"/>
+    <path d="M108 82 L122 86 M148 82 L134 86" stroke="#38BDF8" stroke-width="5"/>
+    <path d="M128 38 L128 72" stroke="#64748B" stroke-width="5"/>
+  </g>
+</svg>

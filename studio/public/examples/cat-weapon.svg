@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Weapon / Equipment: Knight Longsword & Heater Shield -->
+  <defs>
+    <linearGradient id="bladeL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <linearGradient id="bladeR" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#94A3B8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="hiltGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="55%" stop-color="#EAB308"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Diagonal Knight Longsword -->
+  <g stroke="#1E2433" stroke-width="5" stroke-linejoin="round">
+    <path d="M214 30 L204 72 L106 170 L86 150 L184 52 Z" fill="url(#bladeL)"/>
+    <path d="M214 30 L204 72 L106 170 L96 160 L214 30 Z" fill="url(#bladeR)" stroke="none"/>
+    <line x1="206" y1="38" x2="96" y2="148" stroke="#475569" stroke-width="2.5"/>
+    <!-- Crossguard -->
+    <path d="M62 126 L130 194 L118 206 L50 138 Z" fill="url(#hiltGold)"/>
+    <!-- Grip -->
+    <path d="M78 166 L90 178 L54 214 L42 202 Z" fill="#1E3A8A"/>
+    <!-- Pommel -->
+    <circle cx="42" cy="214" r="12" fill="url(#hiltGold)"/>
+  </g>
+
+  <!-- Overlapping Heater Shield (bottom-right) -->
+  <g stroke="#1E2433" stroke-width="5" stroke-linejoin="round">
+    <path d="M126 112 L214 112 L214 166 C214 198 170 226 170 226 C170 226 126 198 126 166 Z" fill="url(#hiltGold)"/>
+    <path d="M137 123 L203 123 L203 163 C203 188 170 212 170 212 C170 212 137 188 137 163 Z" fill="#1D4ED8"/>
+    <path d="M170 128 L170 202 M146 156 L194 156" stroke="#FEF08A" stroke-width="8" stroke-linecap="round"/>
+  </g>
+</svg>

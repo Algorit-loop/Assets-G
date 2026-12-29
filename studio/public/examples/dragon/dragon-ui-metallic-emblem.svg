@@ -1,0 +1,359 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <!-- Metallic Gold Gradients -->
+    <linearGradient id="goldFrame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF08A" />
+      <stop offset="28%" stop-color="#F59E0B" />
+      <stop offset="62%" stop-color="#D97706" />
+      <stop offset="100%" stop-color="#78350F" />
+    </linearGradient>
+    <linearGradient id="goldVertical" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FEF08A" />
+      <stop offset="35%" stop-color="#FBBF24" />
+      <stop offset="70%" stop-color="#D97706" />
+      <stop offset="100%" stop-color="#78350F" />
+    </linearGradient>
+    <linearGradient id="goldHorizontal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#78350F" />
+      <stop offset="20%" stop-color="#D97706" />
+      <stop offset="50%" stop-color="#FEF08A" />
+      <stop offset="80%" stop-color="#D97706" />
+      <stop offset="100%" stop-color="#78350F" />
+    </linearGradient>
+    <linearGradient id="goldBevelInner" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FEF08A" />
+      <stop offset="45%" stop-color="#D97706" />
+      <stop offset="100%" stop-color="#78350F" />
+    </linearGradient>
+    <linearGradient id="goldRimBright" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FEF9C3" />
+      <stop offset="50%" stop-color="#FEF08A" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+
+    <!-- Fiery Dragon & Wing Gradients -->
+    <linearGradient id="wingGlowLeft" x1="100%" y1="60%" x2="0%" y2="10%">
+      <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.95" />
+      <stop offset="30%" stop-color="#F97316" stop-opacity="0.92" />
+      <stop offset="72%" stop-color="#DC2626" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#7F1D1D" stop-opacity="0.85" />
+    </linearGradient>
+    <linearGradient id="wingGlowRight" x1="0%" y1="60%" x2="100%" y2="10%">
+      <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.95" />
+      <stop offset="30%" stop-color="#F97316" stop-opacity="0.92" />
+      <stop offset="72%" stop-color="#DC2626" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#7F1D1D" stop-opacity="0.85" />
+    </linearGradient>
+    <linearGradient id="dragonScale" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FB923C" />
+      <stop offset="45%" stop-color="#DC2626" />
+      <stop offset="100%" stop-color="#7F1D1D" />
+    </linearGradient>
+    <linearGradient id="dragonScaleDeep" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#EA580C" />
+      <stop offset="55%" stop-color="#991B1B" />
+      <stop offset="100%" stop-color="#450A0A" />
+    </linearGradient>
+
+    <!-- HUD Dark Housing & Glossy Bar Gradients -->
+    <linearGradient id="darkMetal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2A1208" />
+      <stop offset="50%" stop-color="#170904" />
+      <stop offset="100%" stop-color="#2E1409" />
+    </linearGradient>
+    <linearGradient id="barTrack" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0B0402" />
+      <stop offset="65%" stop-color="#1F0B05" />
+      <stop offset="100%" stop-color="#361409" />
+    </linearGradient>
+    <linearGradient id="healthBarFill" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7F1D1D" />
+      <stop offset="35%" stop-color="#DC2626" />
+      <stop offset="78%" stop-color="#F97316" />
+      <stop offset="96%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#FEF08A" />
+    </linearGradient>
+    <linearGradient id="furyBarFill" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#78350F" />
+      <stop offset="30%" stop-color="#D97706" />
+      <stop offset="75%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#FEF08A" />
+    </linearGradient>
+    <linearGradient id="glossOverlay" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.58" />
+      <stop offset="50%" stop-color="#FEF08A" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="actionBtnFace" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#F97316" />
+      <stop offset="40%" stop-color="#DC2626" />
+      <stop offset="85%" stop-color="#991B1B" />
+      <stop offset="100%" stop-color="#450A0A" />
+    </linearGradient>
+    <radialGradient id="rubyOrb" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#FEF9C3" />
+      <stop offset="28%" stop-color="#F97316" />
+      <stop offset="68%" stop-color="#DC2626" />
+      <stop offset="100%" stop-color="#450A0A" />
+    </radialGradient>
+    <radialGradient id="crestAura" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#F97316" stop-opacity="0.45" />
+      <stop offset="55%" stop-color="#DC2626" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#DC2626" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Soft Fire Glow Filter -->
+    <filter id="fireGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="3.2" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="subtleShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#1A0502" flood-opacity="0.65" />
+    </filter>
+  </defs>
+
+  <!-- Ambient Golden-Red Radiant Aura (Transparent Backdrop) -->
+  <ellipse cx="128" cy="86" rx="108" ry="62" fill="url(#crestAura)" />
+
+  <!-- ==================== GLOWING GOLDEN-RED DRAGON WINGS ==================== -->
+  <g id="dragon-wings" filter="url(#fireGlow)">
+    <!-- Left Wing Membrane -->
+    <path d="M104 82 C88 54, 58 34, 24 28 C34 42, 34 52, 22 60 C34 66, 36 74, 28 84 C42 86, 48 94, 44 106 C58 102, 70 104, 82 114 L106 108 Z"
+          fill="url(#wingGlowLeft)" stroke="#FEF08A" stroke-width="1.2" stroke-linejoin="round" />
+    <!-- Left Wing Inner Feather/Flame Ribs -->
+    <path d="M98 86 C76 66, 52 54, 26 58 M96 92 C72 80, 52 76, 31 83 M94 98 C74 92, 60 94, 47 104"
+          stroke="#FEF08A" stroke-width="1.3" stroke-linecap="round" opacity="0.75" />
+    <!-- Left Wing Beveled Gold Bone & Claw Spurs -->
+    <path d="M105 80 C88 50, 58 30, 20 25 L29 31 C56 38, 82 56, 98 84 Z"
+          fill="url(#goldFrame)" stroke="#78350F" stroke-width="0.9" />
+    <path d="M24 28 L15 21 L28 26 Z" fill="#FEF08A" />
+    <path d="M58 43 L48 34 L63 40 Z" fill="url(#goldRimBright)" />
+    <path d="M40 59 L22 60 L37 64 Z" fill="url(#goldRimBright)" />
+
+    <!-- Right Wing Membrane -->
+    <path d="M152 82 C168 54, 198 34, 232 28 C222 42, 222 52, 234 60 C222 66, 220 74, 228 84 C214 86, 208 94, 212 106 C198 102, 186 104, 174 114 L150 108 Z"
+          fill="url(#wingGlowRight)" stroke="#FEF08A" stroke-width="1.2" stroke-linejoin="round" />
+    <!-- Right Wing Inner Feather/Flame Ribs -->
+    <path d="M158 86 C180 66, 204 54, 230 58 M160 92 C184 80, 204 76, 225 83 M162 98 C182 92, 196 94, 209 104"
+          stroke="#FEF08A" stroke-width="1.3" stroke-linecap="round" opacity="0.75" />
+    <!-- Right Wing Beveled Gold Bone & Claw Spurs -->
+    <path d="M151 80 C168 50, 198 30, 236 25 L227 31 C200 38, 174 56, 158 84 Z"
+          fill="url(#goldFrame)" stroke="#78350F" stroke-width="0.9" />
+    <path d="M232 28 L241 21 L228 26 Z" fill="#FEF08A" />
+    <path d="M198 43 L208 34 L193 40 Z" fill="url(#goldRimBright)" />
+    <path d="M216 59 L234 60 L219 64 Z" fill="url(#goldRimBright)" />
+  </g>
+
+  <!-- Floating Ember Sparks -->
+  <g fill="#FEF08A" opacity="0.9">
+    <circle cx="48" cy="24" r="1.4" />
+    <circle cx="208" cy="24" r="1.4" />
+    <circle cx="18" cy="46" r="1.1" fill="#FB923C" />
+    <circle cx="238" cy="46" r="1.1" fill="#FB923C" />
+    <circle cx="64" cy="110" r="1.2" />
+    <circle cx="192" cy="110" r="1.2" />
+  </g>
+
+  <!-- ==================== ORNATE METALLIC RPG HUD FRAME ==================== -->
+  <g id="hud-frame" filter="url(#subtleShadow)">
+    <!-- Side Winged Finials (Left & Right) -->
+    <path d="M26 124 L12 136 L18 144 L12 152 L26 164 L36 144 Z"
+          fill="url(#goldFrame)" stroke="#78350F" stroke-width="1.2" stroke-linejoin="round" />
+    <path d="M230 124 L244 136 L238 144 L244 152 L230 164 L220 144 Z"
+          fill="url(#goldFrame)" stroke="#78350F" stroke-width="1.2" stroke-linejoin="round" />
+
+    <!-- Outer Beveled Gold HUD Frame -->
+    <path d="M32 114 L224 114 L236 128 L236 160 L224 174 L32 174 L20 160 L20 128 Z"
+          fill="url(#goldFrame)" stroke="#451A03" stroke-width="1.5" stroke-linejoin="round" />
+
+    <!-- Top Highlight Edge & Bottom Shadow Bevel -->
+    <path d="M33 116 L223 116 L233 128 L233 131 L222 119 L34 119 L23 131 L23 128 Z"
+          fill="#FEF08A" opacity="0.75" />
+    <path d="M33 172 L223 172 L233 160 L233 157 L222 169 L34 169 L23 157 L23 160 Z"
+          fill="#78350F" opacity="0.85" />
+
+    <!-- Inner Recessed Dark Metal Plate -->
+    <path d="M38 120 L218 120 L228 131 L228 157 L218 168 L38 168 L28 157 L28 131 Z"
+          fill="url(#darkMetal)" stroke="url(#goldBevelInner)" stroke-width="1.6" stroke-linejoin="round" />
+
+    <!-- Ornate Gold Corner Rivets & Trim Brackets -->
+    <g fill="url(#goldRimBright)" stroke="#78350F" stroke-width="0.8">
+      <circle cx="42" cy="122" r="2.2" />
+      <circle cx="214" cy="122" r="2.2" />
+      <circle cx="42" cy="166" r="2.2" />
+      <circle cx="214" cy="166" r="2.2" />
+    </g>
+
+    <!-- Health Bar Track (Upper Bar) -->
+    <rect x="49" y="125" width="158" height="18" rx="4" fill="url(#barTrack)" stroke="#78350F" stroke-width="1.4" />
+    <!-- Health Bar Fill (85% Glossy Fiery Red-Orange) -->
+    <rect x="51" y="127" width="134" height="14" rx="3" fill="url(#healthBarFill)" />
+    <!-- Health Bar Segment Etchings -->
+    <g stroke="#450A0A" stroke-width="1" opacity="0.45">
+      <line x1="78" y1="127" x2="75" y2="141" />
+      <line x1="106" y1="127" x2="103" y2="141" />
+      <line x1="134" y1="127" x2="131" y2="141" />
+      <line x1="162" y1="127" x2="159" y2="141" />
+    </g>
+    <!-- Health Bar Glossy Top Shine & Hot Leading Edge -->
+    <rect x="52" y="128" width="132" height="6" rx="2" fill="url(#glossOverlay)" />
+    <rect x="182" y="127" width="3.5" height="14" rx="1.5" fill="#FEF9C3" opacity="0.9" />
+
+    <!-- Fury / Rage Bar Track (Lower Bar) -->
+    <rect x="55" y="148" width="146" height="13" rx="3.5" fill="url(#barTrack)" stroke="#78350F" stroke-width="1.3" />
+    <!-- Fury Bar Fill (72% Molten Amber-Gold) -->
+    <rect x="57" y="150" width="104" height="9" rx="2.5" fill="url(#furyBarFill)" />
+    <!-- Fury Bar Segment Etchings -->
+    <g stroke="#78350F" stroke-width="0.9" opacity="0.5">
+      <line x1="84" y1="150" x2="82" y2="159" />
+      <line x1="111" y1="150" x2="109" y2="159" />
+      <line x1="138" y1="150" x2="136" y2="159" />
+    </g>
+    <!-- Fury Bar Glossy Shine & Hot Tip -->
+    <rect x="58" y="150.5" width="102" height="4" rx="1.5" fill="url(#glossOverlay)" />
+    <rect x="158.5" y="150" width="2.8" height="9" rx="1.2" fill="#FEF9C3" opacity="0.95" />
+
+    <!-- Left & Right Emblem Gem Sockets -->
+    <g id="hud-gems">
+      <!-- Left Ruby Core -->
+      <circle cx="33" cy="144" r="10.5" fill="url(#goldFrame)" stroke="#451A03" stroke-width="1.2" />
+      <circle cx="33" cy="144" r="7.5" fill="#1C0905" stroke="#FEF08A" stroke-width="0.8" />
+      <circle cx="33" cy="144" r="6.2" fill="url(#rubyOrb)" />
+      <ellipse cx="31" cy="141.5" rx="2.3" ry="1.3" fill="#FFFFFF" opacity="0.75" transform="rotate(-25 31 141.5)" />
+
+      <!-- Right Ruby Core -->
+      <circle cx="223" cy="144" r="10.5" fill="url(#goldFrame)" stroke="#451A03" stroke-width="1.2" />
+      <circle cx="223" cy="144" r="7.5" fill="#1C0905" stroke="#FEF08A" stroke-width="0.8" />
+      <circle cx="223" cy="144" r="6.2" fill="url(#rubyOrb)" />
+      <ellipse cx="221" cy="141.5" rx="2.3" ry="1.3" fill="#FFFFFF" opacity="0.75" transform="rotate(-25 221 141.5)" />
+    </g>
+  </g>
+
+  <!-- ==================== LOWER ACTION BUTTON & FILIGREE BASE ==================== -->
+  <g id="action-button" filter="url(#subtleShadow)">
+    <!-- Flanking Ornate Golden Filigree Scrolls -->
+    <path d="M84 174 L60 174 C50 174, 44 182, 48 190 C52 196, 62 194, 68 188 L82 188 Z"
+          fill="url(#goldVertical)" stroke="#78350F" stroke-width="1.2" stroke-linejoin="round" />
+    <path d="M172 174 L196 174 C206 174, 212 182, 208 190 C204 196, 194 194, 188 188 L174 188 Z"
+          fill="url(#goldVertical)" stroke="#78350F" stroke-width="1.2" stroke-linejoin="round" />
+
+    <!-- Connector Collar from HUD Bar to Button -->
+    <path d="M88 171 L168 171 L176 184 L80 184 Z"
+          fill="url(#goldHorizontal)" stroke="#451A03" stroke-width="1.2" />
+
+    <!-- Beveled Gold Action Button Frame -->
+    <path d="M82 180 L174 180 L185 196 L185 212 L172 226 L138 226 L128 238 L118 226 L84 226 L71 212 L71 196 Z"
+          fill="url(#goldFrame)" stroke="#451A03" stroke-width="1.5" stroke-linejoin="round" />
+    <!-- Top Gold Highlight Rim -->
+    <path d="M83 182 L173 182 L182 196 L180 198 L171 185 L85 185 L76 198 L74 196 Z"
+          fill="#FEF08A" opacity="0.8" />
+
+    <!-- Recessed Action Button Well -->
+    <path d="M87 186 L169 186 L178 198 L178 210 L168 220 L88 220 L78 210 L78 198 Z"
+          fill="#1B0804" stroke="#78350F" stroke-width="1.2" stroke-linejoin="round" />
+
+    <!-- Glossy Fiery Red-Orange Action Button Plate -->
+    <path d="M90 189 L166 189 L174 199 L174 209 L166 217 L90 217 L82 209 L82 199 Z"
+          fill="url(#actionBtnFace)" stroke="#FBBF24" stroke-width="0.9" stroke-linejoin="round" />
+    <!-- Top Glass Specular Curve -->
+    <path d="M92 190 L164 190 L171 199 C145 203, 111 203, 85 199 Z"
+          fill="url(#glossOverlay)" />
+
+    <!-- Center Action Icon: Golden Dragon-Flame Emblem -->
+    <path d="M128 193 C131 198, 137 200, 135 207 C134 211, 131 213, 128 214 C125 213, 122 211, 121 207 C119 200, 125 198, 128 193 Z"
+          fill="url(#goldRimBright)" stroke="#78350F" stroke-width="0.9" />
+    <path d="M128 198 C130 202, 131 206, 128 211 C125 206, 126 202, 128 198 Z"
+          fill="#DC2626" />
+    <!-- Small Side Button Sparks/Rivets -->
+    <polygon points="97,203 102,200 107,203 102,206" fill="#FEF08A" />
+    <polygon points="149,203 154,200 159,203 154,206" fill="#FEF08A" />
+
+    <!-- Bottom Crest Pendant Tip -->
+    <polygon points="128,224 134,226 128,242 122,226" fill="url(#goldVertical)" stroke="#78350F" stroke-width="1" />
+  </g>
+
+  <!-- ==================== PROMINENT GOLDEN FIRE DRAGON CREST ==================== -->
+  <g id="dragon-crest" filter="url(#subtleShadow)">
+    <!-- Crest Shield Backing Plate -->
+    <path d="M128 22 L156 38 L164 76 L146 112 L128 122 L110 112 L92 76 L100 38 Z"
+          fill="url(#darkMetal)" stroke="url(#goldFrame)" stroke-width="3" stroke-linejoin="round" />
+    <path d="M128 27 L151 41 L158 75 L142 107 L128 116 L114 107 L98 75 L105 41 Z"
+          fill="none" stroke="#FEF08A" stroke-width="0.9" opacity="0.65" />
+
+    <!-- Sweeping Ribbed Golden Horns (Left & Right) -->
+    <path d="M114 48 C104 34, 96 22, 86 14 C94 26, 98 38, 102 52 Z"
+          fill="url(#goldVertical)" stroke="#78350F" stroke-width="1.1" stroke-linejoin="round" />
+    <path d="M142 48 C152 34, 160 22, 170 14 C162 26, 158 38, 154 52 Z"
+          fill="url(#goldVertical)" stroke="#78350F" stroke-width="1.1" stroke-linejoin="round" />
+    <!-- Horn Ridges -->
+    <path d="M98 32 L104 30 M101 40 L108 38 M158 32 L152 30 M155 40 L148 38"
+          stroke="#78350F" stroke-width="1.2" stroke-linecap="round" />
+
+    <!-- Flared Cheek Horns -->
+    <path d="M102 62 L78 58 L94 74 Z" fill="url(#goldFrame)" stroke="#78350F" stroke-width="1" />
+    <path d="M154 62 L178 58 L162 74 Z" fill="url(#goldFrame)" stroke="#78350F" stroke-width="1" />
+
+    <!-- Dragon Neck & Scaled Armor Plates (Red-Orange Scales Rimmed in Gold) -->
+    <path d="M104 88 L116 116 L128 122 L140 116 L152 88 Z"
+          fill="url(#dragonScaleDeep)" stroke="#FEF08A" stroke-width="1.3" stroke-linejoin="round" />
+    <!-- Layered Gold-Rimmed Neck Scales -->
+    <path d="M108 94 Q118 104 128 96 Q138 104 148 94" fill="none" stroke="#FBBF24" stroke-width="1.4" stroke-linecap="round" />
+    <path d="M112 103 Q120 112 128 105 Q136 112 144 103" fill="none" stroke="#FEF08A" stroke-width="1.4" stroke-linecap="round" />
+
+    <!-- Dragon Cheek Scales -->
+    <path d="M96 66 C94 78, 102 90, 114 96 L118 82 L108 66 Z"
+          fill="url(#dragonScale)" stroke="#FBBF24" stroke-width="1.3" stroke-linejoin="round" />
+    <path d="M160 66 C162 78, 154 90, 142 96 L138 82 L148 66 Z"
+          fill="url(#dragonScale)" stroke="#FBBF24" stroke-width="1.3" stroke-linejoin="round" />
+
+    <!-- Crown & Brow Scales (Red-Orange with Gold Trim) -->
+    <path d="M110 46 L128 34 L146 46 L142 64 L128 70 L114 64 Z"
+          fill="url(#dragonScale)" stroke="#FEF08A" stroke-width="1.5" stroke-linejoin="round" />
+    <!-- Central Forehead Crest Spike & Gem -->
+    <polygon points="128,28 134,44 128,54 122,44" fill="url(#goldRimBright)" stroke="#78350F" stroke-width="0.9" />
+    <polygon points="128,39 131,45 128,50 125,45" fill="#EF4444" />
+
+    <!-- Fierce Beveled Gold Brow Plates -->
+    <path d="M98 52 L123 62 L118 68 L98 60 Z" fill="url(#goldRimBright)" stroke="#78350F" stroke-width="1" stroke-linejoin="round" />
+    <path d="M158 52 L133 62 L138 68 L158 60 Z" fill="url(#goldRimBright)" stroke="#78350F" stroke-width="1" stroke-linejoin="round" />
+
+    <!-- Glowing Fiery Dragon Eyes -->
+    <polygon points="105,61 119,65 114,70 105,66" fill="#FEF9C3" stroke="#F97316" stroke-width="0.8" />
+    <polygon points="151,61 137,65 142,70 151,66" fill="#FEF9C3" stroke="#F97316" stroke-width="0.8" />
+
+    <!-- Armored Snout & Scale Plates -->
+    <path d="M118 66 L128 62 L138 66 L142 86 L128 94 L114 86 Z"
+          fill="url(#dragonScale)" stroke="#FEF08A" stroke-width="1.4" stroke-linejoin="round" />
+    <!-- Snout Scale Ridges -->
+    <path d="M119 73 Q128 77 137 73 M117 80 Q128 85 139 80"
+          fill="none" stroke="#FEF08A" stroke-width="1.2" stroke-linecap="round" />
+    <!-- Nostrils & Flame Wisps -->
+    <ellipse cx="122" cy="84" rx="1.6" ry="2.2" fill="#450A0A" />
+    <ellipse cx="134" cy="84" rx="1.6" ry="2.2" fill="#450A0A" />
+    <path d="M120 84 C115 82, 112 78, 114 75" stroke="#FEF08A" stroke-width="1.1" stroke-linecap="round" opacity="0.85" />
+    <path d="M136 84 C141 82, 144 78, 142 75" stroke="#FEF08A" stroke-width="1.1" stroke-linecap="round" opacity="0.85" />
+
+    <!-- Fierce Upper Jaw, Fangs & Golden Chin Beard -->
+    <path d="M111 87 L128 95 L145 87 L139 102 L128 108 L117 102 Z"
+          fill="#2D0904" stroke="url(#goldRimBright)" stroke-width="1.3" stroke-linejoin="round" />
+    <!-- Glowing Mouth Core & Fangs -->
+    <ellipse cx="128" cy="96" rx="7" ry="3.5" fill="#F97316" opacity="0.85" />
+    <polygon points="116,89 119,98 122,91" fill="#FEF9C3" />
+    <polygon points="140,89 137,98 134,91" fill="#FEF9C3" />
+    <polygon points="124,92 126,98 128,93" fill="#FEF9C3" />
+    <polygon points="132,92 130,98 128,93" fill="#FEF9C3" />
+    <!-- Golden Chin Spike Clasping HUD -->
+    <polygon points="128,101 134,112 128,125 122,112" fill="url(#goldVertical)" stroke="#78350F" stroke-width="1" />
+
+    <!-- Twin Golden Dragon Talons Gripping the Top HUD Rail -->
+    <g fill="url(#goldRimBright)" stroke="#78350F" stroke-width="1" stroke-linejoin="round">
+      <!-- Left Claw -->
+      <path d="M84 111 L80 120 L86 116 L88 122 L92 115 L96 120 L98 110 Z" />
+      <!-- Right Claw -->
+      <path d="M172 111 L176 120 L170 116 L168 122 L164 115 L160 120 L158 110 Z" />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+{
+  "id": "health-potion",
+  "title": "Bình máu đỏ (mẫu)",
+  "category": "icon",
+  "method": "code-svg",
+  "status": "review",
+  "size": "256x256",
+  "style": "stylized 2D RPG icon, glossy glass, bold outline",
+  "prompt": "Icon bình thuốc hồi máu màu đỏ hồng, nút gỗ, cổ thủy tinh sáng bóng, có bọt khí nhỏ, nền trong suốt.",
+  "versions": [
+    {
+      "version": "v1",
+      "file": "v1.svg",
+      "method": "code-svg",
+      "createdAt": "2026-12-29T02:45:00.000Z"
+    }
+  ],
+  "feedback": [],
+  "createdAt": "2026-12-29T02:45:00.000Z",
+  "updatedAt": "2026-12-29T02:45:00.000Z"
+}

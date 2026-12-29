@@ -1,0 +1,396 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Isometric Stylized 2D Environment: Volcanic Dragon Citadel & Golden Fire Dragon (Rồng Lửa Hoàng Kim) -->
+  <defs>
+    <!-- Lava River & Magma Glow Gradients -->
+    <linearGradient id="lavaFlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EA580C"/>
+      <stop offset="45%" stop-color="#F97316"/>
+      <stop offset="80%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#FEF08A"/>
+    </linearGradient>
+    <linearGradient id="lavaFall" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="35%" stop-color="#FBBF24"/>
+      <stop offset="75%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#DC2626"/>
+    </linearGradient>
+    <radialGradient id="magmaPool" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#FEF9C3"/>
+      <stop offset="35%" stop-color="#FDE047"/>
+      <stop offset="72%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#DC2626"/>
+    </radialGradient>
+
+    <!-- Fiery Wing Gradients -->
+    <radialGradient id="wingFarGlow" cx="30%" cy="68%" r="76%">
+      <stop offset="0%" stop-color="#FEF9C3"/>
+      <stop offset="28%" stop-color="#FDE047"/>
+      <stop offset="58%" stop-color="#F97316"/>
+      <stop offset="85%" stop-color="#EF4444"/>
+      <stop offset="100%" stop-color="#B91C1C"/>
+    </radialGradient>
+    <radialGradient id="wingNearGlow" cx="72%" cy="68%" r="76%">
+      <stop offset="0%" stop-color="#FEF9C3"/>
+      <stop offset="28%" stop-color="#FDE047"/>
+      <stop offset="58%" stop-color="#F97316"/>
+      <stop offset="85%" stop-color="#EF4444"/>
+      <stop offset="100%" stop-color="#B91C1C"/>
+    </radialGradient>
+
+    <!-- Dragon Scales & Gold Trim Gradients -->
+    <linearGradient id="dragonScaleLit" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7A2F"/>
+      <stop offset="55%" stop-color="#EA580C"/>
+      <stop offset="100%" stop-color="#C2410C"/>
+    </linearGradient>
+    <linearGradient id="goldTrim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="50%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <radialGradient id="shrineAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#F97316" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#EA580C" stop-opacity="0"/>
+    </radialGradient>
+
+    <clipPath id="clipWingFar">
+      <path d="M134,82 L176,18 L228,32 L222,66 L204,84 L208,104 L182,106 L166,118 L142,102 Z"/>
+    </clipPath>
+    <clipPath id="clipWingNear">
+      <path d="M118,86 L76,20 L26,38 L32,72 L50,88 L46,108 L72,110 L88,120 L112,104 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- ==================== 1. VOLCANIC ISLAND BASE & OBSIDIAN CLIFFS ==================== -->
+  <g id="volcanic-island-base">
+    <!-- Left-Front Jagged Obsidian Cliff Skirt (Mid-dark plane) -->
+    <polygon points="14,171 128,228 128,246 106,238 86,226 62,216 40,202 20,188"
+             fill="#2A2438" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Left cliff rock facets -->
+    <polygon points="20,188 44,186 58,210 40,202" fill="#3B334D" stroke="#1E1B24" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="62,216 74,201 94,211 86,226" fill="#211C2C" stroke="#1E1B24" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="94,211 114,221 128,246 106,238" fill="#352E46" stroke="#1E1B24" stroke-width="2" stroke-linejoin="round"/>
+
+    <!-- Right-Front Jagged Obsidian Cliff Skirt (Shadow plane) -->
+    <polygon points="128,228 242,171 236,188 216,202 194,216 170,226 150,238 128,246"
+             fill="#1E1929" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Right cliff rock facets -->
+    <polygon points="128,228 148,218 150,238 128,246" fill="#2B2439" stroke="#1E1B24" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="170,226 178,203 198,193 194,216" fill="#171320" stroke="#1E1B24" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="212,186 242,171 236,188 216,202" fill="#282235" stroke="#1E1B24" stroke-width="2" stroke-linejoin="round"/>
+
+    <!-- Main Top Isometric Island Surface (Lit Obsidian Plateau) -->
+    <polygon points="128,114 242,171 128,228 14,171"
+             fill="#3C354C" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Top-left beveled rim catchlight -->
+    <polyline points="20,171 128,117 236,171" fill="none" stroke="#62577A" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Outer Obsidian Crust Islands & Basalt Shelf Facets -->
+    <polygon points="128,120 228,171 128,221 28,171"
+             fill="#312B3F" stroke="#1E1B24" stroke-width="2" stroke-linejoin="round"/>
+
+    <!-- ==================== 2. GLOWING LAVA CHANNELS & CLIFF FALLS ==================== -->
+    <!-- Central Magma Moat Ring around the Citadel -->
+    <polygon points="128,128 210,169 128,210 46,169"
+             fill="url(#magmaPool)" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Front-Left Lava Spillway Channel to Cliff Edge -->
+    <polygon points="62,175 80,184 66,197 52,190"
+             fill="url(#lavaFlow)"/>
+    <polyline points="62,175 52,190" fill="none" stroke="#1E1B24" stroke-width="2.2" stroke-linecap="round"/>
+    <polyline points="80,184 66,197" fill="none" stroke="#1E1B24" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Front-Right Lava Spillway Channel to Cliff Edge -->
+    <polygon points="176,184 194,175 204,190 190,197"
+             fill="url(#lavaFlow)"/>
+    <polyline points="194,175 204,190" fill="none" stroke="#1E1B24" stroke-width="2.2" stroke-linecap="round"/>
+    <polyline points="176,184 190,197" fill="none" stroke="#1E1B24" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Bright Molten Core Currents inside Lava Moat -->
+    <polyline points="56,169 128,204 200,169 128,134 56,169"
+              fill="none" stroke="#FEF08A" stroke-width="3" stroke-linejoin="round" opacity="0.88"/>
+    <polyline points="71,180 59,193" fill="none" stroke="#FEF9C3" stroke-width="2.5" stroke-linecap="round"/>
+    <polyline points="185,180 197,193" fill="none" stroke="#FEF9C3" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Left Cliff Lava Cascade -->
+    <path d="M52,190 L66,197 L62,216 L50,210 Z"
+          fill="url(#lavaFall)" stroke="#1E1B24" stroke-width="2" stroke-linejoin="round"/>
+    <line x1="58" y1="195" x2="56" y2="212" stroke="#FEF9C3" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Right Cliff Lava Cascade -->
+    <path d="M190,197 L204,190 L206,210 L194,216 Z"
+          fill="url(#lavaFall)" stroke="#1E1B24" stroke-width="2" stroke-linejoin="round"/>
+    <line x1="198" y1="195" x2="200" y2="212" stroke="#FEF9C3" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Glowing Magma Veins on Cliff Walls -->
+    <polyline points="86,218 96,226 94,234" fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round"/>
+    <polyline points="164,224 156,230 158,236" fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- ==================== 3. CITADEL COURTYARD, BRIDGE & BACK SPIRES ==================== -->
+  <g id="dragon-citadel">
+    <!-- Inner Obsidian Citadel Island (raised above lava moat) -->
+    <polygon points="128,134 194,167 128,200 62,167"
+             fill="#463E59" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="62,167 128,200 128,208 62,175"
+             fill="#2D273B" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="128,200 194,167 194,175 128,208"
+             fill="#1E1A28" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+
+    <!-- Gold-Trimmed Courtyard Inlay Lines -->
+    <polygon points="128,140 182,167 128,194 74,167"
+             fill="#383148" stroke="#D97706" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- Courtyard Warm Aura -->
+    <ellipse cx="128" cy="166" rx="44" ry="20" fill="url(#shrineAura)"/>
+
+    <!-- Front-Left Obsidian Stone Bridge crossing the Lava Moat -->
+    <polygon points="56,184 82,171 96,178 70,191"
+             fill="#524968" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="56,184 70,191 70,197 56,190"
+             fill="#312B3F" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="70,191 96,178 96,184 70,197"
+             fill="#211D2C" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Gold bridge trim strip -->
+    <line x1="60" y1="184" x2="82" y2="173" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Front-Right Stepped Obsidian Gate Ramp -->
+    <polygon points="160,178 174,171 200,184 186,191"
+             fill="#463E59" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="160,178 186,191 186,197 160,184"
+             fill="#2D273B" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="186,191 200,184 200,190 186,197"
+             fill="#1B1724" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <line x1="174" y1="173" x2="196" y2="184" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Back-Left Obsidian Citadel Spire / Battlement -->
+    <polygon points="52,150 64,144 76,150 64,156" fill="#524968" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="52,150 64,156 64,167 52,161" fill="#312B3F" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="64,156 76,150 76,161 64,167" fill="#211D2C" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Spire Horn Peak -->
+    <polygon points="56,150 64,124 72,150 64,154" fill="#3D354F" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="64,124 72,150 64,154" fill="#241E30" stroke="#1E1B24" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="64,124 66,133 62,133" fill="#FBBF24"/>
+
+    <!-- Back-Right Obsidian Citadel Spire / Battlement -->
+    <polygon points="180,150 192,144 204,150 192,156" fill="#524968" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="180,150 192,156 192,167 180,161" fill="#312B3F" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="192,156 204,150 204,161 192,167" fill="#211D2C" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="184,150 192,124 200,150 192,154" fill="#3D354F" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="192,124 200,150 192,154" fill="#241E30" stroke="#1E1B24" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="192,124 194,133 190,133" fill="#FBBF24"/>
+
+    <!-- Back Obsidian Citadel Parapet Bastions (flanking the central shrine) -->
+    <polygon points="82,134 102,124 114,130 94,140" fill="#524968" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="82,134 94,140 94,154 82,148" fill="#312B3F" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="94,140 114,130 114,144 94,154" fill="#211D2C" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+
+    <polygon points="142,130 154,124 174,134 162,140" fill="#524968" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="142,130 162,140 162,154 142,144" fill="#312B3F" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="162,140 174,134 174,148 162,154" fill="#211D2C" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- ==================== 4. CENTRAL OBSIDIAN SHRINE PEAK ==================== -->
+  <g id="central-obsidian-shrine">
+    <!-- Stepped Lower Shrine Base -->
+    <polygon points="128,130 166,149 128,168 90,149"
+             fill="#4E4563" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="90,149 128,168 128,178 90,159"
+             fill="#322C42" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="128,168 166,149 166,159 128,178"
+             fill="#211C2D" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Gold Lower Plinth Band -->
+    <polygon points="90,154 128,173 128,178 90,159" fill="#FBBF24" stroke="#1E1B24" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="128,173 166,154 166,159 128,178" fill="#D97706" stroke="#1E1B24" stroke-width="2" stroke-linejoin="round"/>
+
+    <!-- Upper Obsidian Shrine Altar Block -->
+    <polygon points="98,125 128,140 128,160 98,145"
+             fill="#3A334B" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="128,140 158,125 158,145 128,160"
+             fill="#231E30" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Carved Fiery Runes on Shrine Altar -->
+    <polygon points="105,134 121,142 121,152 105,144" fill="#1E1B24" stroke="#FBBF24" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="113,139 116,145 113,147 110,141" fill="#F97316" stroke="#FEF08A" stroke-width="1.2"/>
+    <polygon points="135,142 151,134 151,144 135,152" fill="#171320" stroke="#D97706" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="143,139 146,141 143,147 140,145" fill="#EA580C" stroke="#FBBF24" stroke-width="1.2"/>
+
+    <!-- Shrine Top Platform (Gold-Trimmed Obsidian Peak) -->
+    <polygon points="128,108 162,125 128,142 94,125"
+             fill="url(#goldTrim)" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="94,125 128,142 128,147 94,130"
+             fill="#FBBF24" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="128,142 162,125 162,130 128,147"
+             fill="#B45309" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Obsidian Crest Inlay under Dragon Claws -->
+    <polygon points="128,113 152,125 128,137 104,125"
+             fill="#383148" stroke="#1E1B24" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Dragon Contact Shadow on Peak -->
+    <ellipse cx="128" cy="126" rx="20" ry="8" fill="#1E1B24" opacity="0.5"/>
+  </g>
+
+  <!-- ==================== 5. FLANKING CITADEL BRAZIERS (FOREGROUND) ==================== -->
+  <!-- Front-Left Brazier -->
+  <g id="brazier-left">
+    <polygon points="82,188 90,184 98,188 90,192" fill="#4E4563" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="82,188 90,192 90,200 82,196" fill="#322C42" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="90,192 98,188 98,196 90,200" fill="#211C2D" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="83,183 90,187 97,183 90,179" fill="#FBBF24" stroke="#1E1B24" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M86,182 C85,175 88,171 90,166 C92,171 95,175 94,182 Z"
+          fill="#F97316" stroke="#1E1B24" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M88,181 C88,177 89,174 90,171 C91,174 92,177 92,181 Z" fill="#FEF08A"/>
+  </g>
+
+  <!-- Front-Right Brazier -->
+  <g id="brazier-right">
+    <polygon points="158,188 166,184 174,188 166,192" fill="#4E4563" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="158,188 166,192 166,200 158,196" fill="#322C42" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="166,192 174,188 174,196 166,200" fill="#211C2D" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="159,183 166,187 173,183 166,179" fill="#FBBF24" stroke="#1E1B24" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M162,182 C161,175 164,171 166,166 C168,171 171,175 170,182 Z"
+          fill="#F97316" stroke="#1E1B24" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M164,181 C164,177 165,174 166,171 C167,174 168,177 168,181 Z" fill="#FEF08A"/>
+  </g>
+
+  <!-- ==================== 6. GOLDEN FIRE DRAGON (RỒNG LỬA HOÀNG KIM) ==================== -->
+  <!-- Far Wing (Dragon's Left Wing, sweeping up-right) -->
+  <g id="dragon-wing-far">
+    <g clip-path="url(#clipWingFar)">
+      <rect x="130" y="14" width="102" height="108" fill="url(#wingFarGlow)"/>
+      <polygon points="176,18 228,32 194,68 160,60" fill="#B91C1C" opacity="0.26"/>
+      <polygon points="168,68 204,84 208,104 182,106 154,90" fill="#991B1B" opacity="0.32"/>
+      <polygon points="134,82 174,24 180,64 150,100" fill="#FEF08A" opacity="0.55"/>
+    </g>
+    <path d="M134,82 L176,18 L228,32 L222,66 L204,84 L208,104 L182,106 L166,118 L142,102 Z"
+          fill="none" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Gold-Trimmed Wing Finger Ribs -->
+    <polyline points="176,22 198,60 204,84" fill="none" stroke="#1E1B24" stroke-width="4" stroke-linecap="round"/>
+    <polyline points="176,22 198,60 204,84" fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round"/>
+    <polyline points="176,22 176,68 182,106" fill="none" stroke="#1E1B24" stroke-width="4" stroke-linecap="round"/>
+    <polyline points="176,22 176,68 182,106" fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round"/>
+    <!-- Leading Golden Wing Arm & Elbow Spike -->
+    <polygon points="134,79 174,17 179,21 141,85" fill="#FBBF24" stroke="#1E1B24" stroke-width="2.8" stroke-linejoin="round"/>
+    <polygon points="174,17 229,30 226,35 176,22" fill="#FDE047" stroke="#1E1B24" stroke-width="2.8" stroke-linejoin="round"/>
+    <polygon points="173,19 178,7 183,19" fill="#FEF08A" stroke="#1E1B24" stroke-width="2.2" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Sweeping Dragon Tail (Curving Right & Up behind Shrine) -->
+  <g id="dragon-tail">
+    <!-- Tail Body -->
+    <path d="M138,108 C156,114 170,118 176,104 C180,95 174,88 182,82 C175,92 178,104 168,116 C158,125 142,122 132,116 Z"
+          fill="#DC2626" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M138,108 C154,113 166,116 174,104 C170,113 158,120 142,115 Z"
+          fill="#FF6B2B"/>
+    <!-- Golden Tail Dorsal Spikes -->
+    <polygon points="154,112 158,103 163,112" fill="#FBBF24" stroke="#1E1B24" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="168,108 174,98 176,108" fill="#FBBF24" stroke="#1E1B24" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Tail Flame Spear Tip -->
+    <path d="M178,86 C175,78 182,70 190,66 C188,74 191,82 184,89 Z"
+          fill="#FBBF24" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M180,84 C179,79 183,74 187,71 C186,77 186,82 182,85 Z" fill="#FEF08A"/>
+  </g>
+
+  <!-- Near Wing (Dragon's Right Wing, sweeping up-left) -->
+  <g id="dragon-wing-near">
+    <g clip-path="url(#clipWingNear)">
+      <rect x="24" y="16" width="98" height="108" fill="url(#wingNearGlow)"/>
+      <polygon points="76,20 26,38 58,72 90,62" fill="#B91C1C" opacity="0.24"/>
+      <polygon points="82,70 50,88 46,108 72,110 98,94" fill="#991B1B" opacity="0.3"/>
+      <polygon points="118,86 78,26 72,66 100,102" fill="#FEF08A" opacity="0.58"/>
+    </g>
+    <path d="M118,86 L76,20 L26,38 L32,72 L50,88 L46,108 L72,110 L88,120 L112,104 Z"
+          fill="none" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Gold-Trimmed Wing Finger Ribs -->
+    <polyline points="76,24 54,64 50,88" fill="none" stroke="#1E1B24" stroke-width="4" stroke-linecap="round"/>
+    <polyline points="76,24 54,64 50,88" fill="none" stroke="#FDE047" stroke-width="1.8" stroke-linecap="round"/>
+    <polyline points="76,24 76,72 72,110" fill="none" stroke="#1E1B24" stroke-width="4" stroke-linecap="round"/>
+    <polyline points="76,24 76,72 72,110" fill="none" stroke="#FDE047" stroke-width="1.8" stroke-linecap="round"/>
+    <!-- Leading Golden Wing Arm & Elbow Spike -->
+    <polygon points="118,83 78,19 73,23 111,88" fill="#FDE047" stroke="#1E1B24" stroke-width="2.8" stroke-linejoin="round"/>
+    <polygon points="78,19 25,36 28,41 76,24" fill="#FEF08A" stroke="#1E1B24" stroke-width="2.8" stroke-linejoin="round"/>
+    <polygon points="79,21 74,9 69,21" fill="#FEF08A" stroke="#1E1B24" stroke-width="2.2" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Dragon Hind & Fore Limbs Gripping the Shrine Peak -->
+  <g id="dragon-limbs">
+    <!-- Far Forelimb (Right on Shrine) -->
+    <path d="M132,92 L144,104 L142,122 L132,120 L134,106 Z"
+          fill="#DC2626" stroke="#1E1B24" stroke-width="2.8" stroke-linejoin="round"/>
+    <polygon points="132,120 144,122 148,127 135,127"
+             fill="#FBBF24" stroke="#1E1B24" stroke-width="2.2" stroke-linejoin="round"/>
+
+    <!-- Near Hindlimb (Gripping Center-Right of Shrine) -->
+    <path d="M118,100 L130,108 L128,126 L116,122 Z"
+          fill="#EA580C" stroke="#1E1B24" stroke-width="2.8" stroke-linejoin="round"/>
+    <polygon points="114,122 128,126 131,132 118,131"
+             fill="#FDE047" stroke="#1E1B24" stroke-width="2.2" stroke-linejoin="round"/>
+
+    <!-- Near Forelimb (Front-Left Gripping Shrine Rim) -->
+    <path d="M112,86 L102,102 L106,120 L116,118 L112,104 Z"
+          fill="url(#dragonScaleLit)" stroke="#1E1B24" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Gold Wrist Bracer & Talons -->
+    <polygon points="104,114 116,113 117,118 105,119"
+             fill="#FBBF24" stroke="#1E1B24" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="102,120 116,119 113,126 98,125"
+             fill="#FEF08A" stroke="#1E1B24" stroke-width="2.2" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Dragon Torso, Golden Belly Plates & Serpentine Neck -->
+  <g id="dragon-body">
+    <!-- Main Torso & Haunch (Red-Orange Scales) -->
+    <path d="M110,72 C122,66 136,72 138,88 C140,104 134,114 122,114 C112,114 106,102 106,86 Z"
+          fill="url(#dragonScaleLit)" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Shaded Back-Right Flank Plane -->
+    <path d="M128,72 C136,77 139,92 134,108 C128,113 122,112 124,100 C126,88 124,78 128,72 Z"
+          fill="#B91C1C"/>
+
+    <!-- Golden Segmented Chest & Belly Armor Plates -->
+    <path d="M107,78 C113,76 121,80 122,88 C123,98 119,108 112,110 C106,104 104,90 107,78 Z"
+          fill="url(#goldTrim)" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <line x1="106" y1="86" x2="121" y2="88" stroke="#1E1B24" stroke-width="2"/>
+    <line x1="106" y1="95" x2="121" y2="97" stroke="#1E1B24" stroke-width="2"/>
+    <line x1="108" y1="103" x2="119" y2="104" stroke="#1E1B24" stroke-width="2"/>
+
+    <!-- Muscular Neck & Golden Dorsal Crest Spines -->
+    <path d="M108,76 C104,64 106,52 114,44 L126,48 C122,58 122,68 128,76 Z"
+          fill="url(#dragonScaleLit)" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Golden Neck Belly Plates -->
+    <path d="M108,76 C105,66 106,56 112,48 L117,51 C113,60 113,68 116,76 Z"
+          fill="#FDE047" stroke="#1E1B24" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Golden Neck Crest Spikes -->
+    <polygon points="124,52 134,48 126,59" fill="#FBBF24" stroke="#1E1B24" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="124,62 135,60 126,69" fill="#FBBF24" stroke="#1E1B24" stroke-width="2" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Regal Golden-Horned Dragon Head (3/4 Hero Profile Facing Left) -->
+  <g id="dragon-head">
+    <!-- Far Golden Crown Horn -->
+    <path d="M121,39 C130,26 141,19 150,17 C144,26 137,35 128,44 Z"
+          fill="#FBBF24" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Head & Snout Silhouette -->
+    <path d="M111,39 L90,46 L93,54 L109,57 L120,58 L130,48 L126,37 Z"
+          fill="url(#dragonScaleLit)" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Lower Golden Jaw & Chin Spike -->
+    <path d="M95,53 L115,57 L112,62 L97,58 Z"
+          fill="#FBBF24" stroke="#1E1B24" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Golden Snout Crest & Cheek Ridge -->
+    <polygon points="92,46 99,40 104,45" fill="#FEF08A" stroke="#1E1B24" stroke-width="2" stroke-linejoin="round"/>
+    <polyline points="107,47 116,43 123,49" fill="none" stroke="#FDE047" stroke-width="2.4" stroke-linecap="round"/>
+    <!-- Near Swept-Back Golden Crown Horn -->
+    <path d="M114,39 C121,23 132,14 144,10 C137,20 130,31 122,42 Z"
+          fill="#FEF08A" stroke="#1E1B24" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Fierce Glowing Golden Eye -->
+    <polygon points="104,45 112,42 110,48" fill="#FEF9C3" stroke="#1E1B24" stroke-width="1.6" stroke-linejoin="round"/>
+    <!-- Flame Breath Wisp from Jaw -->
+    <path d="M92,51 C84,50 79,45 76,39 C83,42 87,45 92,48 Z"
+          fill="#FDE047" stroke="#1E1B24" stroke-width="1.8" stroke-linejoin="round"/>
+  </g>
+
+  <!-- ==================== 7. FLOATING VOLCANIC EMBERS & SPARKS ==================== -->
+  <g id="volcanic-embers">
+    <polygon points="44,128 47,122 50,128 47,134" fill="#FEF08A" stroke="#1E1B24" stroke-width="1.5"/>
+    <polygon points="212,126 215,120 218,126 215,132" fill="#FBBF24" stroke="#1E1B24" stroke-width="1.5"/>
+    <circle cx="38" cy="108" r="2.8" fill="#F97316" stroke="#1E1B24" stroke-width="1.5"/>
+    <circle cx="220" cy="96" r="2.5" fill="#FEF08A" stroke="#1E1B24" stroke-width="1.5"/>
+    <circle cx="96" cy="24" r="2.4" fill="#FBBF24" stroke="#1E1B24" stroke-width="1.4"/>
+    <circle cx="160" cy="18" r="2.4" fill="#FDE047" stroke="#1E1B24" stroke-width="1.4"/>
+    <circle cx="48" cy="158" r="2.2" fill="#FEF08A"/>
+    <circle cx="208" cy="156" r="2.2" fill="#FBBF24"/>
+  </g>
+</svg>

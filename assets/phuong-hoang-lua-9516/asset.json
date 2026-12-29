@@ -1,0 +1,21 @@
+{
+  "id": "phuong-hoang-lua-9516",
+  "title": "Phượng hoàng lửa",
+  "category": "illustration",
+  "method": "code-svg",
+  "status": "review",
+  "size": "1024x1024",
+  "style": "dark-fantasy",
+  "prompt": "Phượng hoàng lửa đẹp, đang bay, góc nghiêng một tí",
+  "versions": [
+    {
+      "version": "v1",
+      "file": "v1.svg",
+      "method": "code-svg",
+      "createdAt": "2026-12-29T04:59:55.000Z"
+    }
+  ],
+  "feedback": [],
+  "createdAt": "2026-12-29T04:56:39.517Z",
+  "updatedAt": "2026-12-29T04:59:55.000Z"
+}

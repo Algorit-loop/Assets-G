@@ -1,0 +1,292 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <!-- Clip paths for crisp 2-tone cel shading -->
+    <clipPath id="clip-wing-left">
+      <path d="M104 86 C88 58 60 36 22 26 C32 42 32 52 18 60 C32 68 34 76 24 86 C40 90 46 98 40 110 C58 106 72 108 86 116 L108 112 Z"/>
+    </clipPath>
+    <clipPath id="clip-wing-right">
+      <path d="M152 86 C168 58 196 36 234 26 C224 42 224 52 238 60 C224 68 222 76 232 86 C216 90 210 98 216 110 C198 106 184 108 170 116 L148 112 Z"/>
+    </clipPath>
+    <clipPath id="clip-hud-bezel">
+      <path d="M32 114 L224 114 L236 128 L236 160 L224 174 L32 174 L20 160 L20 128 Z"/>
+    </clipPath>
+    <clipPath id="clip-hp-fill">
+      <rect x="51" y="126" width="128" height="15" rx="3"/>
+    </clipPath>
+    <clipPath id="clip-fury-fill">
+      <rect x="57" y="149" width="102" height="10" rx="2.5"/>
+    </clipPath>
+    <clipPath id="clip-action-bezel">
+      <path d="M82 176 L174 176 L186 192 L186 212 L172 226 L138 226 L128 240 L118 226 L84 226 L70 212 L70 192 Z"/>
+    </clipPath>
+    <clipPath id="clip-action-face">
+      <path d="M90 187 L166 187 L174 197 L174 209 L165 217 L91 217 L82 209 L82 197 Z"/>
+    </clipPath>
+    <clipPath id="clip-horn-left">
+      <path d="M114 48 C104 34 94 22 82 14 C90 28 96 40 100 54 Z"/>
+    </clipPath>
+    <clipPath id="clip-horn-right">
+      <path d="M142 48 C152 34 162 22 174 14 C166 28 160 40 156 54 Z"/>
+    </clipPath>
+    <clipPath id="clip-dragon-neck">
+      <path d="M100 84 L112 116 L128 124 L144 116 L156 84 Z"/>
+    </clipPath>
+    <clipPath id="clip-dragon-head">
+      <path d="M104 52 C114 42 142 42 152 52 L162 68 L156 84 L148 92 L144 106 L128 112 L112 106 L108 92 L100 84 L94 68 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- ==================== GLOWING SPREAD DRAGON WINGS ==================== -->
+  <g id="wings">
+    <!-- Left Wing -->
+    <g clip-path="url(#clip-wing-left)">
+      <rect x="14" y="22" width="100" height="100" fill="#EF4444"/>
+      <!-- Radiant inner fire zones -->
+      <path d="M106 86 C88 60 64 42 30 34 C46 56 54 78 60 114 L108 114 Z" fill="#F97316"/>
+      <path d="M106 90 C90 70 72 56 46 50 C60 68 68 86 72 114 L108 114 Z" fill="#FBBF24"/>
+      <path d="M106 94 C94 80 82 70 64 66 C74 80 80 94 84 114 L108 114 Z" fill="#FEF08A"/>
+      <!-- Crisp cel shadow along lower scallops -->
+      <path d="M18 60 C34 68 38 78 24 86 C42 90 48 98 40 110 C58 106 72 108 86 116 L108 112 L104 98 C78 102 58 94 46 84 C52 74 44 62 28 54 Z" fill="#B91C1C" opacity="0.88"/>
+      <!-- Golden wing-bone top edge -->
+      <path d="M106 86 C88 58 60 36 22 26 L34 36 C62 46 84 64 100 92 Z" fill="#FBBF24"/>
+      <path d="M104 82 C88 56 62 36 22 26 L32 32 C62 40 84 56 102 82 Z" fill="#FEF08A"/>
+    </g>
+    <!-- Left Wing Inner Ribs -->
+    <path d="M84 74 C66 64 44 58 20 60 M88 86 C68 82 48 82 26 86 M92 98 C74 98 58 102 42 110" fill="none" stroke="#FBBF24" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M84 74 C66 64 44 58 20 60 M88 86 C68 82 48 82 26 86 M92 98 C74 98 58 102 42 110" fill="none" stroke="#1E1B24" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+    <!-- Left Wing Outline -->
+    <path d="M104 86 C88 58 60 36 22 26 C32 42 32 52 18 60 C32 68 34 76 24 86 C40 90 46 98 40 110 C58 106 72 108 86 116 L108 112 Z" fill="none" stroke="#1E1B24" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+
+    <!-- Right Wing -->
+    <g clip-path="url(#clip-wing-right)">
+      <rect x="142" y="22" width="100" height="100" fill="#EF4444"/>
+      <!-- Radiant inner fire zones -->
+      <path d="M150 86 C168 60 192 42 226 34 C210 56 202 78 196 114 L148 114 Z" fill="#F97316"/>
+      <path d="M150 90 C166 70 184 56 210 50 C196 68 188 86 184 114 L148 114 Z" fill="#FBBF24"/>
+      <path d="M150 94 C162 80 174 70 192 66 C182 80 176 94 172 114 L148 114 Z" fill="#FEF08A"/>
+      <!-- Crisp cel shadow along lower scallops -->
+      <path d="M238 60 C222 68 218 78 232 86 C214 90 208 98 216 110 C198 106 184 108 170 116 L148 112 L152 98 C178 102 198 94 210 84 C204 74 212 62 228 54 Z" fill="#B91C1C" opacity="0.88"/>
+      <!-- Golden wing-bone top edge -->
+      <path d="M150 86 C168 58 196 36 234 26 L222 36 C194 46 172 64 156 92 Z" fill="#FBBF24"/>
+      <path d="M152 82 C168 56 194 36 234 26 L224 32 C194 40 172 56 154 82 Z" fill="#FEF08A"/>
+    </g>
+    <!-- Right Wing Inner Ribs -->
+    <path d="M172 74 C190 64 212 58 236 60 M168 86 C188 82 208 82 230 86 M164 98 C182 98 198 102 214 110" fill="none" stroke="#FBBF24" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M172 74 C190 64 212 58 236 60 M168 86 C188 82 208 82 230 86 M164 98 C182 98 198 102 214 110" fill="none" stroke="#1E1B24" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+    <!-- Right Wing Outline -->
+    <path d="M152 86 C168 58 196 36 234 26 C224 42 224 52 238 60 C224 68 222 76 232 86 C216 90 210 98 216 110 C198 106 184 108 170 116 L148 112 Z" fill="none" stroke="#1E1B24" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+
+    <!-- Wing Tip Claw Spurs -->
+    <path d="M22 26 L14 18 L28 24 Z" fill="#FEF08A" stroke="#1E1B24" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M234 26 L242 18 L228 24 Z" fill="#FEF08A" stroke="#1E1B24" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- ==================== BOLD CARTOON RPG HUD FRAME ==================== -->
+  <g id="hud-frame">
+    <!-- Side Winged Finials -->
+    <path d="M24 124 L10 135 L16 144 L10 153 L24 164 L34 144 Z" fill="#FBBF24" stroke="#1E1B24" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M24 126 L12 135 L18 144 L26 144 Z" fill="#FEF08A"/>
+    <path d="M232 124 L246 135 L240 144 L246 153 L232 164 L222 144 Z" fill="#FBBF24" stroke="#1E1B24" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M232 126 L244 135 L238 144 L230 144 Z" fill="#FEF08A"/>
+
+    <!-- Outer Gold Bevel Plate with Crisp 2-Tone Cel Shading -->
+    <g clip-path="url(#clip-hud-bezel)">
+      <rect x="18" y="112" width="220" height="64" fill="#FBBF24"/>
+      <!-- Top highlight bevel -->
+      <path d="M20 114 L236 114 L236 126 L20 126 Z" fill="#FEF08A"/>
+      <!-- Bottom shadow bevel -->
+      <path d="M20 160 L236 160 L236 176 L20 176 Z" fill="#D97706"/>
+    </g>
+    <path d="M32 114 L224 114 L236 128 L236 160 L224 174 L32 174 L20 160 L20 128 Z" fill="none" stroke="#1E1B24" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Inner Dark Recessed Housing -->
+    <path d="M38 120 L218 120 L228 131 L228 157 L218 168 L38 168 L28 157 L28 131 Z" fill="#2A1B2E" stroke="#1E1B24" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- HP Bar Track & Cel-Shaded Fiery Fill -->
+    <rect x="49" y="124" width="158" height="19" rx="4" fill="#1E1B24" stroke="#1E1B24" stroke-width="3"/>
+    <g clip-path="url(#clip-hp-fill)">
+      <rect x="51" y="126" width="128" height="15" fill="#EF4444"/>
+      <!-- Upper cel-lit orange band -->
+      <rect x="51" y="126" width="128" height="8" fill="#F97316"/>
+      <!-- Crisp cel specular highlight bar -->
+      <rect x="53" y="127.5" width="124" height="3" rx="1.5" fill="#FEF08A"/>
+      <!-- Lower cel shadow band -->
+      <rect x="51" y="137.5" width="128" height="3.5" fill="#B91C1C"/>
+      <!-- Hot glowing leading tip -->
+      <rect x="174" y="126" width="5" height="15" fill="#FBBF24"/>
+      <rect x="176" y="127" width="3" height="13" fill="#FEF08A"/>
+    </g>
+    <!-- HP Bar Segment Dividers & Outline -->
+    <g stroke="#1E1B24" stroke-width="2.5">
+      <line x1="80" y1="126" x2="77" y2="141"/>
+      <line x1="110" y1="126" x2="107" y2="141"/>
+      <line x1="140" y1="126" x2="137" y2="141"/>
+      <line x1="170" y1="126" x2="167" y2="141"/>
+    </g>
+    <rect x="50" y="125" width="156" height="17" rx="3.5" fill="none" stroke="#1E1B24" stroke-width="3"/>
+
+    <!-- Fury / Rage Bar Track & Cel-Shaded Molten Gold Fill -->
+    <rect x="55" y="147" width="146" height="14" rx="3.5" fill="#1E1B24" stroke="#1E1B24" stroke-width="3"/>
+    <g clip-path="url(#clip-fury-fill)">
+      <rect x="57" y="149" width="102" height="10" fill="#F97316"/>
+      <!-- Upper cel-lit gold band -->
+      <rect x="57" y="149" width="102" height="5.5" fill="#FBBF24"/>
+      <!-- Specular top stripe -->
+      <rect x="59" y="150" width="98" height="2.2" rx="1" fill="#FEF08A"/>
+      <!-- Hot tip -->
+      <rect x="155" y="149" width="4" height="10" fill="#FEF08A"/>
+    </g>
+    <!-- Fury Bar Segment Dividers & Outline -->
+    <g stroke="#1E1B24" stroke-width="2.2">
+      <line x1="84" y1="149" x2="82" y2="159"/>
+      <line x1="112" y1="149" x2="110" y2="159"/>
+      <line x1="140" y1="149" x2="138" y2="159"/>
+    </g>
+    <rect x="56" y="148" width="144" height="12" rx="3" fill="none" stroke="#1E1B24" stroke-width="2.8"/>
+
+    <!-- Side Ruby Core Gems in Gold Sockets -->
+    <g id="hud-gems">
+      <!-- Left Socket -->
+      <circle cx="33" cy="144" r="11" fill="#FBBF24" stroke="#1E1B24" stroke-width="5"/>
+      <circle cx="33" cy="144" r="6.8" fill="#EF4444" stroke="#1E1B24" stroke-width="2.5"/>
+      <path d="M27.5 147 A6.8 6.8 0 0 0 38.5 147 A5 5 0 0 1 27.5 147 Z" fill="#B91C1C"/>
+      <circle cx="31" cy="141.5" r="2" fill="#FEF08A"/>
+
+      <!-- Right Socket -->
+      <circle cx="223" cy="144" r="11" fill="#FBBF24" stroke="#1E1B24" stroke-width="5"/>
+      <circle cx="223" cy="144" r="6.8" fill="#EF4444" stroke="#1E1B24" stroke-width="2.5"/>
+      <path d="M217.5 147 A6.8 6.8 0 0 0 228.5 147 A5 5 0 0 1 217.5 147 Z" fill="#B91C1C"/>
+      <circle cx="221" cy="141.5" r="2" fill="#FEF08A"/>
+    </g>
+  </g>
+
+  <!-- ==================== LOWER ACTION BUTTON ==================== -->
+  <g id="action-button">
+    <!-- Flanking Ornate Golden Scroll Brackets -->
+    <path d="M84 174 L58 174 C48 174 44 182 48 190 C52 196 62 194 68 188 L82 188 Z" fill="#FBBF24" stroke="#1E1B24" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M80 176 L58 176 C52 176 49 180 50 184 L80 184 Z" fill="#FEF08A"/>
+
+    <path d="M172 174 L198 174 C208 174 212 182 208 190 C204 196 194 194 188 188 L174 188 Z" fill="#FBBF24" stroke="#1E1B24" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M176 176 L198 176 C204 176 207 180 206 184 L176 184 Z" fill="#FEF08A"/>
+
+    <!-- Action Button Gold Shield Bezel -->
+    <g clip-path="url(#clip-action-bezel)">
+      <rect x="68" y="174" width="120" height="68" fill="#FBBF24"/>
+      <rect x="68" y="174" width="120" height="12" fill="#FEF08A"/>
+      <rect x="68" y="216" width="120" height="26" fill="#D97706"/>
+    </g>
+    <path d="M82 176 L174 176 L186 192 L186 212 L172 226 L138 226 L128 240 L118 226 L84 226 L70 212 L70 192 Z" fill="none" stroke="#1E1B24" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Inner Recessed Well -->
+    <path d="M88 184 L168 184 L177 196 L177 210 L167 220 L89 220 L79 210 L79 196 Z" fill="#1E1B24"/>
+
+    <!-- Fiery Red-Orange Cel-Shaded Button Face -->
+    <g clip-path="url(#clip-action-face)">
+      <rect x="80" y="185" width="96" height="34" fill="#EF4444"/>
+      <!-- Lit upper half -->
+      <rect x="80" y="185" width="96" height="16" fill="#F97316"/>
+      <!-- Crisp top cel highlight -->
+      <rect x="84" y="188" width="88" height="4.5" rx="2" fill="#FEF08A"/>
+      <!-- Bottom cel shadow -->
+      <rect x="80" y="211" width="96" height="8" fill="#B91C1C"/>
+    </g>
+    <path d="M90 187 L166 187 L174 197 L174 209 L165 217 L91 217 L82 209 L82 197 Z" fill="none" stroke="#1E1B24" stroke-width="3.5" stroke-linejoin="round"/>
+
+    <!-- Center Golden Flame Emblem & Side Rivets -->
+    <path d="M128 190 C133 196 138 200 136 207 C135 211 131 214 128 214 C125 214 121 211 120 207 C118 200 123 196 128 190 Z" fill="#FBBF24" stroke="#1E1B24" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M128 195 C131 199 132 204 128 210 C124 204 125 199 128 195 Z" fill="#FEF08A"/>
+    <polygon points="102,199 107,203 102,207 97,203" fill="#FEF08A" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="154,199 159,203 154,207 149,203" fill="#FEF08A" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- ==================== GOLDEN FIRE DRAGON CREST (CROWN) ==================== -->
+  <g id="dragon-crest">
+    <!-- Crest Dark Shield Backing Rim -->
+    <path d="M128 22 L156 38 L164 76 L146 112 L128 122 L110 112 L92 76 L100 38 Z" fill="#2A1B2E" stroke="#1E1B24" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M128 26 L152 40 L159 75 L143 108 L128 117 L113 108 L97 75 L104 40 Z" fill="none" stroke="#FBBF24" stroke-width="3" stroke-linejoin="round"/>
+
+    <!-- Sweeping Ribbed Golden Horns -->
+    <g clip-path="url(#clip-horn-left)">
+      <rect x="80" y="12" width="38" height="44" fill="#FBBF24"/>
+      <path d="M82 14 C94 24 102 36 108 52 L114 48 C106 32 96 20 82 14 Z" fill="#FEF08A"/>
+      <path d="M82 14 C88 28 94 40 98 54 L103 52 C97 38 90 26 82 14 Z" fill="#D97706"/>
+    </g>
+    <path d="M114 48 C104 34 94 22 82 14 C90 28 96 40 100 54 Z" fill="none" stroke="#1E1B24" stroke-width="5" stroke-linejoin="round"/>
+
+    <g clip-path="url(#clip-horn-right)">
+      <rect x="138" y="12" width="38" height="44" fill="#FBBF24"/>
+      <path d="M174 14 C162 24 154 36 148 52 L142 48 C150 32 160 20 174 14 Z" fill="#FEF08A"/>
+      <path d="M174 14 C168 28 162 40 158 54 L153 52 C159 38 166 26 174 14 Z" fill="#D97706"/>
+    </g>
+    <path d="M142 48 C152 34 162 22 174 14 C166 28 160 40 156 54 Z" fill="none" stroke="#1E1B24" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Flared Golden Cheek Fins -->
+    <path d="M102 62 L74 56 L88 70 L76 80 L98 78 Z" fill="#FBBF24" stroke="#1E1B24" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M100 64 L79 59 L92 67 Z" fill="#FEF08A"/>
+    <path d="M154 62 L182 56 L168 70 L180 80 L158 78 Z" fill="#FBBF24" stroke="#1E1B24" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M156 64 L177 59 L164 67 Z" fill="#FEF08A"/>
+
+    <!-- Armored Dragon Neck & Golden Ventral Collar Plates -->
+    <g clip-path="url(#clip-dragon-neck)">
+      <rect x="96" y="80" width="64" height="48" fill="#EF4444"/>
+      <path d="M100 84 L114 118 L108 122 L96 86 Z" fill="#B91C1C"/>
+      <path d="M156 84 L142 118 L148 122 L160 86 Z" fill="#B91C1C"/>
+      <!-- Center golden ventral chest plates -->
+      <path d="M114 92 L142 92 L136 122 L128 126 L120 122 Z" fill="#FBBF24"/>
+      <path d="M122 94 L134 94 L131 122 L128 124 L125 122 Z" fill="#FEF08A"/>
+      <path d="M114 103 Q128 108 142 103 M116 113 Q128 118 140 113" fill="none" stroke="#1E1B24" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+    <path d="M100 84 L112 116 L128 124 L144 116 L156 84 Z" fill="none" stroke="#1E1B24" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Golden Shoulder Collar Plates Locking onto HUD Top -->
+    <path d="M106 96 L84 104 L92 120 L114 114 Z" fill="#FBBF24" stroke="#1E1B24" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M150 96 L172 104 L164 120 L142 114 Z" fill="#FBBF24" stroke="#1E1B24" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Dragon Head (Heroic Front Crest) -->
+    <g clip-path="url(#clip-dragon-head)">
+      <rect x="90" y="40" width="76" height="76" fill="#EF4444"/>
+      <!-- Upper cel-lit orange forehead & snout bridge -->
+      <path d="M102 52 C116 42 140 42 154 52 L162 68 L142 78 L128 84 L114 78 L94 68 Z" fill="#F97316"/>
+      <!-- Golden crown ridge & snout crest -->
+      <path d="M128 42 L138 56 L133 82 L128 88 L123 82 L118 56 Z" fill="#FBBF24"/>
+      <path d="M128 44 L133 56 L130 82 L128 86 L126 82 L123 56 Z" fill="#FEF08A"/>
+      <!-- Crisp cel shadow on sides & lower jaw -->
+      <path d="M94 68 L112 80 L114 106 L106 92 L98 82 Z" fill="#B91C1C"/>
+      <path d="M162 68 L144 80 L142 106 L150 92 L158 82 Z" fill="#B91C1C"/>
+      <!-- Golden jawline trim -->
+      <path d="M110 98 L128 106 L146 98 L144 108 L128 114 L112 108 Z" fill="#FBBF24"/>
+    </g>
+
+    <!-- Open Roaring Maw, Inner Fire & Sharp Fangs -->
+    <path d="M112 84 L128 88 L144 84 L140 100 L128 104 L116 100 Z" fill="#1E1B24"/>
+    <!-- Inner fire core -->
+    <path d="M121 90 Q128 87 135 90 Q133 98 128 100 Q123 98 121 90 Z" fill="#F97316"/>
+    <path d="M124 91 Q128 89 132 91 Q130 96 128 97 Q126 96 124 91 Z" fill="#FEF08A"/>
+    <!-- Sharp White Fangs -->
+    <path d="M114 84 L118 93 L121 85 Z" fill="#FFFBEB" stroke="#1E1B24" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M142 84 L138 93 L135 85 Z" fill="#FFFBEB" stroke="#1E1B24" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M119 100 L122 93 L125 101 Z" fill="#FFFBEB" stroke="#1E1B24" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M137 100 L134 93 L131 101 Z" fill="#FFFBEB" stroke="#1E1B24" stroke-width="2" stroke-linejoin="round"/>
+
+    <!-- Fierce Glowing Dragon Eyes & Golden Brow Plates -->
+    <path d="M101 62 L122 68 L119 77 L104 72 Z" fill="#1E1B24"/>
+    <path d="M104 65 L119 69 L117 74 L106 71 Z" fill="#FBBF24"/>
+    <path d="M108 66 L116 69 L115 72 L109 70 Z" fill="#FFFFFF"/>
+
+    <path d="M155 62 L134 68 L137 77 L152 72 Z" fill="#1E1B24"/>
+    <path d="M152 65 L137 69 L139 74 L150 71 Z" fill="#FBBF24"/>
+    <path d="M148 66 L140 69 L141 72 L147 70 Z" fill="#FFFFFF"/>
+
+    <!-- Bold Head Outline & Internal Ink Lines -->
+    <path d="M104 52 C114 42 142 42 152 52 L162 68 L156 84 L148 92 L144 106 L128 112 L112 106 L108 92 L100 84 L94 68 Z" fill="none" stroke="#1E1B24" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M104 56 L123 66 M152 56 L133 66 M123 80 L125 83 M133 80 L131 83" fill="none" stroke="#1E1B24" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- ==================== CEL-SHADED RADIANT EMBERS ==================== -->
+  <g id="embers">
+    <path d="M46 14 L49 21 L56 24 L49 27 L46 34 L43 27 L36 24 L43 21 Z" fill="#FBBF24" stroke="#1E1B24" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M210 14 L213 21 L220 24 L213 27 L210 34 L207 27 L200 24 L207 21 Z" fill="#FBBF24" stroke="#1E1B24" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M36 186 L39 192 L45 195 L39 198 L36 204 L33 198 L27 195 L33 192 Z" fill="#FEF08A" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M220 186 L223 192 L229 195 L223 198 L220 204 L217 198 L211 195 L217 192 Z" fill="#FEF08A" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+</svg>

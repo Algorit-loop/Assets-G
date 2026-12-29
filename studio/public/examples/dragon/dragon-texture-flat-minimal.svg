@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <clipPath id="tile-clip">
+      <rect width="256" height="256"/>
+    </clipPath>
+
+    <!-- Crimson-Red Golden Dragon Scale -->
+    <g id="scale-red">
+      <!-- Deep crimson cast shadow -->
+      <path d="M -32 -12 L -32 25.5 C -33 41, -13 53.5, 0 59.8 C 13 53.5, 33 41, 32 25.5 L 32 -12 Z" fill="#7F1D1D"/>
+      <!-- Outer radiant gold arc rim -->
+      <path d="M -32 -12 L -32 24 C -32 39, -13 50, 0 56 C 13 50, 32 39, 32 24 L 32 -12 Z" fill="#FDE047"/>
+      <!-- Inner amber gold bevel -->
+      <path d="M -30.2 -12 L -30.2 24 C -30.2 37.8, -12.5 48.2, 0 53.8 C 12.5 48.2, 30.2 37.8, 30.2 24 L 30.2 -12 Z" fill="#F59E0B"/>
+      <!-- Crimson dragon scale body -->
+      <path d="M -28 -12 L -28 24 C -28 36.4, -11.5 46.2, 0 51.2 C 11.5 46.2, 28 36.4, 28 24 L 28 -12 Z" fill="#DC2626"/>
+      <!-- Fiery orange-red inner flame crest -->
+      <path d="M 0 6 C 7 15, 11 23, 11 29 C 11 35, 5 41, 0 45 C -5 41, -11 35, -11 29 C -11 23, -7 15, 0 6 Z" fill="#EA580C"/>
+      <!-- Bright orange center spine -->
+      <path d="M 0 12 L 3.5 27 L 0 41 L -3.5 27 Z" fill="#F97316"/>
+    </g>
+
+    <!-- Fiery-Orange Golden Dragon Scale -->
+    <g id="scale-orange">
+      <!-- Deep crimson cast shadow -->
+      <path d="M -32 -12 L -32 25.5 C -33 41, -13 53.5, 0 59.8 C 13 53.5, 33 41, 32 25.5 L 32 -12 Z" fill="#7F1D1D"/>
+      <!-- Outer radiant gold arc rim -->
+      <path d="M -32 -12 L -32 24 C -32 39, -13 50, 0 56 C 13 50, 32 39, 32 24 L 32 -12 Z" fill="#FDE047"/>
+      <!-- Inner amber gold bevel -->
+      <path d="M -30.2 -12 L -30.2 24 C -30.2 37.8, -12.5 48.2, 0 53.8 C 12.5 48.2, 30.2 37.8, 30.2 24 L 30.2 -12 Z" fill="#F59E0B"/>
+      <!-- Fiery orange dragon scale body -->
+      <path d="M -28 -12 L -28 24 C -28 36.4, -11.5 46.2, 0 51.2 C 11.5 46.2, 28 36.4, 28 24 L 28 -12 Z" fill="#EA580C"/>
+      <!-- Bright flame inner crest -->
+      <path d="M 0 6 C 7 15, 11 23, 11 29 C 11 35, 5 41, 0 45 C -5 41, -11 35, -11 29 C -11 23, -7 15, 0 6 Z" fill="#F97316"/>
+      <!-- Golden-amber center spine -->
+      <path d="M 0 12 L 3.5 27 L 0 41 L -3.5 27 Z" fill="#F59E0B"/>
+    </g>
+  </defs>
+
+  <!-- Base background -->
+  <rect width="256" height="256" fill="#7F1D1D"/>
+
+  <!-- Seamless overlapping scale rows (back-to-front: row 8 down to row -1) -->
+  <g clip-path="url(#tile-clip)">
+    <!-- Row 8 (y = 256) -->
+    <use href="#scale-red" x="0" y="256"/>
+    <use href="#scale-red" x="64" y="256"/>
+    <use href="#scale-red" x="128" y="256"/>
+    <use href="#scale-red" x="192" y="256"/>
+    <use href="#scale-red" x="256" y="256"/>
+
+    <!-- Row 7 (y = 224) -->
+    <use href="#scale-orange" x="32" y="224"/>
+    <use href="#scale-orange" x="96" y="224"/>
+    <use href="#scale-orange" x="160" y="224"/>
+    <use href="#scale-orange" x="224" y="224"/>
+
+    <!-- Row 6 (y = 192) -->
+    <use href="#scale-red" x="0" y="192"/>
+    <use href="#scale-red" x="64" y="192"/>
+    <use href="#scale-red" x="128" y="192"/>
+    <use href="#scale-red" x="192" y="192"/>
+    <use href="#scale-red" x="256" y="192"/>
+
+    <!-- Row 5 (y = 160) -->
+    <use href="#scale-orange" x="32" y="160"/>
+    <use href="#scale-orange" x="96" y="160"/>
+    <use href="#scale-orange" x="160" y="160"/>
+    <use href="#scale-orange" x="224" y="160"/>
+
+    <!-- Row 4 (y = 128) -->
+    <use href="#scale-red" x="0" y="128"/>
+    <use href="#scale-red" x="64" y="128"/>
+    <use href="#scale-red" x="128" y="128"/>
+    <use href="#scale-red" x="192" y="128"/>
+    <use href="#scale-red" x="256" y="128"/>
+
+    <!-- Row 3 (y = 96) -->
+    <use href="#scale-orange" x="32" y="96"/>
+    <use href="#scale-orange" x="96" y="96"/>
+    <use href="#scale-orange" x="160" y="96"/>
+    <use href="#scale-orange" x="224" y="96"/>
+
+    <!-- Row 2 (y = 64) -->
+    <use href="#scale-red" x="0" y="64"/>
+    <use href="#scale-red" x="64" y="64"/>
+    <use href="#scale-red" x="128" y="64"/>
+    <use href="#scale-red" x="192" y="64"/>
+    <use href="#scale-red" x="256" y="64"/>
+
+    <!-- Row 1 (y = 32) -->
+    <use href="#scale-orange" x="32" y="32"/>
+    <use href="#scale-orange" x="96" y="32"/>
+    <use href="#scale-orange" x="160" y="32"/>
+    <use href="#scale-orange" x="224" y="32"/>
+
+    <!-- Row 0 (y = 0) -->
+    <use href="#scale-red" x="0" y="0"/>
+    <use href="#scale-red" x="64" y="0"/>
+    <use href="#scale-red" x="128" y="0"/>
+    <use href="#scale-red" x="192" y="0"/>
+    <use href="#scale-red" x="256" y="0"/>
+
+    <!-- Row -1 (y = -32) -->
+    <use href="#scale-orange" x="32" y="-32"/>
+    <use href="#scale-orange" x="96" y="-32"/>
+    <use href="#scale-orange" x="160" y="-32"/>
+    <use href="#scale-orange" x="224" y="-32"/>
+  </g>
+</svg>

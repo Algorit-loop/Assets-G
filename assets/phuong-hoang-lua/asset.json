@@ -1,0 +1,21 @@
+{
+  "id": "phuong-hoang-lua",
+  "title": "Phượng hoàng lửa",
+  "category": "sprite",
+  "method": "code-canvas",
+  "status": "review",
+  "size": "256x256",
+  "style": "pixel-16bit",
+  "prompt": "Phượng hoàng lửa trong game",
+  "versions": [
+    {
+      "version": "v1",
+      "file": "v1.png",
+      "method": "code-canvas",
+      "createdAt": "2026-12-29T04:54:00.000Z"
+    }
+  ],
+  "feedback": [],
+  "createdAt": "2026-12-29T04:42:23.778Z",
+  "updatedAt": "2026-12-29T04:54:00.000Z"
+}

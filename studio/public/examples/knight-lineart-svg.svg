@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Anime / Clean Ink Line Art Knight -->
+  <g fill="#FFFFFF" stroke="#111827" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Cape flowing -->
+    <path d="M88 102 C60 128 42 174 44 218 C64 210 82 216 98 208 C118 216 142 210 162 216 C182 208 198 214 212 204 C206 162 190 122 168 102 Z"
+          fill="#EFF6FF" stroke-width="3.5"/>
+    <path d="M78 134 C66 162 60 186 64 206" fill="none" stroke-width="2"/>
+    <path d="M180 132 C192 158 196 180 194 200" fill="none" stroke-width="2"/>
+
+    <!-- Sword held diagonal -->
+    <path d="M182 32 L192 50 L186 154 L172 154 L174 50 Z" fill="#FFFFFF" stroke-width="3.2"/>
+    <path d="M182 36 L179 152" fill="none" stroke-width="1.5"/>
+    <path d="M156 152 L202 152 L198 162 L160 162 Z" fill="#F8FAFC" stroke-width="3"/>
+    <rect x="174" y="162" width="10" height="26" fill="#FFFFFF" stroke-width="3"/>
+    <circle cx="179" cy="193" r="6" fill="#FFFFFF" stroke-width="3"/>
+
+    <!-- Armored Torso -->
+    <path d="M96 104 L160 104 L152 184 L104 184 Z" fill="#FFFFFF" stroke-width="3.5"/>
+    <path d="M104 118 L128 148 L152 118" fill="none" stroke-width="2.5"/>
+    <path d="M102 160 L154 160 L152 172 L104 172 Z" fill="#F1F5F9" stroke-width="2.8"/>
+    <rect x="120" y="157" width="16" height="18" rx="2" fill="#FFFFFF" stroke-width="2.8"/>
+    <!-- Tassets / skirt plates -->
+    <path d="M104 174 L94 218 L120 218 L126 178 Z" fill="#FFFFFF" stroke-width="3"/>
+    <path d="M152 174 L162 218 L136 218 L130 178 Z" fill="#FFFFFF" stroke-width="3"/>
+
+    <!-- Pauldrons -->
+    <path d="M62 122 C64 98 84 94 100 104 L96 132 L66 134 Z" fill="#FFFFFF" stroke-width="3.5"/>
+    <path d="M70 112 L94 112 M68 122 L94 122" fill="none" stroke-width="2"/>
+    <path d="M194 122 C192 98 172 94 156 104 L160 132 L190 134 Z" fill="#FFFFFF" stroke-width="3.5"/>
+    <path d="M186 112 L162 112 M188 122 L162 122" fill="none" stroke-width="2"/>
+
+    <!-- Shield -->
+    <path d="M40 124 L100 124 L100 166 C100 190 70 210 70 210 C70 210 40 190 40 166 Z"
+          fill="#FFFFFF" stroke-width="3.5"/>
+    <path d="M48 132 L92 132 L92 164 C92 182 70 198 70 198 C70 198 48 182 48 164 Z"
+          fill="#EFF6FF" stroke-width="2"/>
+    <path d="M70 138 L70 188 M56 156 L84 156" fill="none" stroke-width="3"/>
+
+    <!-- Plume crest -->
+    <path d="M128 40 C142 18 176 20 182 48 C168 42 152 42 136 52" fill="#FFFFFF" stroke-width="3"/>
+    <path d="M140 36 C154 26 168 28 176 40" fill="none" stroke-width="1.8"/>
+
+    <!-- Helmet (angular anime knight style) -->
+    <path d="M96 84 C96 52 112 40 128 40 C144 40 160 52 160 84 L148 112 L128 122 L108 112 Z"
+          fill="#FFFFFF" stroke-width="3.5"/>
+    <path d="M100 76 L156 76 L146 98 L128 106 L110 98 Z" fill="#1E293B" stroke-width="2.5"/>
+    <path d="M112 86 L122 90 M144 86 L134 90" fill="none" stroke="#93C5FD" stroke-width="2.5"/>
+    <path d="M128 40 L128 74" fill="none" stroke-width="2.2"/>
+    <!-- Subtle hatching lines -->
+    <path d="M142 52 L152 60 M146 62 L154 68" fill="none" stroke-width="1.4" opacity="0.6"/>
+  </g>
+</svg>

@@ -1,0 +1,362 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <!-- Rounded 16px frame clip -->
+    <clipPath id="frameClip">
+      <rect x="0" y="0" width="256" height="256" rx="16"/>
+    </clipPath>
+
+    <!-- Fiery Sunset Sky Gradient -->
+    <linearGradient id="skyGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#3B0712"/>
+      <stop offset="28%" stop-color="#88131B"/>
+      <stop offset="62%" stop-color="#EA580C"/>
+      <stop offset="88%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#FDE047"/>
+    </linearGradient>
+
+    <!-- Warm Sun Halo Glow -->
+    <radialGradient id="sunHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#FBBF24" stop-opacity="0.55"/>
+      <stop offset="80%" stop-color="#F97316" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#F97316" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Glowing Wing Fire Gradients -->
+    <linearGradient id="wingLeftGrad" x1="100%" y1="65%" x2="5%" y2="15%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="38%" stop-color="#FBBF24"/>
+      <stop offset="72%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#DC2626"/>
+    </linearGradient>
+    <linearGradient id="wingRightGrad" x1="0%" y1="65%" x2="95%" y2="15%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="38%" stop-color="#FBBF24"/>
+      <stop offset="72%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#DC2626"/>
+    </linearGradient>
+
+    <!-- Molten Lava Pool Gradient -->
+    <linearGradient id="lavaGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#EA580C"/>
+      <stop offset="45%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+
+    <!-- Tail & Crest Flame Gradient -->
+    <linearGradient id="flameGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#DC2626"/>
+      <stop offset="48%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#FEF08A"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#frameClip)">
+    <!-- 1. FIERY SUNSET SKY & SUN DISC -->
+    <rect x="0" y="0" width="256" height="256" fill="url(#skyGrad)"/>
+    <circle cx="128" cy="108" r="88" fill="url(#sunHalo)"/>
+    <!-- Crisp Cel-Shaded Sun Disc -->
+    <circle cx="128" cy="108" r="48" fill="#FDE047"/>
+    <circle cx="128" cy="108" r="37" fill="#FEF08A"/>
+
+    <!-- Stylized Volcanic Sunset Clouds -->
+    <g id="sky-clouds">
+      <path d="M-8 38 C28 32 54 44 82 36 C96 32 106 24 126 24 C104 16 74 14 48 20 C26 25 8 18 -8 20 Z"
+            fill="#5C111B"/>
+      <path d="M18 37 C44 35 66 42 94 35 C78 41 48 42 18 37 Z"
+            fill="#F97316"/>
+      <path d="M264 34 C228 28 200 42 172 34 C156 29 144 20 128 22 C152 12 184 12 212 18 C234 23 250 18 264 20 Z"
+            fill="#5C111B"/>
+      <path d="M240 33 C214 31 190 40 162 33 C178 39 208 40 240 33 Z"
+            fill="#F97316"/>
+      <!-- Mid-sky ember cloud wisps -->
+      <path d="M14 78 C36 72 58 78 78 72 C62 82 38 84 14 78 Z" fill="#991B1B"/>
+      <path d="M242 78 C220 72 198 78 178 72 C194 82 218 84 242 78 Z" fill="#991B1B"/>
+    </g>
+
+    <!-- 2. DISTANT VOLCANIC PEAKS & LAVA FALLS -->
+    <g id="distant-mountains">
+      <!-- Left distant volcano -->
+      <path d="M-8 206 L18 134 L34 114 L46 114 L64 142 L94 176 L94 214 L-8 214 Z"
+            fill="#3B131D" stroke="#1E1B24" stroke-width="3.5" stroke-linejoin="round"/>
+      <!-- Left volcano warm sun-lit slope -->
+      <path d="M46 114 L64 142 L92 174 L82 178 L54 144 L40 118 Z"
+            fill="#7C2D12"/>
+      <!-- Left distant lava stream -->
+      <path d="M38 115 C42 128 36 144 42 160 C46 172 40 186 44 200 L50 200 C48 184 52 172 48 158 C44 144 48 128 43 115 Z"
+            fill="#F97316"/>
+      <path d="M40 116 C43 128 38 144 44 160 L46 160 C42 144 45 128 42 116 Z"
+            fill="#FEF08A"/>
+
+      <!-- Right distant volcanic ridge -->
+      <path d="M162 178 L192 144 L212 118 L224 118 L244 146 L264 136 L264 214 L162 214 Z"
+            fill="#3B131D" stroke="#1E1B24" stroke-width="3.5" stroke-linejoin="round"/>
+      <!-- Right ridge warm rim -->
+      <path d="M212 118 L192 144 L166 174 L176 178 L200 148 L216 122 Z"
+            fill="#7C2D12"/>
+      <!-- Right distant lava fall -->
+      <path d="M216 119 C212 136 218 154 210 172 C206 184 210 194 208 202 L214 202 C216 192 214 182 218 170 C224 152 218 134 220 119 Z"
+            fill="#F97316"/>
+    </g>
+
+    <!-- 3. MOLTEN LAVA CAVERN MOAT (Background/Midground Floor) -->
+    <g id="lava-pool">
+      <rect x="-4" y="198" width="264" height="62" fill="url(#lavaGrad)" stroke="#1E1B24" stroke-width="4"/>
+      <!-- Bright molten magma ribbons -->
+      <path d="M12 218 C46 210 74 226 106 220 C138 214 168 228 206 218 C226 212 242 218 252 214 L252 226 C234 232 212 226 184 234 C150 242 112 228 74 236 C44 242 22 232 4 236 Z"
+            fill="#FEF08A"/>
+      <path d="M36 244 C68 238 98 250 132 244 C168 238 202 250 236 242 L248 254 L14 254 Z"
+            fill="#FDE047"/>
+      <!-- Cooled dark obsidian lava crust islands -->
+      <path d="M28 224 L54 220 L62 228 L44 232 L24 230 Z"
+            fill="#27202E" stroke="#1E1B24" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M192 226 L220 222 L232 230 L208 234 L188 230 Z"
+            fill="#27202E" stroke="#1E1B24" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M52 244 L76 240 L84 248 L58 250 Z"
+            fill="#27202E" stroke="#1E1B24" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M174 244 L200 241 L206 249 L180 250 Z"
+            fill="#27202E" stroke="#1E1B24" stroke-width="3.5" stroke-linejoin="round"/>
+    </g>
+
+    <!-- 4. CAVERN SANCTUARY OBSIDIAN ARCH PILLARS (Left & Right Framing) -->
+    <g id="cavern-pillars">
+      <!-- Left Obsidian Cliff & Stalactites -->
+      <path d="M-4 -4 L64 -4 L44 22 L28 18 L24 44 L14 54 L22 92 L12 130 L28 164 L18 196 L38 220 L26 258 L-4 258 Z"
+            fill="#2B2333" stroke="#1E1B24" stroke-width="4.5" stroke-linejoin="round"/>
+      <!-- Left Cliff Cel Shadow -->
+      <path d="M-4 -4 L26 -4 L18 28 L8 58 L14 96 L4 136 L14 176 L6 218 L16 258 L-4 258 Z"
+            fill="#191420"/>
+      <!-- Left Cliff Lava Rim Bounce -->
+      <path d="M22 92 L12 130 L28 164 L18 196 L38 220 L26 258 L18 258 L28 222 L10 196 L20 164 L6 130 L16 92 Z"
+            fill="#C2410C"/>
+      <!-- Left Glowing Magma Crack -->
+      <path d="M10 166 L18 182 L12 198" fill="none" stroke="#F97316" stroke-width="2.5" stroke-linecap="round"/>
+
+      <!-- Right Obsidian Cliff & Stalactites -->
+      <path d="M260 -4 L192 -4 L212 22 L228 18 L232 44 L242 54 L234 92 L244 130 L228 164 L238 196 L218 220 L230 258 L260 258 Z"
+            fill="#2B2333" stroke="#1E1B24" stroke-width="4.5" stroke-linejoin="round"/>
+      <!-- Right Cliff Cel Shadow -->
+      <path d="M260 -4 L230 -4 L238 28 L248 58 L242 96 L252 136 L242 176 L250 218 L240 258 L260 258 Z"
+            fill="#191420"/>
+      <!-- Right Cliff Lava Rim Bounce -->
+      <path d="M234 92 L244 130 L228 164 L238 196 L218 220 L230 258 L238 258 L228 222 L246 196 L236 164 L250 130 L240 92 Z"
+            fill="#C2410C"/>
+      <!-- Right Glowing Magma Crack -->
+      <path d="M246 166 L238 182 L244 198" fill="none" stroke="#F97316" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- 5. CENTRAL VOLCANIC OBSIDIAN SANCTUARY PEAK -->
+    <g id="obsidian-peak">
+      <!-- Bright Lava Foam Halo around peak base -->
+      <path d="M62 246 C74 234 96 238 128 236 C160 238 182 234 194 246 L190 256 L66 256 Z"
+            fill="#FEF08A"/>
+
+      <!-- Main Jagged Obsidian Spire -->
+      <path d="M68 244 L82 204 L94 176 L90 162 L106 154 L150 154 L166 162 L162 176 L174 204 L188 244 C166 250 144 246 128 248 C112 246 90 250 68 244 Z"
+            fill="#2B2333" stroke="#1E1B24" stroke-width="4.5" stroke-linejoin="round"/>
+
+      <!-- Deep Obsidian Left Shadow Facet -->
+      <path d="M70 242 L84 204 L96 176 L92 163 L106 156 L122 156 L116 184 L108 214 L102 246 C90 247 78 245 70 242 Z"
+            fill="#191420"/>
+
+      <!-- Warm Orange Lava Bounce Light on Right & Lower Rock Edges -->
+      <path d="M150 156 L164 163 L160 176 L172 204 L186 242 C178 245 168 246 158 246 L152 212 L144 182 Z"
+            fill="#9A3412"/>
+      <path d="M158 164 L164 164 L160 176 L172 204 L184 240 L176 242 L164 206 L154 178 Z"
+            fill="#EA580C"/>
+
+      <!-- Facet Ridge Lines -->
+      <path d="M122 156 L116 186 L104 244 M140 156 L146 186 L156 244 M96 176 L118 184 L144 184 L160 176"
+            fill="none" stroke="#1E1B24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Golden Sanctuary Vein / Rune Inlay -->
+      <path d="M128 172 L134 186 L128 202 L122 186 Z"
+            fill="#F59E0B" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M128 208 L128 232"
+            fill="none" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- Top Perch Ledge Highlight -->
+      <path d="M94 162 L106 155 L150 155 L162 162 L148 165 L108 165 Z"
+            fill="#4C3F59" stroke="#1E1B24" stroke-width="3.5" stroke-linejoin="round"/>
+    </g>
+
+    <!-- 6. GOLDEN FIRE DRAGON (RỒNG LỬA HOÀNG KIM) -->
+    <g id="golden-fire-dragon">
+
+      <!-- FIERY TAIL & TAIL FLAME (Curving cleanly around left of peak below wing) -->
+      <g id="dragon-tail">
+        <!-- Blazing Tail Flame -->
+        <path d="M50 162 C34 150 36 128 48 118 C52 128 58 130 62 120 C70 132 66 148 60 162 Z"
+              fill="url(#flameGrad)" stroke="#1E1B24" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M51 156 C43 147 45 135 51 128 C55 135 58 140 57 152 Z"
+              fill="#FEF08A"/>
+
+        <!-- Tail Body -->
+        <path d="M112 146 C98 172 80 186 60 184 C46 182 42 170 48 156 L60 160 C56 168 60 172 68 172 C82 172 94 156 106 136 Z"
+              fill="#DC2626" stroke="#1E1B24" stroke-width="4.5" stroke-linejoin="round"/>
+        <!-- Tail Cel Shadow -->
+        <path d="M110 146 C98 172 80 186 60 184 C50 182 45 176 46 168 C55 178 72 180 90 166 C98 158 104 150 108 142 Z"
+              fill="#991B1B"/>
+        <!-- Tail Golden Rim -->
+        <path d="M106 156 C92 176 76 184 60 182 C52 180 48 175 48 170 C58 176 76 178 92 164 C98 158 102 154 106 152 Z"
+              fill="#FBBF24" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+        <!-- Gold Tail Spikes -->
+        <path d="M88 158 L82 146 L96 152 Z" fill="#FBBF24" stroke="#1E1B24" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M68 168 L64 156 L76 164 Z" fill="#FBBF24" stroke="#1E1B24" stroke-width="3.5" stroke-linejoin="round"/>
+      </g>
+
+      <!-- HUGE GLOWING SPREAD WINGS -->
+      <!-- Left Wing -->
+      <g id="wing-left">
+        <!-- Wing Membrane -->
+        <path d="M118 104 L68 38 L18 46 C22 72 28 96 34 114 C48 104 60 102 68 110 C80 100 92 100 100 112 C108 104 114 104 118 104 Z"
+              fill="url(#wingLeftGrad)" stroke="#1E1B24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <!-- Outer Wing Cel Shadow Band -->
+        <path d="M68 38 L18 46 C22 72 28 96 34 114 C44 106 54 104 62 106 C50 86 42 66 36 50 L68 46 Z"
+              fill="#DC2626"/>
+        <!-- Inner Golden Flame Highlight -->
+        <path d="M74 52 C86 68 98 86 108 102 C96 96 86 96 78 102 C74 86 72 68 74 52 Z"
+              fill="#FEF08A"/>
+        <!-- Wing Finger Rib Bones -->
+        <path d="M68 38 L68 108 M68 38 L100 110"
+              fill="none" stroke="#1E1B24" stroke-width="3.5" stroke-linecap="round"/>
+        <!-- Leading Wing Bone Arm -->
+        <path d="M118 104 C102 78 84 54 68 38 L18 46 C36 54 54 52 68 48 C84 64 98 84 110 106 Z"
+              fill="#DC2626" stroke="#1E1B24" stroke-width="4.5" stroke-linejoin="round"/>
+        <!-- Golden Wing-Apex Spike -->
+        <path d="M70 40 L68 24 L58 38 Z"
+              fill="#FBBF24" stroke="#1E1B24" stroke-width="4" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Right Wing -->
+      <g id="wing-right">
+        <!-- Wing Membrane -->
+        <path d="M138 104 L188 38 L238 46 C234 72 228 96 222 114 C208 104 196 102 188 110 C176 100 164 100 156 112 C148 104 142 104 138 104 Z"
+              fill="url(#wingRightGrad)" stroke="#1E1B24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <!-- Outer Wing Cel Shadow Band -->
+        <path d="M188 38 L238 46 C234 72 228 96 222 114 C212 106 202 104 194 106 C206 86 214 66 220 50 L188 46 Z"
+              fill="#DC2626"/>
+        <!-- Inner Golden Flame Highlight -->
+        <path d="M182 52 C170 68 158 86 148 102 C160 96 170 96 178 102 C182 86 184 68 182 52 Z"
+              fill="#FEF08A"/>
+        <!-- Wing Finger Rib Bones -->
+        <path d="M188 38 L188 108 M188 38 L156 110"
+              fill="none" stroke="#1E1B24" stroke-width="3.5" stroke-linecap="round"/>
+        <!-- Leading Wing Bone Arm -->
+        <path d="M138 104 C154 78 172 54 188 38 L238 46 C220 54 202 52 188 48 C172 64 158 84 146 106 Z"
+              fill="#DC2626" stroke="#1E1B24" stroke-width="4.5" stroke-linejoin="round"/>
+        <!-- Golden Wing-Apex Spike -->
+        <path d="M186 40 L188 24 L198 38 Z"
+              fill="#FBBF24" stroke="#1E1B24" stroke-width="4" stroke-linejoin="round"/>
+      </g>
+
+      <!-- TORSO, NECK & GOLDEN BELLY ARMOR -->
+      <g id="dragon-body">
+        <!-- Main Torso & Neck -->
+        <path d="M110 104 C112 88 118 76 124 68 L142 74 C138 86 142 98 148 110 C154 128 148 148 128 154 C108 148 104 126 110 104 Z"
+              fill="#EA580C" stroke="#1E1B24" stroke-width="4.5" stroke-linejoin="round"/>
+        <!-- Left Cel Shadow on Torso -->
+        <path d="M110 104 C112 90 116 78 124 70 L128 74 C122 88 120 104 120 120 C120 136 122 146 128 152 C110 148 104 126 110 104 Z"
+              fill="#991B1B"/>
+
+        <!-- Golden Shoulder Trim Plates -->
+        <path d="M104 102 C108 92 116 92 122 100 L114 112 C106 112 102 108 104 102 Z"
+              fill="#FBBF24" stroke="#1E1B24" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M152 102 C148 92 140 92 134 100 L142 112 C150 112 154 108 152 102 Z"
+              fill="#FBBF24" stroke="#1E1B24" stroke-width="3.5" stroke-linejoin="round"/>
+
+        <!-- Golden Underbelly & Throat Scales -->
+        <path d="M126 76 C134 88 138 104 140 120 C142 136 138 148 128 152 C120 146 118 134 120 120 C122 104 122 88 126 76 Z"
+              fill="#FBBF24" stroke="#1E1B24" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M130 82 C136 94 138 110 138 126 C138 136 134 144 130 148 C132 132 132 112 128 94 Z"
+              fill="#FEF08A"/>
+        <!-- Belly Segment Lines -->
+        <path d="M123 94 L136 95 M121 108 L138 109 M120 122 L139 123 M121 135 L137 136"
+              fill="none" stroke="#1E1B24" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+
+      <!-- PERCHED HIND LEGS & GOLDEN TALONS -->
+      <g id="dragon-legs">
+        <!-- Left Leg -->
+        <path d="M114 132 C100 136 96 148 106 156 L118 156 C120 148 118 140 114 132 Z"
+              fill="#DC2626" stroke="#1E1B24" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M104 152 L96 160 L108 158 Z" fill="#FBBF24" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M112 153 L107 162 L117 159 Z" fill="#FBBF24" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+
+        <!-- Right Leg -->
+        <path d="M142 132 C156 136 160 148 150 156 L138 156 C136 148 138 140 142 132 Z"
+              fill="#EA580C" stroke="#1E1B24" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M152 152 L160 160 L148 158 Z" fill="#FBBF24" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M144 153 L149 162 L139 159 Z" fill="#FBBF24" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+      </g>
+
+      <!-- HEROIC FOREARMS / CLAWS -->
+      <g id="dragon-arms">
+        <path d="M114 108 C102 114 98 124 104 132 L112 128 C110 122 114 116 118 112 Z"
+              fill="#DC2626" stroke="#1E1B24" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M102 130 L96 137 L106 134 Z" fill="#FBBF24" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+
+        <path d="M142 108 C154 114 158 124 152 132 L144 128 C146 122 142 116 138 112 Z"
+              fill="#EA580C" stroke="#1E1B24" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M154 130 L160 137 L150 134 Z" fill="#FBBF24" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+      </g>
+
+      <!-- DRAGON HEAD & GOLDEN CROWN HORNS (Heroic 3/4 Profile) -->
+      <g id="dragon-head">
+        <!-- Far Golden Horn -->
+        <path d="M134 54 C132 40 124 30 116 26 C122 36 126 46 128 58 Z"
+              fill="#D97706" stroke="#1E1B24" stroke-width="3.5" stroke-linejoin="round"/>
+
+        <!-- Lower Jaw -->
+        <path d="M132 72 L160 73 C156 80 144 83 130 78 Z"
+              fill="#991B1B" stroke="#1E1B24" stroke-width="4" stroke-linejoin="round"/>
+        <!-- Gold Chin Trim -->
+        <path d="M134 77 L156 77 C151 81 142 82 132 79 Z"
+              fill="#FBBF24"/>
+
+        <!-- Upper Head & Snout -->
+        <path d="M114 68 C114 56 124 48 136 52 L162 60 C166 64 164 70 156 72 L134 72 C126 76 116 74 114 68 Z"
+              fill="#EA580C" stroke="#1E1B24" stroke-width="4.5" stroke-linejoin="round"/>
+        <!-- Head Cel Shadow -->
+        <path d="M116 68 C116 58 122 52 130 52 L134 62 C132 68 126 72 118 71 Z"
+              fill="#991B1B"/>
+
+        <!-- Golden Brow & Cheek Armor Crest -->
+        <path d="M124 56 L146 57 L142 63 L126 62 Z"
+              fill="#FBBF24" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+
+        <!-- Near Sweeping Golden Crown Horn -->
+        <path d="M122 56 C114 42 104 32 94 28 C104 38 110 48 114 60 Z"
+              fill="#FBBF24" stroke="#1E1B24" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M118 54 C112 42 104 34 98 31 C106 38 112 46 116 56 Z"
+              fill="#FEF08A"/>
+
+        <!-- Fierce Glowing Golden Eye -->
+        <path d="M135 61 L145 59 L142 65 Z"
+              fill="#FEF08A" stroke="#1E1B24" stroke-width="2" stroke-linejoin="round"/>
+
+        <!-- Subtle Ember Breath Spark at Snout -->
+        <path d="M164 64 C172 60 178 62 182 56 C180 64 174 68 164 67 Z"
+              fill="#FEF08A" stroke="#1E1B24" stroke-width="2" stroke-linejoin="round"/>
+      </g>
+    </g>
+
+    <!-- 7. RISING VOLCANIC EMBERS & SPARKS -->
+    <g id="embers">
+      <circle cx="48" cy="186" r="3" fill="#FEF08A" stroke="#1E1B24" stroke-width="2"/>
+      <circle cx="62" cy="202" r="2.5" fill="#FBBF24"/>
+      <circle cx="204" cy="184" r="3" fill="#FEF08A" stroke="#1E1B24" stroke-width="2"/>
+      <circle cx="192" cy="200" r="2.5" fill="#FBBF24"/>
+      <circle cx="88" cy="134" r="2.5" fill="#FEF08A"/>
+      <circle cx="170" cy="138" r="2.5" fill="#FEF08A"/>
+      <path d="M40 154 L43 148 L46 154 L43 160 Z" fill="#FDE047"/>
+      <path d="M214 150 L217 144 L220 150 L217 156 Z" fill="#FDE047"/>
+      <circle cx="128" cy="22" r="2" fill="#FEF08A"/>
+      <circle cx="102" cy="18" r="1.8" fill="#FBBF24"/>
+      <circle cx="154" cy="18" r="1.8" fill="#FBBF24"/>
+    </g>
+
+    <!-- Crisp 16px Rounded Inner Frame Border -->
+    <rect x="2" y="2" width="252" height="252" rx="14" fill="none" stroke="#1E1B24" stroke-width="4"/>
+  </g>
+</svg>

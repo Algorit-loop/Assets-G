@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- UI / HUD: Knight Health & Mana Bar + Action Button -->
+  <defs>
+    <linearGradient id="uiGold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </linearGradient>
+    <linearGradient id="hpRed" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FB7185"/>
+      <stop offset="100%" stop-color="#BE123C"/>
+    </linearGradient>
+    <linearGradient id="mpBlue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="panelBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Main HUD Frame -->
+  <rect x="20" y="54" width="216" height="84" rx="14" fill="url(#panelBg)" stroke="url(#uiGold)" stroke-width="6"/>
+
+  <!-- Knight Portrait Emblem -->
+  <circle cx="58" cy="96" r="28" fill="#1E3A8A" stroke="url(#uiGold)" stroke-width="5"/>
+  <path d="M44 102 C44 82 50 76 58 76 C66 76 72 82 72 102 L66 112 L50 112 Z" fill="#E2E8F0" stroke="#0F172A" stroke-width="3"/>
+  <rect x="46" y="90" width="24" height="8" rx="3" fill="#0F172A"/>
+  <rect x="50" y="93" width="6" height="2" fill="#38BDF8"/>
+  <rect x="60" y="93" width="6" height="2" fill="#38BDF8"/>
+
+  <!-- HP Bar -->
+  <rect x="96" y="74" width="124" height="18" rx="6" fill="#0F172A" stroke="#475569" stroke-width="2"/>
+  <rect x="98" y="76" width="96" height="14" rx="4" fill="url(#hpRed)"/>
+  <rect x="102" y="78" width="88" height="4" rx="2" fill="#FFFFFF" opacity="0.3"/>
+
+  <!-- MP Bar -->
+  <rect x="96" y="102" width="108" height="14" rx="5" fill="#0F172A" stroke="#475569" stroke-width="2"/>
+  <rect x="98" y="104" width="76" height="10" rx="3" fill="url(#mpBlue)"/>
+  <rect x="102" y="106" width="68" height="3" rx="1.5" fill="#FFFFFF" opacity="0.3"/>
+
+  <!-- Action Button below -->
+  <rect x="44" y="162" width="168" height="46" rx="12" fill="#1D4ED8" stroke="url(#uiGold)" stroke-width="5"/>
+  <rect x="52" y="168" width="152" height="12" rx="6" fill="#FFFFFF" opacity="0.18"/>
+  <!-- Mini Sword Icon + Bars inside button -->
+  <path d="M84 195 L98 181 M92 178 L101 187" stroke="#FDE68A" stroke-width="4" stroke-linecap="round"/>
+  <rect x="114" y="180" width="64" height="10" rx="5" fill="#F8FAFC"/>
+</svg>

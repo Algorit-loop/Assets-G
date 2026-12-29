@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="256" height="256" shape-rendering="crispEdges">
+  <!-- 16-bit Pixel Art Knight (24x24 grid rendered crisp at 256x256) -->
+  <!-- Plume -->
+  <rect x="11" y="1" width="4" height="1" fill="#EF4444"/>
+  <rect x="12" y="2" width="5" height="2" fill="#DC2626"/>
+  <rect x="13" y="4" width="3" height="1" fill="#991B1B"/>
+
+  <!-- Helmet Outline & Silver -->
+  <rect x="8" y="4" width="8" height="1" fill="#1E293B"/>
+  <rect x="7" y="5" width="1" height="6" fill="#1E293B"/>
+  <rect x="16" y="5" width="1" height="6" fill="#1E293B"/>
+  <rect x="8" y="11" width="8" height="1" fill="#1E293B"/>
+
+  <rect x="8" y="5" width="8" height="6" fill="#CBD5E1"/>
+  <rect x="8" y="5" width="3" height="2" fill="#FFFFFF"/>
+  <rect x="14" y="5" width="2" height="6" fill="#94A3B8"/>
+  <!-- Visor -->
+  <rect x="8" y="7" width="8" height="2" fill="#0F172A"/>
+  <rect x="9" y="8" width="2" height="1" fill="#38BDF8"/>
+  <rect x="13" y="8" width="2" height="1" fill="#38BDF8"/>
+
+  <!-- Cape -->
+  <rect x="5" y="12" width="2" height="8" fill="#1D4ED8"/>
+  <rect x="17" y="12" width="2" height="8" fill="#1E3A8A"/>
+  <rect x="6" y="19" width="12" height="2" fill="#1D4ED8"/>
+
+  <!-- Torso Armor -->
+  <rect x="7" y="12" width="10" height="7" fill="#CBD5E1"/>
+  <rect x="7" y="12" width="2" height="3" fill="#94A3B8"/>
+  <rect x="15" y="12" width="2" height="3" fill="#64748B"/>
+  <rect x="10" y="12" width="4" height="3" fill="#2563EB"/>
+  <!-- Belt -->
+  <rect x="7" y="16" width="10" height="1" fill="#78350F"/>
+  <rect x="11" y="16" width="2" height="1" fill="#FBBF24"/>
+
+  <!-- Shield (Left) -->
+  <rect x="2" y="12" width="6" height="6" fill="#F59E0B"/>
+  <rect x="3" y="13" width="4" height="4" fill="#1E40AF"/>
+  <rect x="4" y="13" width="1" height="4" fill="#FDE68A"/>
+  <rect x="3" y="14" width="4" height="1" fill="#FDE68A"/>
+  <rect x="3" y="18" width="4" height="1" fill="#B45309"/>
+  <rect x="4" y="19" width="2" height="1" fill="#78350F"/>
+
+  <!-- Sword (Right) -->
+  <rect x="19" y="4" width="2" height="1" fill="#FFFFFF"/>
+  <rect x="19" y="5" width="2" height="8" fill="#E2E8F0"/>
+  <rect x="20" y="5" width="1" height="8" fill="#94A3B8"/>
+  <rect x="17" y="13" width="6" height="1" fill="#F59E0B"/>
+  <rect x="19" y="14" width="2" height="3" fill="#78350F"/>
+  <rect x="19" y="17" width="2" height="1" fill="#FBBF24"/>
+
+  <!-- Boots / Legs -->
+  <rect x="8" y="19" width="3" height="3" fill="#64748B"/>
+  <rect x="13" y="19" width="3" height="3" fill="#475569"/>
+  <rect x="7" y="22" width="4" height="1" fill="#1E293B"/>
+  <rect x="13" y="22" width="4" height="1" fill="#1E293B"/>
+</svg>

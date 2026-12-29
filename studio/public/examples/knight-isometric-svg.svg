@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Isometric Stylized Knight on Tile Pedestal -->
+  <!-- Isometric Stone Pedestal -->
+  <polygon points="128,176 206,204 128,232 50,204" fill="#CBD5E1" stroke="#475569" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="50,204 128,232 128,246 50,218" fill="#94A3B8" stroke="#475569" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="128,232 206,204 206,218 128,246" fill="#64748B" stroke="#475569" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Soft shadow on tile -->
+  <ellipse cx="128" cy="204" rx="44" ry="15" fill="#475569" opacity="0.28"/>
+
+  <!-- Cape (trailing isometric left-back) -->
+  <polygon points="104,104 66,184 114,200 132,120" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Legs -->
+  <polygon points="110,164 124,169 124,204 110,199" fill="#94A3B8" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="132,168 146,163 146,198 132,203" fill="#64748B" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Isometric Torso Block -->
+  <polygon points="128,96 164,110 128,124 92,110" fill="#F1F5F9" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="92,110 128,124 128,170 92,156" fill="#CBD5E1" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="128,124 164,110 164,156 128,170" fill="#94A3B8" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Cobalt tabard stripe -->
+  <polygon points="128,124 146,117 146,148 128,155" fill="#1D4ED8"/>
+
+  <!-- Sword upright right side -->
+  <polygon points="182,58 188,68 188,136 176,132 176,64" fill="#E2E8F0" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="164,128 198,140 198,148 164,136" fill="#F59E0B" stroke="#78350F" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="178" y="140" width="8" height="18" fill="#78350F" stroke="#451A03" stroke-width="2"/>
+
+  <!-- Isometric Shield left side -->
+  <polygon points="72,118 106,131 106,172 89,186 72,162" fill="#1E40AF" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="79,127 99,135 99,166 89,175 79,158" fill="#E2E8F0"/>
+  <path d="M89 132 L89 170 M80 148 L98 155" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Plume -->
+  <polygon points="128,30 154,24 162,48 134,54" fill="#EF4444" stroke="#7F1D1D" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <!-- Isometric Helmet Cube -->
+  <polygon points="128,44 158,56 128,68 98,56" fill="#FFFFFF" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="98,56 128,68 128,108 98,96" fill="#E2E8F0" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="128,68 158,56 158,96 128,108" fill="#94A3B8" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Visor slit -->
+  <polygon points="132,76 154,67 154,80 132,89" fill="#0F172A"/>
+  <line x1="136" y1="81" x2="150" y2="75" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+</svg>

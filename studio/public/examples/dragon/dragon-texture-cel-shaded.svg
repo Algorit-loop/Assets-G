@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Seamless Tileable Cel-Shaded 2D Texture: Golden Fire Dragon Scales (Rồng Lửa Hoàng Kim) -->
+  <defs>
+    <clipPath id="tile-clip">
+      <rect width="256" height="256"/>
+    </clipPath>
+
+    <!-- Base Cel-Shaded Golden Fire Dragon Scale -->
+    <g id="scale-base">
+      <!-- Golden bevel rim base (#FBBF24) -->
+      <path d="M-32 -36 L-32 4 C-30 16 -14 26 0 38 C14 26 30 16 32 4 L32 -36 Z" fill="#FBBF24"/>
+      <!-- Bright highlight along left golden bevel edge (#FEF08A) -->
+      <path d="M-30 4 C-28 14.5 -13 24 0 35.5 L0 29.5 C-10.5 20.5 -22 12.5 -24.5 1.5 Z" fill="#FEF08A"/>
+      <!-- Tip golden specular glint -->
+      <path d="M0 29 L3 32.5 L0 35.5 L-3 32.5 Z" fill="#FEF08A"/>
+
+      <!-- Inner red-orange dragon scale plate (#DC2626) -->
+      <path d="M-24 -36 L-24 1 C-22 11 -10 19 0 28 C10 19 22 11 24 1 L24 -36 Z" fill="#DC2626"/>
+      <!-- Crisp 2-tone lit left facet (#F97316 fiery orange) -->
+      <path d="M-24 -36 L0 -36 L0 28 C-10 19 -22 11 -24 1 Z" fill="#F97316"/>
+      <!-- Crisp cel-shaded right keel shadow & lower-right rim occlusion (#991B1B) -->
+      <path d="M0 -22 L7.5 -14 L6.5 15 L0 27 Z" fill="#991B1B"/>
+      <path d="M24 1 C22 11 10 19 0 28 L0 23.5 C8.5 16 17.5 9.5 20.5 1 Z" fill="#991B1B"/>
+      <!-- Cast shadow from overlapping upper scales (#991B1B) -->
+      <path d="M-24 -10 L0 -30 L24 -10 L24 1 C23.5 3 22.8 5 21.8 6.5 C14 -0.5 3 -8 0 -18.5 C-3 -8 -14 -0.5 -21.8 6.5 C-22.8 5 -23.5 3 -24 1 Z" fill="#991B1B"/>
+
+      <!-- Glowing ember keel highlight & left shoulder gleam (#FEF08A) -->
+      <path d="M-1.5 -15 L-5.5 -11 L-4.5 13 L-1.5 19 Z" fill="#FEF08A"/>
+      <path d="M-18.5 3.5 C-15 8 -10.5 12.5 -6 16 L-7.5 18 C-12.5 14 -17 9.5 -20 5 Z" fill="#FEF08A"/>
+
+      <!-- Interior ink lines: golden bevel seam & central dragon keel (#1E1B24) -->
+      <path d="M-24 1 C-22 11 -10 19 0 28 C10 19 22 11 24 1" fill="none" stroke="#1E1B24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M0 -17 L0 21" fill="none" stroke="#1E1B24" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- Bold cel-shaded dark outline (#1E1B24, stroke-width 5) -->
+      <path d="M-32 -36 L-32 4 C-30 16 -14 26 0 38 C14 26 30 16 32 4 L32 -36 Z" fill="none" stroke="#1E1B24" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+
+    <!-- Variant B: Ember-Veined Dragon Scale -->
+    <g id="scale-ember">
+      <path d="M-32 -36 L-32 4 C-30 16 -14 26 0 38 C14 26 30 16 32 4 L32 -36 Z" fill="#FBBF24"/>
+      <path d="M-30 4 C-28 14.5 -13 24 0 35.5 L0 29.5 C-10.5 20.5 -22 12.5 -24.5 1.5 Z" fill="#FEF08A"/>
+      <path d="M0 29 L3 32.5 L0 35.5 L-3 32.5 Z" fill="#FEF08A"/>
+
+      <path d="M-24 -36 L-24 1 C-22 11 -10 19 0 28 C10 19 22 11 24 1 L24 -36 Z" fill="#DC2626"/>
+      <path d="M-24 -36 L0 -36 L0 28 C-10 19 -22 11 -24 1 Z" fill="#F97316"/>
+      <path d="M0 -22 L7.5 -14 L6.5 15 L0 27 Z" fill="#991B1B"/>
+      <path d="M24 1 C22 11 10 19 0 28 L0 23.5 C8.5 16 17.5 9.5 20.5 1 Z" fill="#991B1B"/>
+      <path d="M-24 -10 L0 -30 L24 -10 L24 1 C23.5 3 22.8 5 21.8 6.5 C14 -0.5 3 -8 0 -18.5 C-3 -8 -14 -0.5 -21.8 6.5 C-22.8 5 -23.5 3 -24 1 Z" fill="#991B1B"/>
+
+      <path d="M-1.5 -15 L-5.5 -11 L-4.5 13 L-1.5 19 Z" fill="#FEF08A"/>
+      <path d="M-18.5 3.5 C-15 8 -10.5 12.5 -6 16 L-7.5 18 C-12.5 14 -17 9.5 -20 5 Z" fill="#FEF08A"/>
+
+      <!-- Glowing molten ember vein on shaded right facet -->
+      <path d="M6 -4 L12 0 L10 6 L15 10" fill="none" stroke="#F97316" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M6 -4 L12 0 L10 6 L15 10" fill="none" stroke="#FEF08A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <path d="M-24 1 C-22 11 -10 19 0 28 C10 19 22 11 24 1" fill="none" stroke="#1E1B24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M0 -17 L0 21" fill="none" stroke="#1E1B24" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-32 -36 L-32 4 C-30 16 -14 26 0 38 C14 26 30 16 32 4 L32 -36 Z" fill="none" stroke="#1E1B24" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+
+    <!-- Variant C: Striated & Ember-Flecked Dragon Scale -->
+    <g id="scale-crest">
+      <path d="M-32 -36 L-32 4 C-30 16 -14 26 0 38 C14 26 30 16 32 4 L32 -36 Z" fill="#FBBF24"/>
+      <path d="M-30 4 C-28 14.5 -13 24 0 35.5 L0 29.5 C-10.5 20.5 -22 12.5 -24.5 1.5 Z" fill="#FEF08A"/>
+      <path d="M0 29 L3 32.5 L0 35.5 L-3 32.5 Z" fill="#FEF08A"/>
+
+      <path d="M-24 -36 L-24 1 C-22 11 -10 19 0 28 C10 19 22 11 24 1 L24 -36 Z" fill="#DC2626"/>
+      <path d="M-24 -36 L0 -36 L0 28 C-10 19 -22 11 -24 1 Z" fill="#F97316"/>
+      <path d="M0 -22 L7.5 -14 L6.5 15 L0 27 Z" fill="#991B1B"/>
+      <path d="M24 1 C22 11 10 19 0 28 L0 23.5 C8.5 16 17.5 9.5 20.5 1 Z" fill="#991B1B"/>
+      <path d="M-24 -10 L0 -30 L24 -10 L24 1 C23.5 3 22.8 5 21.8 6.5 C14 -0.5 3 -8 0 -18.5 C-3 -8 -14 -0.5 -21.8 6.5 C-22.8 5 -23.5 3 -24 1 Z" fill="#991B1B"/>
+
+      <path d="M-1.5 -15 L-5.5 -11 L-4.5 13 L-1.5 19 Z" fill="#FEF08A"/>
+      <path d="M-18.5 3.5 C-15 8 -10.5 12.5 -6 16 L-7.5 18 C-12.5 14 -17 9.5 -20 5 Z" fill="#FEF08A"/>
+
+      <!-- Crisp armor striation & glowing ember fleck -->
+      <path d="M9 -4 Q14 2 18 6" fill="none" stroke="#991B1B" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="-13" cy="-1" r="2.2" fill="#FEF08A"/>
+
+      <path d="M-24 1 C-22 11 -10 19 0 28 C10 19 22 11 24 1" fill="none" stroke="#1E1B24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M0 -17 L0 21" fill="none" stroke="#1E1B24" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-32 -36 L-32 4 C-30 16 -14 26 0 38 C14 26 30 16 32 4 L32 -36 Z" fill="none" stroke="#1E1B24" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+
+    <!-- Glowing Cel-Shaded Ember Spark Glint -->
+    <g id="ember-glint">
+      <path d="M0 -7.5 L2.2 -2.2 L7.5 0 L2.2 2.2 L0 7.5 L-2.2 2.2 L-7.5 0 L-2.2 -2.2 Z" fill="#F97316" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M0 -4.8 L1.4 -1.4 L4.8 0 L1.4 1.4 L0 4.8 L-1.4 1.4 L-4.8 0 L-1.4 -1.4 Z" fill="#FEF08A"/>
+    </g>
+  </defs>
+
+  <!-- Solid Dark Ink Backdrop -->
+  <rect width="256" height="256" fill="#1E1B24"/>
+
+  <!-- Seamless Overlapping Dragon Scales (Bottom-to-Top Z-Order: Row 9 down to Row -1) -->
+  <g clip-path="url(#tile-clip)">
+    <!-- Row 9 (y = 288; periodic twin of Row 1) -->
+    <use href="#scale-crest" x="0" y="288"/>
+    <use href="#scale-base" x="64" y="288"/>
+    <use href="#scale-ember" x="128" y="288"/>
+    <use href="#scale-base" x="192" y="288"/>
+    <use href="#scale-crest" x="256" y="288"/>
+
+    <!-- Row 8 (y = 256; periodic twin of Row 0) -->
+    <use href="#scale-crest" x="-32" y="256"/>
+    <use href="#scale-base" x="32" y="256"/>
+    <use href="#scale-ember" x="96" y="256"/>
+    <use href="#scale-base" x="160" y="256"/>
+    <use href="#scale-crest" x="224" y="256"/>
+    <use href="#scale-base" x="288" y="256"/>
+
+    <!-- Row 7 (y = 224; periodic twin of Row -1) -->
+    <use href="#scale-base" x="0" y="224"/>
+    <use href="#scale-crest" x="64" y="224"/>
+    <use href="#scale-base" x="128" y="224"/>
+    <use href="#scale-ember" x="192" y="224"/>
+    <use href="#scale-base" x="256" y="224"/>
+
+    <!-- Row 6 (y = 192) -->
+    <use href="#scale-base" x="-32" y="192"/>
+    <use href="#scale-crest" x="32" y="192"/>
+    <use href="#scale-base" x="96" y="192"/>
+    <use href="#scale-ember" x="160" y="192"/>
+    <use href="#scale-base" x="224" y="192"/>
+    <use href="#scale-crest" x="288" y="192"/>
+
+    <!-- Row 5 (y = 160) -->
+    <use href="#scale-ember" x="0" y="160"/>
+    <use href="#scale-base" x="64" y="160"/>
+    <use href="#scale-base" x="128" y="160"/>
+    <use href="#scale-crest" x="192" y="160"/>
+    <use href="#scale-ember" x="256" y="160"/>
+
+    <!-- Row 4 (y = 128) -->
+    <use href="#scale-base" x="-32" y="128"/>
+    <use href="#scale-base" x="32" y="128"/>
+    <use href="#scale-ember" x="96" y="128"/>
+    <use href="#scale-crest" x="160" y="128"/>
+    <use href="#scale-base" x="224" y="128"/>
+    <use href="#scale-base" x="288" y="128"/>
+
+    <!-- Row 3 (y = 96) -->
+    <use href="#scale-base" x="0" y="96"/>
+    <use href="#scale-crest" x="64" y="96"/>
+    <use href="#scale-base" x="128" y="96"/>
+    <use href="#scale-ember" x="192" y="96"/>
+    <use href="#scale-base" x="256" y="96"/>
+
+    <!-- Row 2 (y = 64) -->
+    <use href="#scale-base" x="-32" y="64"/>
+    <use href="#scale-ember" x="32" y="64"/>
+    <use href="#scale-base" x="96" y="64"/>
+    <use href="#scale-crest" x="160" y="64"/>
+    <use href="#scale-base" x="224" y="64"/>
+    <use href="#scale-ember" x="288" y="64"/>
+
+    <!-- Row 1 (y = 32; periodic twin of Row 9) -->
+    <use href="#scale-crest" x="0" y="32"/>
+    <use href="#scale-base" x="64" y="32"/>
+    <use href="#scale-ember" x="128" y="32"/>
+    <use href="#scale-base" x="192" y="32"/>
+    <use href="#scale-crest" x="256" y="32"/>
+
+    <!-- Row 0 (y = 0; periodic twin of Row 8) -->
+    <use href="#scale-crest" x="-32" y="0"/>
+    <use href="#scale-base" x="32" y="0"/>
+    <use href="#scale-ember" x="96" y="0"/>
+    <use href="#scale-base" x="160" y="0"/>
+    <use href="#scale-crest" x="224" y="0"/>
+    <use href="#scale-base" x="288" y="0"/>
+
+    <!-- Row -1 (y = -32; periodic twin of Row 7) -->
+    <use href="#scale-base" x="0" y="-32"/>
+    <use href="#scale-crest" x="64" y="-32"/>
+    <use href="#scale-base" x="128" y="-32"/>
+    <use href="#scale-ember" x="192" y="-32"/>
+    <use href="#scale-base" x="256" y="-32"/>
+
+    <!-- Glowing Ember Glint Highlights (wrapping cleanly across all 4 edges) -->
+    <use href="#ember-glint" x="0" y="70"/>
+    <use href="#ember-glint" x="256" y="70"/>
+    <use href="#ember-glint" x="128" y="0"/>
+    <use href="#ember-glint" x="128" y="256"/>
+    <use href="#ember-glint" x="96" y="102"/>
+    <use href="#ember-glint" x="192" y="198"/>
+  </g>
+</svg>

@@ -1,0 +1,324 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <!-- Metallic Gold Gradients -->
+    <linearGradient id="gold-bevel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="28%" stop-color="#FACC15"/>
+      <stop offset="55%" stop-color="#EAB308"/>
+      <stop offset="82%" stop-color="#B45309"/>
+      <stop offset="100%" stop-color="#78350F"/>
+    </linearGradient>
+
+    <linearGradient id="gold-horiz" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#92400E"/>
+      <stop offset="25%" stop-color="#EAB308"/>
+      <stop offset="48%" stop-color="#FEF08A"/>
+      <stop offset="72%" stop-color="#EAB308"/>
+      <stop offset="100%" stop-color="#78350F"/>
+    </linearGradient>
+
+    <linearGradient id="gold-vert" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="45%" stop-color="#EAB308"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </linearGradient>
+
+    <linearGradient id="gold-spec" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="40%" stop-color="#FEF08A" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#EAB308" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Metallic Crimson & Fire Gradients -->
+    <linearGradient id="crimson-metal" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#F97316"/>
+      <stop offset="25%" stop-color="#DC2626"/>
+      <stop offset="65%" stop-color="#991B1B"/>
+      <stop offset="100%" stop-color="#450A0A"/>
+    </linearGradient>
+
+    <linearGradient id="shield-core" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#B91C1C"/>
+      <stop offset="45%" stop-color="#7F1D1D"/>
+      <stop offset="100%" stop-color="#3B0808"/>
+    </linearGradient>
+
+    <linearGradient id="wing-fire" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="30%" stop-color="#F97316"/>
+      <stop offset="70%" stop-color="#DC2626"/>
+      <stop offset="100%" stop-color="#7F1D1D"/>
+    </linearGradient>
+
+    <linearGradient id="wing-fire-r" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="30%" stop-color="#F97316"/>
+      <stop offset="70%" stop-color="#DC2626"/>
+      <stop offset="100%" stop-color="#7F1D1D"/>
+    </linearGradient>
+
+    <linearGradient id="blade-left" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="55%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#EAB308"/>
+    </linearGradient>
+
+    <linearGradient id="blade-right" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#CA8A04"/>
+      <stop offset="60%" stop-color="#92400E"/>
+      <stop offset="100%" stop-color="#713F12"/>
+    </linearGradient>
+
+    <linearGradient id="blade-fire-core" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="35%" stop-color="#F97316"/>
+      <stop offset="75%" stop-color="#DC2626"/>
+      <stop offset="100%" stop-color="#FEF08A"/>
+    </linearGradient>
+
+    <radialGradient id="fire-gem" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FEF9C3"/>
+      <stop offset="35%" stop-color="#F97316"/>
+      <stop offset="75%" stop-color="#DC2626"/>
+      <stop offset="100%" stop-color="#450A0A"/>
+    </radialGradient>
+
+    <radialGradient id="emblem-aura" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#F97316" stop-opacity="0.35"/>
+      <stop offset="55%" stop-color="#DC2626" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#DC2626" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Dragon Scale Pattern for Shield Interior -->
+    <pattern id="dragon-scales" width="16" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 7 Q4 13 8 7 Q12 13 16 7" stroke="#450A0A" stroke-width="1.2" fill="none" opacity="0.75"/>
+      <path d="M-8 14 Q-4 20 0 14 Q4 20 8 14 Q12 20 16 14 Q20 20 24 14" stroke="#F97316" stroke-width="0.7" fill="none" opacity="0.28"/>
+      <path d="M0 0 Q4 6 8 0 Q12 6 16 0" stroke="#F97316" stroke-width="0.7" fill="none" opacity="0.22"/>
+    </pattern>
+
+    <!-- Clip for Shield Inner Field -->
+    <clipPath id="shield-inner-clip">
+      <path d="M128 74 C146 74 166 78 176 84 C178 122 169 162 128 194 C87 162 78 122 80 84 C90 78 110 74 128 74 Z"/>
+    </clipPath>
+
+    <!-- Clip for Glossy Diagonal Sheen on Shield -->
+    <linearGradient id="shield-sheen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.28"/>
+      <stop offset="45%" stop-color="#F97316" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Soft Drop Shadow / Glow Filter -->
+    <filter id="glow-soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Subtle Transparent Fiery Aura Behind Emblem -->
+  <circle cx="128" cy="126" r="108" fill="url(#emblem-aura)"/>
+
+  <!-- Fiery Aura Wisps Rising Behind Blade Tip & Wings -->
+  <g opacity="0.85" filter="url(#glow-soft)">
+    <path d="M114 58 C105 44 111 32 117 24 C115 35 120 43 123 50 Z" fill="#F97316"/>
+    <path d="M142 58 C151 44 145 32 139 24 C141 35 136 43 133 50 Z" fill="#F97316"/>
+    <path d="M104 72 C92 60 95 46 101 39 C100 49 106 58 111 64 Z" fill="#DC2626"/>
+    <path d="M152 72 C164 60 161 46 155 39 C156 49 150 58 145 64 Z" fill="#DC2626"/>
+  </g>
+
+  <!-- ==================== DRAGON WINGS (SYMMETRICAL) ==================== -->
+  <!-- Left Dragon Wing -->
+  <g id="wing-left" stroke="#1F0904" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Wing Fire Webbing -->
+    <path d="M84 96 L28 48 C40 62 42 75 34 86 C45 92 49 104 42 115 C55 117 61 128 56 140 C67 137 77 143 84 152 Z"
+          fill="url(#wing-fire)" stroke-width="2.4"/>
+    <!-- Inner Wing Web Highlights -->
+    <path d="M82 104 L42 64 C50 74 52 84 46 92 C56 96 60 105 56 113 C65 115 72 123 70 132 Z"
+          fill="#FEF08A" opacity="0.28" stroke="none"/>
+    <!-- Wing Rib Spines (Crimson-Gold) -->
+    <path d="M84 106 L34 86" stroke="#92400E" stroke-width="3.5"/>
+    <path d="M84 106 L34 86" stroke="#FACC15" stroke-width="1.6"/>
+    <path d="M84 118 L42 115" stroke="#92400E" stroke-width="3.2"/>
+    <path d="M84 118 L42 115" stroke="#FACC15" stroke-width="1.4"/>
+    <path d="M84 130 L56 140" stroke="#92400E" stroke-width="3"/>
+    <path d="M84 130 L56 140" stroke="#FACC15" stroke-width="1.3"/>
+    <!-- Upper Golden Armored Wing Arm & Horned Claw -->
+    <path d="M88 94 C68 82 44 64 20 40 C26 42 36 45 41 44 C37 36 33 30 30 25 C40 34 48 45 55 54 C67 66 79 76 92 84 Z"
+          fill="url(#gold-bevel)" stroke-width="2.6"/>
+    <!-- Wing Arm Specular Highlight -->
+    <path d="M85 88 C67 76 47 61 28 44 C46 57 67 72 88 85 Z" fill="#FEF08A" opacity="0.75" stroke="none"/>
+  </g>
+
+  <!-- Right Dragon Wing -->
+  <g id="wing-right" stroke="#1F0904" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Wing Fire Webbing -->
+    <path d="M172 96 L228 48 C216 62 214 75 222 86 C211 92 207 104 214 115 C201 117 195 128 200 140 C189 137 179 143 172 152 Z"
+          fill="url(#wing-fire-r)" stroke-width="2.4"/>
+    <!-- Inner Wing Web Highlights -->
+    <path d="M174 104 L214 64 C206 74 204 84 210 92 C200 96 196 105 200 113 C191 115 184 123 186 132 Z"
+          fill="#FEF08A" opacity="0.22" stroke="none"/>
+    <!-- Wing Rib Spines -->
+    <path d="M172 106 L222 86" stroke="#92400E" stroke-width="3.5"/>
+    <path d="M172 106 L222 86" stroke="#EAB308" stroke-width="1.6"/>
+    <path d="M172 118 L214 115" stroke="#92400E" stroke-width="3.2"/>
+    <path d="M172 118 L214 115" stroke="#EAB308" stroke-width="1.4"/>
+    <path d="M172 130 L200 140" stroke="#92400E" stroke-width="3"/>
+    <path d="M172 130 L200 140" stroke="#EAB308" stroke-width="1.3"/>
+    <!-- Upper Golden Armored Wing Arm & Horned Claw -->
+    <path d="M168 94 C188 82 212 64 236 40 C230 42 220 45 215 44 C219 36 223 30 226 25 C216 34 208 45 201 54 C189 66 177 76 164 84 Z"
+          fill="url(#gold-bevel)" stroke-width="2.6"/>
+    <!-- Wing Arm Specular Highlight -->
+    <path d="M171 88 C189 76 209 61 228 44 C210 57 189 72 168 85 Z" fill="#FEF08A" opacity="0.55" stroke="none"/>
+  </g>
+
+  <!-- ==================== DRAGON-SCALE HERALDIC SHIELD ==================== -->
+  <g id="dragon-shield">
+    <!-- Outer Forged Gold Rim -->
+    <path d="M128 64 C150 64 174 69 186 77 C189 124 177 169 128 205 C79 169 67 124 70 77 C82 69 106 64 128 64 Z"
+          fill="url(#gold-bevel)" stroke="#1F0904" stroke-width="3" stroke-linejoin="round"/>
+
+    <!-- Beveled Inner Rim Step -->
+    <path d="M128 70 C148 70 169 75 180 81 C182 123 172 164 128 198 C84 164 74 123 76 81 C87 75 108 70 128 70 Z"
+          fill="#78350F" stroke="#1F0904" stroke-width="1.6"/>
+
+    <!-- Crimson Armored Shield Field -->
+    <path d="M128 74 C146 74 166 78 176 84 C178 122 169 162 128 194 C87 162 78 122 80 84 C90 78 110 74 128 74 Z"
+          fill="url(#shield-core)" stroke="#1F0904" stroke-width="1.6"/>
+
+    <!-- Dragon Scale Texture + Fiery Chevron + Specular Sheen Clipped to Shield -->
+    <g clip-path="url(#shield-inner-clip)">
+      <rect x="74" y="70" width="108" height="130" fill="url(#dragon-scales)"/>
+
+      <!-- Heraldic Fiery Inner V-Ribs -->
+      <path d="M78 106 L128 152 L178 106 L178 117 L128 164 L78 117 Z"
+            fill="url(#crimson-metal)" stroke="#1F0904" stroke-width="1.5"/>
+      <path d="M78 106 L128 152 L178 106" stroke="#FACC15" stroke-width="1.5" fill="none" opacity="0.85"/>
+
+      <!-- Central Glowing Emblem Ring Behind Sword -->
+      <circle cx="128" cy="120" r="28" fill="none" stroke="url(#gold-horiz)" stroke-width="4" opacity="0.9"/>
+      <circle cx="128" cy="120" r="28" fill="none" stroke="#1F0904" stroke-width="1.2"/>
+      <circle cx="128" cy="120" r="22" fill="#F97316" opacity="0.22"/>
+
+      <!-- Diagonal Glossy Specular Sheen Across Shield -->
+      <path d="M70 70 L150 70 L95 190 L70 190 Z" fill="url(#shield-sheen)"/>
+    </g>
+
+    <!-- Corner Shield Studs / Dragon Rivets -->
+    <g fill="url(#gold-vert)" stroke="#1F0904" stroke-width="1.3">
+      <circle cx="84" cy="86" r="3.2"/>
+      <circle cx="172" cy="86" r="3.2"/>
+      <circle cx="89" cy="134" r="2.8"/>
+      <circle cx="167" cy="134" r="2.8"/>
+      <circle cx="128" cy="197" r="3.2"/>
+    </g>
+
+    <!-- Top Shield Crown Finial -->
+    <path d="M114 66 L128 54 L142 66 L128 73 Z" fill="url(#gold-horiz)" stroke="#1F0904" stroke-width="2" stroke-linejoin="round"/>
+  </g>
+
+  <!-- ==================== GOLDEN FIRE DRAGON GREATSWORD ==================== -->
+  <g id="dragon-sword">
+    <!-- Sword Blade Outer Bevel (Left Lit, Right Shaded) -->
+    <!-- Left Half -->
+    <path d="M128 16 L115 36 L117 154 L128 154 Z"
+          fill="url(#blade-left)" stroke="#1F0904" stroke-width="2.4" stroke-linejoin="round"/>
+    <!-- Right Half -->
+    <path d="M128 16 L141 36 L139 154 L128 154 Z"
+          fill="url(#blade-right)" stroke="#1F0904" stroke-width="2.4" stroke-linejoin="round"/>
+
+    <!-- Serrated / Flared Ricasso Spurs Near Crossguard -->
+    <path d="M117 126 L109 135 L117 141 Z" fill="url(#gold-bevel)" stroke="#1F0904" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M139 126 L147 135 L139 141 Z" fill="url(#gold-bevel)" stroke="#1F0904" stroke-width="2" stroke-linejoin="round"/>
+
+    <!-- Molten Fiery Central Blade Fuller -->
+    <path d="M128 32 L122.5 46 L123 150 L133 150 L133.5 46 Z"
+          fill="url(#blade-fire-core)" stroke="#450A0A" stroke-width="1.3"/>
+    <!-- Glowing Dragon-Fire Vein & Runic Flame Cuts Along Fuller -->
+    <path d="M128 36 L128 144" stroke="#FEF9C3" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+    <path d="M125 66 L128 60 L131 66 M124.5 88 L128 81 L131.5 88 M124.5 110 L128 103 L131.5 110 M124.5 132 L128 125 L131.5 132"
+          stroke="#FEF08A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.85"/>
+
+    <!-- Crisp Specular Glint on Left Blade Edge -->
+    <path d="M128 19 L118 36 L120 120" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.8" fill="none"/>
+
+    <!-- ==================== SWORD GRIP & FIRE-GEM POMMEL ==================== -->
+    <!-- Grip Core (Crimson Wrapped Leather/Scales) -->
+    <path d="M121 180 L135 180 L134 214 L122 214 Z"
+          fill="url(#crimson-metal)" stroke="#1F0904" stroke-width="2.2"/>
+    <!-- Golden Spiral Wrap Bands -->
+    <path d="M121 186 L135 191 M121.5 195 L134.5 200 M122 204 L134 209"
+          stroke="#FACC15" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M121 186 L135 191 M121.5 195 L134.5 200 M122 204 L134 209"
+          stroke="#FEF08A" stroke-width="0.8" stroke-linecap="round"/>
+
+    <!-- Sculpted Golden Talon Pommel -->
+    <path d="M115 213 L141 213 L137 224 L142 230 L128 242 L114 230 L119 224 Z"
+          fill="url(#gold-bevel)" stroke="#1F0904" stroke-width="2.4" stroke-linejoin="round"/>
+    <!-- Pommel Dragon Claws Clasping Fire Gem -->
+    <circle cx="128" cy="226" r="6.8" fill="url(#fire-gem)" stroke="#1F0904" stroke-width="1.8"/>
+    <ellipse cx="126" cy="223.8" rx="2.2" ry="1.3" fill="#FEF9C3" opacity="0.9"/>
+
+    <!-- ==================== SCULPTED DRAGON CROSSGUARD ==================== -->
+    <!-- Ornate Swept-Up Dragon Wing / Horn Quillons -->
+    <path d="M112 158 C97 154 83 145 73 132 C80 147 90 159 102 167 L88 171 C98 175 110 174 118 170 Z"
+          fill="url(#gold-bevel)" stroke="#1F0904" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M144 158 C159 154 173 145 183 132 C176 147 166 159 154 167 L168 171 C158 175 146 174 138 170 Z"
+          fill="url(#gold-bevel)" stroke="#1F0904" stroke-width="2.4" stroke-linejoin="round"/>
+    <!-- Crimson Flame Inserts in Quillons -->
+    <path d="M84 146 C92 154 101 160 110 163 L103 166 C94 161 88 154 84 146 Z"
+          fill="url(#crimson-metal)" stroke="#1F0904" stroke-width="1.2"/>
+    <path d="M172 146 C164 154 155 160 146 163 L153 166 C162 161 168 154 172 146 Z"
+          fill="url(#crimson-metal)" stroke="#1F0904" stroke-width="1.2"/>
+
+    <!-- Sculpted Golden Dragon Head at Crossguard Center -->
+    <g id="dragon-head-crossguard" stroke="#1F0904" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Swept-Back Dragon Crown Horns -->
+      <path d="M118 148 C110 137 104 126 105 116 C111 124 117 134 123 145 Z"
+            fill="url(#gold-vert)" stroke-width="2.2"/>
+      <path d="M138 148 C146 137 152 126 151 116 C145 124 139 134 133 145 Z"
+            fill="url(#gold-vert)" stroke-width="2.2"/>
+
+      <!-- Cheek Frills / Mane Spikes -->
+      <path d="M113 154 L102 156 L110 164 L103 168 L115 171 Z"
+            fill="url(#crimson-metal)" stroke-width="1.8"/>
+      <path d="M143 154 L154 156 L146 164 L153 168 L141 171 Z"
+            fill="url(#crimson-metal)" stroke-width="1.8"/>
+
+      <!-- Main Sculpted Dragon Skull & Brow -->
+      <path d="M128 142 L139 148 L143 161 L137 173 L128 182 L119 173 L113 161 L117 148 Z"
+            fill="url(#gold-horiz)" stroke-width="2.5"/>
+
+      <!-- Brow Ridge & Nose Bridge Bevel -->
+      <path d="M118 152 L128 157 L138 152 L135 164 L128 176 L121 164 Z"
+            fill="url(#gold-vert)" stroke-width="1.6"/>
+      <path d="M128 144 L128 179" stroke="#FEF08A" stroke-width="1.4" opacity="0.75"/>
+
+      <!-- Fierce Glowing Dragon Eyes -->
+      <path d="M117 155 L124 158 L120 161 Z" fill="#FEF08A" stroke="#450A0A" stroke-width="1.2"/>
+      <path d="M139 155 L132 158 L136 161 Z" fill="#FEF08A" stroke="#450A0A" stroke-width="1.2"/>
+      <circle cx="121" cy="158" r="1" fill="#DC2626" stroke="none"/>
+      <circle cx="135" cy="158" r="1" fill="#DC2626" stroke="none"/>
+
+      <!-- Forehead Fire Crest Gem -->
+      <path d="M128 146 L131.5 151 L128 156 L124.5 151 Z"
+            fill="url(#fire-gem)" stroke="#1F0904" stroke-width="1.2"/>
+
+      <!-- Dragon Snout & Fangs Over Grip Collar -->
+      <path d="M121 171 L123 179 L126 174 L128 183 L130 174 L133 179 L135 171 Z"
+            fill="#FEF08A" stroke="#1F0904" stroke-width="1.5"/>
+    </g>
+  </g>
+
+  <!-- Subtle Floating Ember Sparks (Balanced, Clean Emblem Accents) -->
+  <g fill="#FEF08A" stroke="#F97316" stroke-width="0.8">
+    <circle cx="72" cy="48" r="2.1"/>
+    <circle cx="184" cy="48" r="2.1"/>
+    <circle cx="102" cy="30" r="1.6"/>
+    <circle cx="154" cy="30" r="1.6"/>
+    <circle cx="52" cy="156" r="1.7"/>
+    <circle cx="204" cy="156" r="1.7"/>
+  </g>
+</svg>

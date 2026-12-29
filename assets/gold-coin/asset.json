@@ -1,0 +1,21 @@
+{
+  "id": "gold-coin",
+  "title": "Đồng xu vàng (mẫu)",
+  "category": "icon",
+  "method": "code-svg",
+  "status": "review",
+  "size": "256x256",
+  "style": "stylized 2D game icon, cel-shaded, bold outline",
+  "prompt": "Icon đồng xu vàng hình tròn có ngôi sao ở giữa, viền nâu đậm, bóng đổ nhẹ, nền trong suốt.",
+  "versions": [
+    {
+      "version": "v1",
+      "file": "v1.svg",
+      "method": "code-svg",
+      "createdAt": "2026-12-29T02:45:00.000Z"
+    }
+  ],
+  "feedback": [],
+  "createdAt": "2026-12-29T02:45:00.000Z",
+  "updatedAt": "2026-12-29T02:45:00.000Z"
+}

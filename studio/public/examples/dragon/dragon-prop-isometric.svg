@@ -1,0 +1,321 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <!-- Glowing fire gradients for dragon wings, tail flame, and brazier -->
+    <linearGradient id="wingFireLeft" x1="100%" y1="100%" x2="10%" y2="0%">
+      <stop offset="0%" stop-color="#DC2626"/>
+      <stop offset="42%" stop-color="#F97316"/>
+      <stop offset="78%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#FEF08A"/>
+    </linearGradient>
+    <linearGradient id="wingFireRight" x1="0%" y1="100%" x2="90%" y2="0%">
+      <stop offset="0%" stop-color="#DC2626"/>
+      <stop offset="42%" stop-color="#F97316"/>
+      <stop offset="78%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#FEF08A"/>
+    </linearGradient>
+    <linearGradient id="flameUp" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#DC2626"/>
+      <stop offset="48%" stop-color="#F97316"/>
+      <stop offset="85%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#FEF08A"/>
+    </linearGradient>
+    <linearGradient id="goldLit" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="50%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <radialGradient id="brazierGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F97316" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#F97316" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- ==================== 1. ISOMETRIC STONE DIAMOND BASE ==================== -->
+  <g id="isometric-stone-base">
+    <!-- Top stone plane (brightest lit plane) -->
+    <polygon points="128,112 232,172 128,232 24,172"
+             fill="#94A3B8" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Left-front stone bevel face (mid-lit plane) -->
+    <polygon points="24,172 128,232 128,246 24,186"
+             fill="#64748B" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Right-front stone bevel face (shadow plane) -->
+    <polygon points="128,232 232,172 232,186 128,246"
+             fill="#475569" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+
+    <!-- Top bevel highlight & masonry seams -->
+    <polyline points="31,172 128,116 225,172" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+    <polygon points="128,122 214,172 128,222 42,172"
+             fill="none" stroke="#64748B" stroke-width="2" stroke-linejoin="round" opacity="0.65"/>
+    <line x1="76" y1="142" x2="180" y2="202" stroke="#64748B" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+    <line x1="180" y1="142" x2="76" y2="202" stroke="#64748B" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+    <!-- Gold corner inlays on the stone diamond -->
+    <polygon points="128,217 137,222 128,227 119,222" fill="#FBBF24" stroke="#1E1B24" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="39,167 48,172 39,177 30,172" fill="#F59E0B" stroke="#1E1B24" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="217,167 226,172 217,177 208,172" fill="#D97706" stroke="#1E1B24" stroke-width="2" stroke-linejoin="round"/>
+
+    <!-- Ground contact shadows -->
+    <polygon points="62,158 122,193 178,160 118,125" fill="#1E1B24" opacity="0.24"/>
+    <ellipse cx="176" cy="186" rx="22" ry="12" fill="#1E1B24" opacity="0.26"/>
+    <ellipse cx="64" cy="171" rx="18" ry="10" fill="#1E1B24" opacity="0.22"/>
+    <!-- Subtle warm floor glow around brazier -->
+    <ellipse cx="176" cy="182" rx="30" ry="16" fill="url(#brazierGlow)"/>
+  </g>
+
+  <!-- ==================== 2. FIERY SHRINE PEDESTAL ==================== -->
+  <g id="shrine-pedestal">
+    <!-- Lower stepped stone plinth -->
+    <polygon points="120,114 172,144 120,174 68,144"
+             fill="#94A3B8" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="68,144 120,174 120,188 68,158"
+             fill="#64748B" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="120,174 172,144 172,158 120,188"
+             fill="#475569" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Gold lower plinth trim band -->
+    <polygon points="68,144 120,174 120,179 68,149"
+             fill="#FBBF24" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="120,174 172,144 172,149 120,179"
+             fill="#D97706" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+
+    <!-- Upper carved shrine altar block -->
+    <!-- Left-front face (lit stone + gold frame + fire rune) -->
+    <polygon points="82,124 120,146 120,166 82,144"
+             fill="#64748B" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="87,130 115,146 115,160 87,144"
+             fill="#292524" stroke="#FBBF24" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="101,139 107,147 101,150 95,142"
+             fill="#F97316" stroke="#FEF08A" stroke-width="1.5" stroke-linejoin="round"/>
+
+    <!-- Right-front face (shadow stone + shaded gold frame + ember rune) -->
+    <polygon points="120,146 158,124 158,144 120,166"
+             fill="#475569" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="125,146 153,130 153,144 125,160"
+             fill="#1C1917" stroke="#D97706" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="139,139 145,142 139,150 133,147"
+             fill="#DC2626" stroke="#FBBF24" stroke-width="1.5" stroke-linejoin="round"/>
+
+    <!-- Altar gold capital molding & volcanic top slab -->
+    <polygon points="79,122 120,146 120,151 79,127"
+             fill="#FBBF24" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="120,146 161,122 161,127 120,151"
+             fill="#D97706" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="120,98 161,122 120,146 79,122"
+             fill="url(#goldLit)" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Dark basalt inlay on top of altar -->
+    <polygon points="120,104 150,122 120,140 90,122"
+             fill="#475569" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- ==================== 3. GOLDEN FIRE DRAGON STATUE ==================== -->
+  <!-- Far Wing (Right side, behind torso & head) -->
+  <g id="dragon-wing-far">
+    <path d="M132,78 L166,22 L212,26 C206,48 198,68 190,84 C178,78 168,80 160,90 C150,84 140,84 134,92 Z"
+          fill="url(#wingFireRight)" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- Dark crimson outer edge cel band -->
+    <path d="M166,22 L212,26 C206,48 198,68 190,84 C181,79 173,80 167,85 C177,66 186,46 193,31 L164,30 Z"
+          fill="#DC2626"/>
+    <!-- Bright radiant core near spine -->
+    <path d="M163,34 C154,50 146,66 140,82 C148,78 156,79 162,84 C166,68 167,50 163,34 Z"
+          fill="#FEF08A"/>
+    <!-- Wing membrane ribs -->
+    <path d="M166,23 L160,88 M166,23 L184,82"
+          fill="none" stroke="#1E1B24" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Gold-trimmed leading wing bone -->
+    <path d="M130,82 C141,58 153,36 166,22 L212,26 C195,35 178,38 165,37 C154,51 144,68 136,86 Z"
+          fill="#B91C1C" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Gold wing-thumb spike -->
+    <path d="M161,26 L160,12 L171,23 Z"
+          fill="#FBBF24" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Coiled Fiery Tail (Sweeping down-left across stone base) -->
+  <g id="dragon-tail">
+    <!-- Tail flame tip -->
+    <path d="M51,158 C34,148 36,128 48,116 C51,128 57,132 62,122 C69,134 66,150 58,160 Z"
+          fill="url(#flameUp)" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M52,153 C44,144 45,133 52,127 C55,135 58,139 58,150 Z"
+          fill="#FEF08A"/>
+
+    <!-- Clean non-intersecting S-curved tail body -->
+    <path d="M104,112 C84,122 72,138 66,151 C61,160 54,158 48,153 C45,163 54,175 72,174 C90,173 98,156 102,138 C104,130 108,125 112,122 Z"
+          fill="#DC2626" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Tail lit red-orange upper scale ridge -->
+    <path d="M103,115 C85,125 74,140 68,153 C64,160 56,161 50,156 C56,164 66,165 75,157 C84,148 92,132 106,121 Z"
+          fill="#F97316"/>
+    <!-- Tail golden underbelly trim -->
+    <path d="M48,158 C51,168 62,174 75,172 C88,170 96,158 100,144 C94,158 83,167 70,167 C59,167 52,163 48,158 Z"
+          fill="#FBBF24" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Dorsal golden tail spikes -->
+    <path d="M84,127 L75,117 L91,121 Z" fill="#FBBF24" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M71,143 L61,134 L77,137 Z" fill="#FBBF24" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Far Forearm & Far Hind Leg (Darker shaded plane on right) -->
+  <g id="dragon-far-limbs">
+    <!-- Far hind leg gripping right altar edge -->
+    <path d="M134,104 C144,108 148,116 142,125 L150,127 L146,132 L132,130 C131,122 134,114 134,104 Z"
+          fill="#991B1B" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M144,127 L154,131 L143,133 Z" fill="#D97706" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+
+    <!-- Far forelimb braced toward front-right -->
+    <path d="M134,82 C145,86 151,94 152,104 L143,107 C140,99 135,93 128,89 Z"
+          fill="#991B1B" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M149,103 L158,108 L147,109 Z" fill="#D97706" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M143,105 L150,113 L140,110 Z" fill="#D97706" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Dragon Torso, Neck & Golden Belly Plates -->
+  <g id="dragon-torso">
+    <!-- Main body & arched neck silhouette -->
+    <path d="M104,88 C105,72 111,59 121,51 L138,57 C134,70 135,82 140,93 C144,106 140,120 126,127 C114,131 102,125 99,114 C96,104 99,95 104,88 Z"
+          fill="#DC2626" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Lit red-orange upper left scale plane -->
+    <path d="M105,88 C107,73 113,61 122,54 L127,57 C120,68 117,81 116,95 C115,108 116,119 120,126 C109,128 101,122 99,113 C97,104 100,95 105,88 Z"
+          fill="#EF4444"/>
+    <!-- Right side deep crimson shadow -->
+    <path d="M134,62 C132,74 133,85 138,95 C142,107 139,119 128,125 C135,116 135,103 130,90 C128,80 129,70 134,62 Z"
+          fill="#991B1B"/>
+
+    <!-- Dorsal gold crest spines along neck -->
+    <path d="M113,64 L100,59 L110,72 Z" fill="#FBBF24" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M108,77 L95,74 L105,85 Z" fill="#FBBF24" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+
+    <!-- Golden Throat & Chest Armor Plates -->
+    <path d="M123,56 C130,68 134,82 138,95 C141,108 136,120 125,127 C118,120 116,107 117,94 C118,81 118,68 123,56 Z"
+          fill="#FBBF24" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Left-lit golden plate highlight -->
+    <path d="M123,60 C120,73 119,86 119,98 C119,109 121,119 125,125 C124,113 125,99 126,86 C126,75 125,66 123,60 Z"
+          fill="#FEF08A"/>
+    <!-- Right-shaded golden plate plane -->
+    <path d="M132,68 C135,80 136,92 138,100 C139,110 135,120 127,125 C132,114 132,101 130,88 Z"
+          fill="#D97706"/>
+    <!-- Segment lines on chest armor -->
+    <path d="M119,73 L132,75 M118,86 L135,88 M117,99 L137,101 M118,111 L136,113"
+          fill="none" stroke="#1E1B24" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Near Wing (Left side, radiant glowing golden-orange wing) -->
+  <g id="dragon-wing-near">
+    <!-- Radiant wing membrane -->
+    <path d="M112,84 C96,62 72,38 42,26 C44,50 48,72 54,92 C66,84 78,86 86,96 C96,88 106,88 112,96 Z"
+          fill="url(#wingFireLeft)" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- Inner golden glow burst -->
+    <path d="M52,38 C64,52 76,68 84,84 C74,78 64,78 58,84 C54,68 52,52 52,38 Z"
+          fill="#FEF08A"/>
+    <!-- Outer crimson flame edge -->
+    <path d="M42,26 C44,50 48,72 54,92 C60,87 67,86 73,88 C64,70 57,52 53,34 Z"
+          fill="#DC2626" opacity="0.88"/>
+    <!-- Wing rib struts -->
+    <path d="M74,46 L68,87 M84,54 L86,94"
+          fill="none" stroke="#1E1B24" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Leading red-orange wing arm with gold trim -->
+    <path d="M114,88 C100,66 78,42 42,26 C63,40 84,56 102,88 Z"
+          fill="#DC2626" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M110,85 C97,65 78,45 48,30 C70,45 90,62 104,86 Z"
+          fill="#F97316"/>
+    <!-- Gold shoulder pauldron & wing thumb spike -->
+    <path d="M74,46 L72,30 L84,42 Z"
+          fill="#FBBF24" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M100,82 C106,76 116,78 118,86 C114,93 104,94 98,90 Z"
+          fill="url(#goldLit)" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Near Hind Leg & Near Forelimb (Heroic lit left-front plane) -->
+  <g id="dragon-near-limbs">
+    <!-- Near hind thigh & clawed foot planted on altar top -->
+    <path d="M101,106 C114,108 122,118 116,128 L108,133 L122,135 L120,141 L98,139 C96,133 98,126 101,120 C97,114 97,109 101,106 Z"
+          fill="#DC2626" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M103,109 C112,111 117,118 113,125 C109,120 106,114 103,109 Z"
+          fill="#F97316"/>
+    <!-- Gold claws -->
+    <path d="M116,134 L127,139 L114,141 Z" fill="#FBBF24" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M107,135 L116,142 L103,141 Z" fill="#FBBF24" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+
+    <!-- Near forelimb gripping front-left rim of altar -->
+    <path d="M106,88 C94,95 90,106 94,117 L103,119 C102,110 105,103 113,97 Z"
+          fill="#EF4444" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M96,116 L90,126 L101,122 Z" fill="#FBBF24" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M101,117 L99,128 L107,121 Z" fill="#FBBF24" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Dragon Head & Majestic Golden Horns -->
+  <g id="dragon-head">
+    <!-- Far golden horn -->
+    <path d="M129,43 C123,30 113,22 103,18 C111,28 118,38 123,48 Z"
+          fill="#D97706" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+
+    <!-- Lower jaw & flame ember in maw -->
+    <path d="M132,60 L158,62 C155,69 144,72 130,67 Z"
+          fill="#991B1B" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M133,65 L155,65 C150,69 141,70 132,67 Z"
+          fill="#FBBF24"/>
+    <path d="M139,57 L156,59 L146,63 Z" fill="#F97316"/>
+    <!-- Fangs -->
+    <polygon points="143,56 145,61 148,56" fill="#FEF9C3" stroke="#1E1B24" stroke-width="1.8" stroke-linejoin="round"/>
+    <polygon points="154,56 156,61 158,56" fill="#FEF9C3" stroke="#1E1B24" stroke-width="1.8" stroke-linejoin="round"/>
+
+    <!-- Upper skull & snout -->
+    <path d="M118,50 C118,39 129,34 142,37 L166,47 C169,50 168,56 161,57 L137,57 L130,63 L119,59 Z"
+          fill="#DC2626" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Snout top lit red-orange highlight -->
+    <path d="M127,39 C136,37 146,40 162,47 L151,48 C140,44 132,43 125,45 Z"
+          fill="#F97316"/>
+    <!-- Gold cheek crown & snout ridge trim -->
+    <path d="M121,54 L135,54 L128,62 L118,58 Z"
+          fill="#FBBF24" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <polyline points="134,39 152,44 162,48" fill="none" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Fierce glowing golden eye & heavy brow -->
+    <polygon points="134,45 147,47 140,52 131,49"
+             fill="#FEF08A" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+    <line x1="140" y1="46" x2="139" y2="51" stroke="#1E1B24" stroke-width="2" stroke-linecap="round"/>
+    <line x1="130" y1="42" x2="148" y2="46" stroke="#1E1B24" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="160" cy="50" r="1.7" fill="#1E1B24"/>
+
+    <!-- Near majestic golden horn -->
+    <path d="M124,44 C116,30 105,20 92,15 C100,26 108,37 116,49 Z"
+          fill="#FBBF24" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M118,42 C111,31 103,23 95,18 C105,25 111,34 116,44 Z"
+          fill="#FEF08A"/>
+  </g>
+
+  <!-- ==================== 4. ISOMETRIC FLAME BRAZIER ==================== -->
+  <g id="flame-brazier">
+    <!-- Brazier stone/iron base foot -->
+    <polygon points="164,178 176,185 176,192 164,185"
+             fill="#64748B" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="176,185 188,178 188,185 176,192"
+             fill="#475569" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="176,171 188,178 176,185 164,178"
+             fill="#94A3B8" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+
+    <!-- Flared bronze-gold isometric brazier bowl -->
+    <!-- Left-front lit bowl wall -->
+    <polygon points="158,162 176,172 176,182 164,175"
+             fill="#F59E0B" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Right-front shaded bowl wall -->
+    <polygon points="176,172 194,162 188,175 176,182"
+             fill="#B45309" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Gold rim top diamond -->
+    <polygon points="176,151 195,162 176,173 157,162"
+             fill="url(#goldLit)" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Inner glowing ember basin -->
+    <polygon points="176,155 188,162 176,169 164,162"
+             fill="#991B1B" stroke="#1E1B24" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="176,157 184,162 176,167 168,162"
+             fill="#F97316"/>
+
+    <!-- Stylized roaring brazier flame -->
+    <path d="M167,162 C161,151 164,139 172,131 C172,138 175,140 178,125 C186,136 190,149 185,162 L176,167 Z"
+          fill="url(#flameUp)" stroke="#1E1B24" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M170,161 C167,153 170,144 176,137 C179,144 183,151 180,161 L176,164 Z"
+          fill="#FEF08A"/>
+  </g>
+
+  <!-- ==================== 5. FLOATING EMBER SPARKS ==================== -->
+  <g id="ember-sparks">
+    <polygon points="168,122 170,118 172,122 170,126" fill="#FEF08A" stroke="#1E1B24" stroke-width="1.5" stroke-linejoin="round"/>
+    <polygon points="186,127 188,123 190,127 188,131" fill="#FBBF24" stroke="#1E1B24" stroke-width="1.5" stroke-linejoin="round"/>
+    <polygon points="44,108 46,104 48,108 46,112" fill="#FEF08A" stroke="#1E1B24" stroke-width="1.5" stroke-linejoin="round"/>
+    <polygon points="196,48 198,44 200,48 198,52" fill="#FEF08A" stroke="#1E1B24" stroke-width="1.5" stroke-linejoin="round"/>
+  </g>
+</svg>

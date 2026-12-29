@@ -1,0 +1,34 @@
+{
+  "id": "thap-ban-cung",
+  "title": "Tháp bắn cung",
+  "category": "sprite",
+  "method": "code-svg",
+  "status": "approved",
+  "size": "256x256",
+  "style": "cel-shaded",
+  "prompt": "Tháp bắn cung trong tower-defense, trên là có 3 người đứng bắn\ntháp được dừng từ các tường xung quanh và 3 người ở tranh\nỞ đế có các pha lê xung quanh, màu chủ đạo là màu vàng",
+  "versions": [
+    {
+      "version": "v1",
+      "file": "v1.svg",
+      "method": "code-svg",
+      "createdAt": "2026-12-29T06:57:02.000Z"
+    },
+    {
+      "version": "v2",
+      "file": "v2.svg",
+      "method": "code-svg",
+      "createdAt": "2026-12-29T07:00:14.000Z"
+    }
+  ],
+  "feedback": [
+    {
+      "id": "fb-1798527576036",
+      "version": "v1",
+      "comment": "Pha lê màu tím, tường màu xám, còn cung thủ thì mới màu vàng chủ đạo, viên ngọc giữa tháp là màu vàng",
+      "createdAt": "2026-12-29T06:59:36.036Z"
+    }
+  ],
+  "createdAt": "2026-12-29T06:55:27.534Z",
+  "updatedAt": "2026-12-29T07:00:57.011Z"
+}

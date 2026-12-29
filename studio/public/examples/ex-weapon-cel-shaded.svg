@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <!-- Clip path for sword blade cel-shading -->
+    <clipPath id="blade-clip">
+      <path d="M 69.5 163.5 L 197.5 35.5 L 222 28 L 214.5 52.5 L 86.5 180.5 Z" />
+    </clipPath>
+
+    <!-- Clip path for sword crossguard cel-shading -->
+    <clipPath id="crossguard-clip">
+      <path d="M 69.5 163.5 L 61.7 151.5 L 53.9 156.5 L 61.0 173.4 L 76.6 189.0 L 93.5 196.1 L 98.5 188.3 L 86.5 180.5 Z" />
+    </clipPath>
+
+    <!-- Clip path for sword grip cel-shading -->
+    <clipPath id="grip-clip">
+      <path d="M 50 193 L 68 175 L 75 182 L 57 200 Z" />
+    </clipPath>
+
+    <!-- Clip path for sword pommel cel-shading -->
+    <clipPath id="pommel-clip">
+      <circle cx="44.5" cy="205.5" r="13" />
+    </clipPath>
+
+    <!-- Clip path for shield outer gold rim -->
+    <clipPath id="shield-outer-clip">
+      <path d="M 89 77 Q 146 68 203 77 L 203 128 C 203 166 176 196 146 216 C 116 196 89 166 89 128 Z" />
+    </clipPath>
+
+    <!-- Clip path for shield inner cobalt field -->
+    <clipPath id="shield-inner-clip">
+      <path d="M 100 87 Q 146 80 192 87 L 192 127 C 192 159 169 185 146 202 C 123 185 100 159 100 127 Z" />
+    </clipPath>
+
+    <!-- Clip path for gold cross emblem -->
+    <clipPath id="cross-clip">
+      <path d="M 135 95 L 157 95 L 154 122 L 178 119 L 178 141 L 154 138 L 157 181 L 135 181 L 138 138 L 114 141 L 114 119 L 138 122 Z" />
+    </clipPath>
+  </defs>
+
+  <!-- ==================== KNIGHT BROADSWORD (BEHIND SHIELD) ==================== -->
+  <g id="broadsword">
+    <!-- Sword Blade -->
+    <g clip-path="url(#blade-clip)">
+      <!-- Base Silver (lit top-left side) -->
+      <path d="M 69.5 163.5 L 197.5 35.5 L 222 28 L 214.5 52.5 L 86.5 180.5 Z" fill="#E2E8F0" />
+      <!-- Cel Shadow Half (bottom-right bevel) -->
+      <polygon points="78,172 222,28 228,60 92,190" fill="#94A3B8" />
+      <!-- Cast Shadow from Shield onto Blade -->
+      <path d="M 166 84 L 184 66 L 198 80 L 180 98 Z" fill="#64748B" />
+      <!-- Bright White Specular Edge Highlight along top-left cutting edge -->
+      <path d="M 73 164 L 198.5 38.5 L 219 31" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" />
+      <!-- Diagonal Cel Specular Gleam Bands -->
+      <polygon points="187,45 197,35 207,45 197,55" fill="#FFFFFF" opacity="0.92" />
+      <polygon points="177,55 182,50 192,60 187,65" fill="#FFFFFF" opacity="0.88" />
+      <!-- Central Blade Ridge -->
+      <line x1="82" y1="168" x2="206" y2="44" stroke="#1E2433" stroke-width="3.5" stroke-linecap="round" />
+    </g>
+    <!-- Blade Bold Outline -->
+    <path d="M 69.5 163.5 L 197.5 35.5 L 222 28 L 214.5 52.5 L 86.5 180.5 Z" stroke="#1E2433" stroke-width="6" stroke-linejoin="round" />
+
+    <!-- Sword Grip -->
+    <g clip-path="url(#grip-clip)">
+      <path d="M 50 193 L 68 175 L 75 182 L 57 200 Z" fill="#334155" />
+      <!-- Grip Cel Shadow on lower-right -->
+      <path d="M 53.5 196.5 L 71.5 178.5 L 77 184 L 59 202 Z" fill="#1E293B" />
+      <!-- Grip Wrap Lines -->
+      <line x1="56" y1="187" x2="63" y2="194" stroke="#1E2433" stroke-width="3.5" stroke-linecap="round" />
+      <line x1="62" y1="181" x2="69" y2="188" stroke="#1E2433" stroke-width="3.5" stroke-linecap="round" />
+    </g>
+    <path d="M 50 193 L 68 175 L 75 182 L 57 200 Z" stroke="#1E2433" stroke-width="6" stroke-linejoin="round" />
+
+    <!-- Sword Pommel -->
+    <g clip-path="url(#pommel-clip)">
+      <circle cx="44.5" cy="205.5" r="13" fill="#FBBF24" />
+      <!-- Cel Shadow Crescent -->
+      <circle cx="51" cy="212" r="12" fill="#D97706" />
+      <!-- Top-Left White Specular Highlight -->
+      <path d="M 35 203 A 10 10 0 0 1 46 195" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" />
+    </g>
+    <circle cx="44.5" cy="205.5" r="13" stroke="#1E2433" stroke-width="6" />
+
+    <!-- Sword Crossguard -->
+    <g clip-path="url(#crossguard-clip)">
+      <!-- Base Gold -->
+      <rect x="50" y="148" width="52" height="52" fill="#FBBF24" />
+      <!-- Cel Shadow on bottom-right wing & underside -->
+      <polygon points="56,162 73,177 98,186 98,200 56,200" fill="#D97706" />
+      <!-- Specular Edge Highlight on upper-left wing -->
+      <path d="M 57 157 L 62 154 L 69 164" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <!-- Crossguard Bold Outline -->
+    <path d="M 69.5 163.5 L 61.7 151.5 L 53.9 156.5 L 61.0 173.4 L 76.6 189.0 L 93.5 196.1 L 98.5 188.3 L 86.5 180.5 Z" stroke="#1E2433" stroke-width="6" stroke-linejoin="round" />
+  </g>
+
+  <!-- ==================== HEATER SHIELD (FOREGROUND) ==================== -->
+  <g id="heater-shield">
+    <!-- Outer Gold Rim -->
+    <g clip-path="url(#shield-outer-clip)">
+      <rect x="84" y="66" width="124" height="154" fill="#FBBF24" />
+      <!-- Cel Shadow on Right Half of Gold Rim -->
+      <path d="M 146 66 L 208 66 L 208 220 L 146 220 Z" fill="#D97706" />
+      <!-- Crisp Top-Left White Rim Specular Highlight -->
+      <path d="M 93 126 L 93 79 Q 146 72 195 78" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+    </g>
+    <!-- Shield Outer Bold Outline -->
+    <path d="M 89 77 Q 146 68 203 77 L 203 128 C 203 166 176 196 146 216 C 116 196 89 166 89 128 Z" stroke="#1E2433" stroke-width="6" stroke-linejoin="round" />
+
+    <!-- Inner Cobalt Field -->
+    <g clip-path="url(#shield-inner-clip)">
+      <!-- Vibrant Cobalt Base -->
+      <rect x="96" y="76" width="100" height="130" fill="#1D4ED8" />
+      <!-- 2-Tone Cel Shadow on Right Half -->
+      <path d="M 146 78 L 196 78 L 196 206 L 146 206 Z" fill="#1E3A8A" />
+      <!-- Crisp Cel Highlight on Top-Left of Cobalt Field -->
+      <path d="M 104 127 L 104 90 Q 146 84 176 88" stroke="#60A5FA" stroke-width="4.5" stroke-linecap="round" />
+      <path d="M 104 114 L 104 90 Q 124 86 142 86" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
+
+      <!-- Cast Shadow of Gold Cross Emblem onto Cobalt Field -->
+      <path d="M 139 99 L 161 99 L 158 126 L 182 123 L 182 145 L 158 142 L 161 185 L 139 185 L 142 142 L 118 145 L 118 123 L 142 126 Z" fill="#172554" opacity="0.75" />
+    </g>
+    <!-- Inner Cobalt Field Bold Outline -->
+    <path d="M 100 87 Q 146 80 192 87 L 192 127 C 192 159 169 185 146 202 C 123 185 100 159 100 127 Z" stroke="#1E2433" stroke-width="6" stroke-linejoin="round" />
+
+    <!-- Gold Cross Emblem -->
+    <g clip-path="url(#cross-clip)">
+      <!-- Gold Base -->
+      <rect x="110" y="92" width="72" height="94" fill="#FBBF24" />
+      <!-- 2-Tone Cel Shadow Facets on Right & Bottom-Left -->
+      <polygon points="146,92 184,92 184,186 146,186" fill="#D97706" />
+      <polygon points="110,130 184,130 184,146 110,146" fill="#D97706" />
+      <!-- Keep Bottom Arm Left Half Bright Gold for Crisp 2-Tone Split -->
+      <polygon points="110,141 146,141 146,186 110,186" fill="#FBBF24" />
+      <!-- Crisp White Specular Edge Highlights on Cross Top-Left -->
+      <path d="M 137 98 L 154 98" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
+      <path d="M 117 122 L 138 124" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
+      <path d="M 138 98 L 140 122" stroke="#FEF08A" stroke-width="2.5" stroke-linecap="round" />
+    </g>
+    <!-- Cross Emblem Bold Outline -->
+    <path d="M 135 95 L 157 95 L 154 122 L 178 119 L 178 141 L 154 138 L 157 181 L 135 181 L 138 138 L 114 141 L 114 119 L 138 122 Z" stroke="#1E2433" stroke-width="6" stroke-linejoin="round" />
+  </g>
+</svg>

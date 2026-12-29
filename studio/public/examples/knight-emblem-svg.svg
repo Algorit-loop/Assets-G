@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Metallic / Glossy Emblem Knight Badge -->
+  <defs>
+    <linearGradient id="goldRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2B2"/>
+      <stop offset="45%" stop-color="#EAB308"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </linearGradient>
+    <radialGradient id="cobaltBg" cx="35%" cy="28%" r="75%">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="60%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </radialGradient>
+    <linearGradient id="steel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="45%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="steelDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#94A3B8"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Emblem Shield -->
+  <path d="M128 20 L216 52 L206 142 C200 190 166 222 128 238 C90 222 56 190 50 142 L40 52 Z"
+        fill="url(#goldRim)" stroke="#451A03" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M128 34 L202 61 L194 139 C189 180 160 208 128 222 C96 208 67 180 62 139 L54 61 Z"
+        fill="url(#cobaltBg)" stroke="#78350F" stroke-width="3"/>
+
+  <!-- Crossed Swords behind Helmet -->
+  <g stroke="#1E293B" stroke-width="3" stroke-linejoin="round">
+    <path d="M74 176 L176 74 L184 82 L82 184 Z" fill="url(#steel)"/>
+    <path d="M182 176 L80 74 L72 82 L174 184 Z" fill="url(#steel)"/>
+    <rect x="74" y="150" width="26" height="8" rx="3" transform="rotate(-45 87 154)" fill="url(#goldRim)"/>
+    <rect x="156" y="150" width="26" height="8" rx="3" transform="rotate(45 169 154)" fill="url(#goldRim)"/>
+  </g>
+
+  <!-- Plume -->
+  <path d="M128 50 C150 38 172 48 168 72 C156 64 140 62 128 70 Z" fill="#EF4444" stroke="#7F1D1D" stroke-width="3"/>
+
+  <!-- Metallic Knight Helmet Bust -->
+  <path d="M90 184 C92 152 108 140 128 140 C148 140 164 152 166 184 C154 196 140 202 128 206 C116 202 102 196 90 184 Z"
+        fill="url(#steelDark)" stroke="#0F172A" stroke-width="4"/>
+  <path d="M94 114 C94 74 110 62 128 62 C146 62 162 74 162 114 L152 146 L128 164 L104 146 Z"
+        fill="url(#steel)" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Visor -->
+  <path d="M98 106 L158 106 L150 132 L128 144 L106 132 Z" fill="#0F172A"/>
+  <path d="M108 116 L124 121 M148 116 L132 121" stroke="#60A5FA" stroke-width="4" stroke-linecap="round"/>
+  <path d="M128 62 L128 106" stroke="#475569" stroke-width="4"/>
+
+  <!-- Gloss Highlight Arc -->
+  <path d="M68 68 C94 52 132 46 168 54" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.28"/>
+</svg>

@@ -1,0 +1,5 @@
+.studio.pid
+.studio.log
+assets/.trash/
+*.tmp
+.DS_Store

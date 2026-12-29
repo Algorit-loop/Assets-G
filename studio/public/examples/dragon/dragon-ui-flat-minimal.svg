@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Spread Golden Fire Dragon Wings -->
+  <g id="wings">
+    <!-- Left Wing Backing -->
+    <polygon fill="#1E1B24" points="112,96 84,56 14,42 46,68 14,76 50,92 22,102 58,114 34,124 110,124"/>
+    <!-- Left Wing Golden Leading Arm -->
+    <polygon fill="#F59E0B" points="108,96 84,60 19,45 52,67 86,74 104,102"/>
+    <!-- Left Wing Primary Radiant Feather -->
+    <polygon fill="#F59E0B" points="98,92 82,65 21,47 56,69 92,84"/>
+    <polygon fill="#FEF08A" points="94,90 80,70 31,52 60,71 90,84"/>
+    <!-- Left Wing Mid Flame Feather -->
+    <polygon fill="#F97316" points="102,104 88,88 19,77 56,90 96,108"/>
+    <polygon fill="#FEF08A" points="96,103 84,92 34,80 60,90 92,104"/>
+    <!-- Left Wing Lower Crimson Feather -->
+    <polygon fill="#DC2626" points="104,114 90,104 27,102 62,111 98,118"/>
+    <polygon fill="#F97316" points="98,113 86,107 40,104 66,111"/>
+    <!-- Left Wing Base Anchor -->
+    <polygon fill="#DC2626" points="104,122 64,115 39,122 100,124"/>
+    <polygon fill="#F59E0B" points="104,104 94,108 94,124 106,124"/>
+
+    <!-- Right Wing Backing -->
+    <polygon fill="#1E1B24" points="144,96 172,56 242,42 210,68 242,76 206,92 234,102 198,114 222,124 146,124"/>
+    <!-- Right Wing Golden Leading Arm -->
+    <polygon fill="#F59E0B" points="148,96 172,60 237,45 204,67 170,74 152,102"/>
+    <!-- Right Wing Primary Radiant Feather -->
+    <polygon fill="#F59E0B" points="158,92 174,65 235,47 200,69 164,84"/>
+    <polygon fill="#FEF08A" points="162,90 176,70 225,52 196,71 166,84"/>
+    <!-- Right Wing Mid Flame Feather -->
+    <polygon fill="#F97316" points="154,104 168,88 237,77 200,90 160,108"/>
+    <polygon fill="#FEF08A" points="160,103 172,92 222,80 196,90 164,104"/>
+    <!-- Right Wing Lower Crimson Feather -->
+    <polygon fill="#DC2626" points="152,114 166,104 229,102 194,111 158,118"/>
+    <polygon fill="#F97316" points="158,113 170,107 216,104 190,111"/>
+    <!-- Right Wing Base Anchor -->
+    <polygon fill="#DC2626" points="152,122 192,115 217,122 156,124"/>
+    <polygon fill="#F59E0B" points="152,104 162,108 162,124 150,124"/>
+  </g>
+
+  <!-- RPG HUD Bar Chassis -->
+  <g id="hud-bar">
+    <!-- Outer Dark Armored Frame -->
+    <polygon fill="#1E1B24" points="24,124 232,124 242,134 242,154 230,166 26,166 14,154 14,134"/>
+
+    <!-- Left Corner Bracket & Trim -->
+    <polygon fill="#F59E0B" points="25,127 38,127 35,131 27,131 19,139 19,151 27,159 38,159 41,163 25,163 16,154 16,136"/>
+    <polygon fill="#FEF08A" points="25,127 38,127 36,129 25,129"/>
+    <polygon fill="#F59E0B" points="42,127 98,127 95,131 39,131"/>
+    <polygon fill="#F59E0B" points="45,159 95,159 98,163 42,163"/>
+
+    <!-- Left HP Segments -->
+    <polygon fill="#DC2626" points="26,135 42,135 39,144 23,144"/>
+    <polygon fill="#DC2626" points="44,135 60,135 57,144 41,144"/>
+    <polygon fill="#F97316" points="62,135 77,135 74,144 59,144"/>
+    <polygon fill="#FEF08A" points="79,135 87,135 84,144 76,144"/>
+    <!-- Left Shield Pips -->
+    <polygon fill="#F59E0B" points="28,148 45,148 42,155 25,155"/>
+    <polygon fill="#F59E0B" points="48,148 65,148 62,155 45,155"/>
+    <polygon fill="#F97316" points="68,148 82,148 79,155 65,155"/>
+
+    <!-- Right Corner Bracket & Trim -->
+    <polygon fill="#F59E0B" points="231,127 218,127 221,131 229,131 237,139 237,151 229,159 218,159 215,163 231,163 240,154 240,136"/>
+    <polygon fill="#FEF08A" points="231,127 218,127 220,129 231,129"/>
+    <polygon fill="#F59E0B" points="214,127 158,127 161,131 217,131"/>
+    <polygon fill="#F59E0B" points="211,159 161,159 158,163 214,163"/>
+
+    <!-- Right Fury Segments -->
+    <polygon fill="#FEF08A" points="177,135 169,135 172,144 180,144"/>
+    <polygon fill="#F97316" points="194,135 179,135 182,144 197,144"/>
+    <polygon fill="#F97316" points="212,135 196,135 199,144 215,144"/>
+    <polygon fill="#DC2626" points="230,135 214,135 217,144 233,144"/>
+    <!-- Right Charge Pips -->
+    <polygon fill="#FEF08A" points="188,148 174,148 177,155 191,155"/>
+    <polygon fill="#F59E0B" points="208,148 191,148 194,155 211,155"/>
+    <polygon fill="#F59E0B" points="228,148 211,148 214,155 231,155"/>
+  </g>
+
+  <!-- Integrated Central RPG Action Button -->
+  <g id="action-button">
+    <!-- Outer Housing & Bottom Trigger Clasp -->
+    <polygon fill="#1E1B24" points="112,130 144,130 166,152 166,184 144,206 112,206 90,184 90,152"/>
+    <polygon fill="#1E1B24" points="115,205 141,205 135,216 121,216"/>
+    <!-- Golden Beveled Rim -->
+    <polygon fill="#F59E0B" points="114,134 142,134 162,154 162,182 142,202 114,202 94,182 94,154"/>
+    <polygon fill="#FEF08A" points="114,134 142,134 139,138 117,138 99,156 94,154"/>
+    <polygon fill="#DC2626" points="94,182 99,180 117,198 139,198 157,180 162,182 142,202 114,202"/>
+    <!-- Dark Button Recess -->
+    <polygon fill="#1E1B24" points="117,139 139,139 157,157 157,179 139,197 117,197 99,179 99,157"/>
+    <!-- Active Skill Pad -->
+    <polygon fill="#DC2626" points="119,142 137,142 153,158 153,178 137,194 119,194 103,178 103,158"/>
+    <polygon fill="#F97316" points="119,142 137,142 153,158 145,165 111,165 103,158"/>
+    <!-- Central Flame Core Icon & Activation Chevrons -->
+    <polygon fill="#1E1B24" points="128,150 142,168 128,189 114,168"/>
+    <polygon fill="#F59E0B" points="128,153 139,168 128,186 117,168"/>
+    <polygon fill="#FEF08A" points="128,157 134,168 128,181 122,168"/>
+    <polygon fill="#FEF08A" points="107,164 112,168 107,172 105,170 108,168 105,166"/>
+    <polygon fill="#FEF08A" points="149,164 144,168 149,172 151,170 148,168 151,166"/>
+    <!-- Bottom Trigger Indicator -->
+    <polygon fill="#F59E0B" points="119,206 137,206 133,213 123,213"/>
+    <polygon fill="#FEF08A" points="124,208 132,208 131,211 125,211"/>
+  </g>
+
+  <!-- Prominent Golden Fire Dragon Head -->
+  <g id="dragon-head">
+    <!-- Dark Head & Horn Silhouette Backing -->
+    <polygon fill="#1E1B24" points="128,56 140,65 148,74 160,54 174,42 166,62 156,82 170,86 154,96 168,108 152,120 144,138 128,148 112,138 104,120 88,108 102,96 86,86 100,82 90,62 82,42 96,54 108,74 116,65"/>
+
+    <!-- Sweeping Golden Horns -->
+    <polygon fill="#F59E0B" points="108,74 96,56 85,45 92,62 101,80"/>
+    <polygon fill="#FEF08A" points="105,73 95,57 87,48 94,63"/>
+    <polygon fill="#F59E0B" points="148,74 160,56 171,45 164,62 155,80"/>
+    <polygon fill="#FEF08A" points="151,73 161,57 169,48 162,63"/>
+
+    <!-- Central Crown Scale (Gold Border + Red Core + Solar Tip) -->
+    <polygon fill="#F59E0B" points="128,58 137,72 128,84 119,72"/>
+    <polygon fill="#DC2626" points="128,62 134,72 128,80 122,72"/>
+    <polygon fill="#FEF08A" points="128,64 131,72 128,77 125,72"/>
+
+    <!-- Forehead Scales (Gold Border + Orange Core) -->
+    <polygon fill="#F59E0B" points="117,72 105,78 108,90 123,86"/>
+    <polygon fill="#F97316" points="116,75 108,80 110,87 120,84"/>
+    <polygon fill="#F59E0B" points="139,72 151,78 148,90 133,86"/>
+    <polygon fill="#F97316" points="140,75 148,80 146,87 136,84"/>
+
+    <!-- Swept Cheek Fin Scales (Gold Border + Red/Orange Scales) -->
+    <polygon fill="#F59E0B" points="104,84 88,87 98,98 109,94"/>
+    <polygon fill="#DC2626" points="103,87 93,89 99,95 106,93"/>
+    <polygon fill="#F59E0B" points="106,98 90,106 102,116 112,108"/>
+    <polygon fill="#F97316" points="105,101 95,106 103,113 109,107"/>
+
+    <polygon fill="#F59E0B" points="152,84 168,87 158,98 147,94"/>
+    <polygon fill="#DC2626" points="153,87 163,89 157,95 150,93"/>
+    <polygon fill="#F59E0B" points="150,98 166,106 154,116 144,108"/>
+    <polygon fill="#F97316" points="151,101 161,106 153,113 147,107"/>
+
+    <!-- Fierce Golden Brow Plates & Blazing Eyes -->
+    <polygon fill="#F59E0B" points="125,88 108,92 106,97 124,99"/>
+    <polygon fill="#F59E0B" points="131,88 148,92 150,97 132,99"/>
+    <polygon fill="#1E1B24" points="107,97 123,100 120,107 109,103"/>
+    <polygon fill="#FEF08A" points="109,98 121,101 118,105 111,102"/>
+    <polygon fill="#1E1B24" points="149,97 133,100 136,107 147,103"/>
+    <polygon fill="#FEF08A" points="147,98 135,101 138,105 145,102"/>
+
+    <!-- Snout Bridge & Upper Cheek Plates -->
+    <polygon fill="#F59E0B" points="128,86 135,98 133,120 128,126 123,120 121,98"/>
+    <polygon fill="#F97316" points="128,90 132,100 131,118 128,123 125,118 124,100"/>
+    <polygon fill="#FEF08A" points="128,93 130,102 128,116 126,102"/>
+
+    <polygon fill="#F59E0B" points="120,106 108,112 110,124 122,122"/>
+    <polygon fill="#DC2626" points="119,109 111,113 112,121 120,120"/>
+    <polygon fill="#F59E0B" points="136,106 148,112 146,124 134,122"/>
+    <polygon fill="#DC2626" points="137,109 145,113 144,121 136,120"/>
+
+    <!-- Fangs & Lower Chin Armor -->
+    <polygon fill="#FEF08A" points="113,123 118,123 115,132"/>
+    <polygon fill="#FEF08A" points="143,123 138,123 141,132"/>
+    <polygon fill="#F59E0B" points="117,126 128,128 139,126 135,140 128,145 121,140"/>
+    <polygon fill="#F97316" points="120,128 128,130 136,128 133,138 128,142 123,138"/>
+    <polygon fill="#DC2626" points="124,132 128,134 132,132 128,140"/>
+  </g>
+</svg>

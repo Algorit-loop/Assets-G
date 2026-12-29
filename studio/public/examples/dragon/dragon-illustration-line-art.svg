@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Golden Fire Dragon — Anime Line Art Illustration</title>
+  <defs>
+    <radialGradient id="paperGlow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#FFFBEB"/>
+      <stop offset="100%" stop-color="#FEF3C7" stop-opacity="0.65"/>
+    </radialGradient>
+    <linearGradient id="goldAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="flameStroke" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#EA580C"/>
+      <stop offset="60%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cream Paper Backdrop -->
+  <rect x="0" y="0" width="256" height="256" fill="url(#paperGlow)"/>
+
+  <!-- Subtle Manga Action / Aura Framing Lines -->
+  <g stroke="#111827" stroke-width="0.9" stroke-opacity="0.12" stroke-linecap="round">
+    <line x1="128" y1="104" x2="16" y2="18"/>
+    <line x1="128" y1="104" x2="240" y2="18"/>
+    <line x1="128" y1="104" x2="8" y2="96"/>
+    <line x1="128" y1="104" x2="248" y2="96"/>
+    <line x1="128" y1="104" x2="14" y2="184"/>
+    <line x1="128" y1="104" x2="242" y2="184"/>
+    <line x1="128" y1="104" x2="66" y2="8"/>
+    <line x1="128" y1="104" x2="190" y2="8"/>
+    <line x1="128" y1="104" x2="54" y2="244"/>
+    <line x1="128" y1="104" x2="202" y2="244"/>
+  </g>
+
+  <!-- Golden Aura Ring Behind Dragon -->
+  <circle cx="128" cy="112" r="78" fill="none" stroke="#F59E0B" stroke-width="1.3" stroke-dasharray="14 6 4 6" stroke-opacity="0.55"/>
+  <circle cx="128" cy="112" r="70" fill="none" stroke="#EA580C" stroke-width="0.9" stroke-dasharray="6 10" stroke-opacity="0.45"/>
+
+  <!-- Back Flame Aura Wisps -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M98,128 C78,108 82,78 62,56 C76,62 84,74 88,88 C92,66 104,50 100,32 C110,48 110,72 106,96" stroke="#EA580C" stroke-width="1.8" stroke-opacity="0.85"/>
+    <path d="M158,128 C178,108 174,78 194,56 C180,62 172,74 168,88 C164,66 152,50 156,32 C146,48 146,72 150,96" stroke="#EA580C" stroke-width="1.8" stroke-opacity="0.85"/>
+    <path d="M78,176 C56,168 42,150 48,130 C52,144 62,154 74,158" stroke="#F59E0B" stroke-width="1.7"/>
+    <path d="M178,176 C200,168 214,150 208,130 C204,144 194,154 182,158" stroke="#F59E0B" stroke-width="1.7"/>
+  </g>
+
+  <!-- LEFT WING (Viewer's Left) -->
+  <g id="wing-left">
+    <!-- Wing Membrane Fill -->
+    <path d="M114,116 C92,90 66,52 28,36 C36,58 34,74 22,92 C42,88 54,94 60,108 C40,108 26,118 18,136 C38,128 54,130 66,142 C48,146 38,158 34,172 C52,160 72,156 90,164 C84,150 96,136 112,130 Z" fill="#FFFFFF" stroke="#111827" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Glowing Golden Wing Energy Accent -->
+    <path d="M108,118 C88,94 66,60 34,44 C40,62 39,74 30,88" fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M98,122 C76,104 52,102 27,128" fill="none" stroke="#EA580C" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M96,128 C74,126 54,140 42,162" fill="none" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- Wing Finger Struts & Leading Bone -->
+    <path d="M114,116 C92,86 64,52 28,36" fill="none" stroke="#111827" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M84,78 C64,82 44,86 22,92" fill="none" stroke="#111827" stroke-width="2.0" stroke-linecap="round"/>
+    <path d="M92,90 C68,100 42,114 18,136" fill="none" stroke="#111827" stroke-width="2.0" stroke-linecap="round"/>
+    <path d="M100,104 C76,122 54,144 34,172" fill="none" stroke="#111827" stroke-width="1.9" stroke-linecap="round"/>
+    <!-- Wing Apex Thumb Spur -->
+    <path d="M50,48 L44,32 L57,44 Z" fill="#FFFBEB" stroke="#111827" stroke-width="2.0" stroke-linejoin="round"/>
+    <!-- Manga Hatching on Wing Fold -->
+    <g stroke="#111827" stroke-width="1.1" stroke-linecap="round" opacity="0.65">
+      <line x1="76" y1="68" x2="68" y2="76"/>
+      <line x1="70" y1="63" x2="61" y2="72"/>
+      <line x1="64" y1="58" x2="55" y2="67"/>
+      <line x1="88" y1="100" x2="78" y2="108"/>
+      <line x1="84" y1="106" x2="74" y2="114"/>
+      <line x1="94" y1="118" x2="82" y2="127"/>
+    </g>
+  </g>
+
+  <!-- RIGHT WING (Viewer's Right) -->
+  <g id="wing-right">
+    <!-- Wing Membrane Fill -->
+    <path d="M142,116 C164,90 190,52 228,36 C220,58 222,74 234,92 C214,88 202,94 196,108 C216,108 230,118 238,136 C218,128 202,130 190,142 C208,146 218,158 222,172 C204,160 184,156 166,164 C172,150 160,136 144,130 Z" fill="#FFFFFF" stroke="#111827" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Glowing Golden Wing Energy Accent -->
+    <path d="M148,118 C168,94 190,60 222,44 C216,62 217,74 226,88" fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M158,122 C180,104 204,102 229,128" fill="none" stroke="#EA580C" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M160,128 C182,126 202,140 214,162" fill="none" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- Wing Finger Struts & Leading Bone -->
+    <path d="M142,116 C164,86 192,52 228,36" fill="none" stroke="#111827" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M172,78 C192,82 212,86 234,92" fill="none" stroke="#111827" stroke-width="2.0" stroke-linecap="round"/>
+    <path d="M164,90 C188,100 214,114 238,136" fill="none" stroke="#111827" stroke-width="2.0" stroke-linecap="round"/>
+    <path d="M156,104 C180,122 202,144 222,172" fill="none" stroke="#111827" stroke-width="1.9" stroke-linecap="round"/>
+    <!-- Wing Apex Thumb Spur -->
+    <path d="M206,48 L212,32 L199,44 Z" fill="#FFFBEB" stroke="#111827" stroke-width="2.0" stroke-linejoin="round"/>
+    <!-- Manga Hatching on Wing Fold -->
+    <g stroke="#111827" stroke-width="1.1" stroke-linecap="round" opacity="0.65">
+      <line x1="180" y1="68" x2="188" y2="76"/>
+      <line x1="186" y1="63" x2="195" y2="72"/>
+      <line x1="192" y1="58" x2="201" y2="67"/>
+      <line x1="168" y1="100" x2="178" y2="108"/>
+      <line x1="172" y1="106" x2="182" y2="114"/>
+      <line x1="162" y1="118" x2="174" y2="127"/>
+    </g>
+  </g>
+
+  <!-- COILED TAIL & BLAZING TAIL TIP -->
+  <g id="tail">
+    <!-- Tail Dorsal Spines -->
+    <path d="M148,186 L160,180 L154,194 M160,202 L173,204 L161,213 M144,220 L152,232 L134,226 M112,226 L108,238 L98,224 M82,216 L72,224 L72,210" fill="#FFFBEB" stroke="#111827" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- Main Tail Body -->
+    <path d="M138,166 C158,176 172,196 154,216 C136,236 96,234 72,214 C62,206 56,196 52,186 C64,192 72,198 84,205 C104,218 132,216 142,204 C150,194 140,182 126,174 Z" fill="#FFFFFF" stroke="#111827" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Tail Ventral Segments & Scale Lines -->
+    <g fill="none" stroke="#111827" stroke-width="1.5" stroke-linecap="round">
+      <path d="M140,184 C146,184 152,188 156,192"/>
+      <path d="M144,196 C150,198 156,204 158,208"/>
+      <path d="M136,208 C139,215 142,220 144,224"/>
+      <path d="M122,214 C122,221 122,226 122,230"/>
+      <path d="M106,214 C104,221 102,226 100,228"/>
+      <path d="M90,208 C86,214 82,218 78,220"/>
+      <!-- Overlapping Tail Scales -->
+      <path d="M134,190 Q140,195 135,200"/>
+      <path d="M116,218 Q112,224 106,219"/>
+      <path d="M96,214 Q90,219 86,213"/>
+    </g>
+    <!-- Tail Spear & Flame Tip -->
+    <path d="M54,188 L36,170 L56,176 L46,158 L64,174 L60,192 Z" fill="#FFFBEB" stroke="#111827" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M50,180 C40,168 38,154 46,142 C49,154 56,162 60,172" fill="none" stroke="#EA580C" stroke-width="1.9" stroke-linecap="round"/>
+    <path d="M44,174 C32,170 26,160 28,150 C34,158 40,164 46,166" fill="none" stroke="#F59E0B" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+
+  <!-- DRAGON TORSO, NECK & HIND/FORE LIMBS -->
+  <g id="body">
+    <!-- Torso Core -->
+    <path d="M104,116 C98,134 100,158 112,174 C122,186 134,186 144,174 C156,158 158,134 152,116 Z" fill="#FFFFFF" stroke="#111827" stroke-width="2.8" stroke-linejoin="round"/>
+
+    <!-- Armored Ventral Chest & Belly Plates -->
+    <path d="M112,126 C122,130 134,130 144,126 M110,136 C122,141 134,141 146,136 M110,146 C122,152 134,152 146,146 M113,157 C123,162 133,162 143,157 M117,167 C124,171 132,171 139,167" fill="none" stroke="#111827" stroke-width="1.8" stroke-linecap="round"/>
+
+    <!-- Overlapping Side Scale Lines -->
+    <g fill="none" stroke="#111827" stroke-width="1.4" stroke-linecap="round">
+      <path d="M103,130 Q108,135 104,140"/>
+      <path d="M104,142 Q110,147 106,153"/>
+      <path d="M107,154 Q112,159 109,164"/>
+      <path d="M153,130 Q148,135 152,140"/>
+      <path d="M152,142 Q146,147 150,153"/>
+      <path d="M149,154 Q144,159 147,164"/>
+    </g>
+
+    <!-- Manga Shading Hatching Under Chest & Ribcage -->
+    <g stroke="#111827" stroke-width="1.1" stroke-linecap="round" opacity="0.6">
+      <line x1="114" y1="168" x2="120" y2="176"/>
+      <line x1="120" y1="170" x2="125" y2="179"/>
+      <line x1="126" y1="171" x2="130" y2="180"/>
+      <line x1="132" y1="170" x2="136" y2="179"/>
+      <line x1="138" y1="168" x2="142" y2="176"/>
+    </g>
+
+    <!-- Left Forearm & Clawed Paw -->
+    <path d="M108,122 C92,126 82,138 78,154 L88,162 C94,150 100,142 110,138 Z" fill="#FFFBEB" stroke="#111827" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Left Claws -->
+    <path d="M78,154 L64,166 L76,162 L68,176 L82,166 L82,178 L90,162 Z" fill="#FFFFFF" stroke="#111827" stroke-width="2.1" stroke-linejoin="round"/>
+    <!-- Left Shoulder Scales -->
+    <path d="M96,128 Q101,134 95,139 M89,136 Q94,142 88,147" fill="none" stroke="#111827" stroke-width="1.4" stroke-linecap="round"/>
+
+    <!-- Right Forearm & Clawed Paw -->
+    <path d="M148,122 C164,126 174,138 178,154 L168,162 C162,150 156,142 146,138 Z" fill="#FFFBEB" stroke="#111827" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Right Claws -->
+    <path d="M178,154 L192,166 L180,162 L188,176 L174,166 L174,178 L166,162 Z" fill="#FFFFFF" stroke="#111827" stroke-width="2.1" stroke-linejoin="round"/>
+    <!-- Right Shoulder Scales -->
+    <path d="M160,128 Q155,134 161,139 M167,136 Q162,142 168,147" fill="none" stroke="#111827" stroke-width="1.4" stroke-linecap="round"/>
+
+    <!-- Muscular Neck Rising to Roaring Head -->
+    <path d="M112,124 C108,106 112,92 118,82 L144,86 C146,102 148,114 144,126 Z" fill="#FFFFFF" stroke="#111827" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Neck Dorsal Spines -->
+    <path d="M143,92 L156,88 L145,100 L158,100 L146,109 L157,112 L145,118" fill="#FFFBEB" stroke="#111827" stroke-width="2.0" stroke-linejoin="round"/>
+    <!-- Neck Scale Arcs & Ventral Throat Plates -->
+    <g fill="none" stroke="#111827" stroke-width="1.5" stroke-linecap="round">
+      <path d="M113,102 C120,106 128,106 135,103"/>
+      <path d="M112,110 C120,115 129,115 137,112"/>
+      <path d="M112,118 C121,123 131,123 140,120"/>
+      <path d="M132,93 Q138,98 134,104"/>
+      <path d="M135,104 Q141,109 136,115"/>
+    </g>
+    <!-- Neck Shadow Hatching -->
+    <g stroke="#111827" stroke-width="1.1" stroke-linecap="round" opacity="0.65">
+      <line x1="126" y1="88" x2="132" y2="95"/>
+      <line x1="121" y1="91" x2="127" y2="98"/>
+      <line x1="117" y1="94" x2="123" y2="101"/>
+    </g>
+  </g>
+
+  <!-- ROARING DRAGON HEAD & HORNS (Hero Focal Point) -->
+  <g id="head">
+    <!-- Far Horn (Left-Back) -->
+    <path d="M124,62 C122,46 126,30 134,20 C134,32 132,46 134,58 Z" fill="#FFFBEB" stroke="#111827" stroke-width="2.3" stroke-linejoin="round"/>
+    <path d="M127,48 L132,44 M128,38 L133,34" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round"/>
+
+    <!-- Near Sweep Horn (Right-Back) -->
+    <path d="M138,64 C144,44 156,28 172,20 C164,34 156,50 148,68 Z" fill="#FFFBEB" stroke="#111827" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M144,56 L152,50 M148,46 L157,40 M154,36 L163,30" stroke="#F59E0B" stroke-width="1.6" stroke-linecap="round"/>
+
+    <!-- Cheek / Jaw Crown Spikes -->
+    <path d="M142,72 L160,64 L148,78 L164,76 L146,86 Z" fill="#FFFBEB" stroke="#111827" stroke-width="2.0" stroke-linejoin="round"/>
+
+    <!-- Open Maw Interior (Dark Ink Roar Cavity) -->
+    <path d="M90,74 C102,72 114,74 124,78 C122,86 116,92 104,92 C94,92 88,86 86,80 Z" fill="#111827"/>
+
+    <!-- Blazing Breath Wisps Erupting From Open Jaws -->
+    <path d="M96,80 C78,76 62,68 48,54 C58,72 68,82 84,84" fill="none" stroke="#EA580C" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M92,83 C72,84 56,80 42,70 C54,86 68,90 86,87" fill="none" stroke="#F59E0B" stroke-width="1.9" stroke-linecap="round"/>
+
+    <!-- Lower Jaw -->
+    <path d="M126,84 C116,94 102,96 86,90 L90,83 C102,88 112,88 120,82 Z" fill="#FFFFFF" stroke="#111827" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Lower Fangs -->
+    <path d="M90,84 L92,77 L96,85 M100,86 L102,81 L105,86 M109,86 L111,81 L114,85" fill="#FFFFFF" stroke="#111827" stroke-width="1.5" stroke-linejoin="round"/>
+
+    <!-- Upper Skull & Snout -->
+    <path d="M144,68 C138,58 126,56 114,62 C104,66 94,66 84,70 C82,74 84,78 90,78 C102,76 112,76 122,80 C128,82 138,80 144,72 Z" fill="#FFFFFF" stroke="#111827" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Upper Fangs -->
+    <path d="M88,77 L90,85 L95,77 M99,76 L101,82 L104,76 M108,77 L110,82 L113,77" fill="#FFFFFF" stroke="#111827" stroke-width="1.5" stroke-linejoin="round"/>
+
+    <!-- Snout Nasal Horn & Nostril -->
+    <path d="M86,69 L79,60 L92,67" fill="#FFFBEB" stroke="#111827" stroke-width="2.0" stroke-linejoin="round"/>
+    <path d="M92,72 L96,71" stroke="#111827" stroke-width="1.8" stroke-linecap="round"/>
+
+    <!-- Fierce Glowing Dragon Eye & Brow Ridge -->
+    <path d="M110,66 C118,62 128,63 134,68" fill="none" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M114,68 L128,67 L123,73 L115,72 Z" fill="#F59E0B" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>
+    <line x1="121" y1="67.5" x2="120.5" y2="72.5" stroke="#111827" stroke-width="1.4" stroke-linecap="round"/>
+    <!-- Golden Eye Glow Accent -->
+    <path d="M128,69 L136,68" stroke="#EA580C" stroke-width="1.6" stroke-linecap="round"/>
+
+    <!-- Facial Scale & Cheek Lines -->
+    <path d="M100,70 Q106,72 110,70 M126,75 Q132,77 137,74" fill="none" stroke="#111827" stroke-width="1.3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Foreground Dynamic Flame Embers & Spark Lines -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M36,112 C42,104 40,94 32,88" stroke="#F59E0B" stroke-width="1.7"/>
+    <path d="M220,112 C214,104 216,94 224,88" stroke="#F59E0B" stroke-width="1.7"/>
+    <path d="M62,196 C54,192 48,184 48,176" stroke="#EA580C" stroke-width="1.6"/>
+    <path d="M196,192 C204,186 208,178 206,170" stroke="#EA580C" stroke-width="1.6"/>
+    <!-- Floating Sparks -->
+    <circle cx="52" cy="48" r="2.1" fill="#F59E0B" stroke="#111827" stroke-width="1.1"/>
+    <circle cx="204" cy="48" r="2.1" fill="#F59E0B" stroke="#111827" stroke-width="1.1"/>
+    <circle cx="32" cy="144" r="1.8" fill="#EA580C"/>
+    <circle cx="222" cy="148" r="1.8" fill="#EA580C"/>
+    <circle cx="128" cy="236" r="1.9" fill="#F59E0B"/>
+    <circle cx="72" cy="108" r="1.5" fill="#F59E0B"/>
+    <circle cx="184" cy="108" r="1.5" fill="#F59E0B"/>
+  </g>
+</svg>

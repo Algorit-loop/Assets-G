@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <!-- Clip paths for crisp cel-shaded 2-tone planes -->
+    <clipPath id="shield-clip">
+      <path d="M 60 72 Q 128 60 196 72 L 196 132 Q 196 188 128 222 Q 60 188 60 132 Z"/>
+    </clipPath>
+    <clipPath id="helmet-dome-clip">
+      <path d="M 82 126 C 80 94 102 74 128 74 C 154 74 176 94 174 126 Q 128 138 82 126 Z"/>
+    </clipPath>
+    <clipPath id="helmet-visor-clip">
+      <path d="M 80 124 Q 128 136 176 124 L 172 154 Q 168 182 128 198 Q 88 182 84 154 Z"/>
+    </clipPath>
+    <clipPath id="plume-clip">
+      <path d="M 114 74 C 102 62 98 44 110 32 C 124 20 152 24 170 40 C 160 44 155 48 152 52 C 162 52 170 57 172 64 C 160 64 150 67 142 74 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- 1. CROSSED MINI-SWORDS (behind shield) -->
+  <!-- Sword A: bottom-left hilt to top-right tip -->
+  <g transform="translate(128, 134) rotate(44)">
+    <!-- Blade -->
+    <path d="M 0 -122 L 11 -102 L 10 74 L -10 74 L -11 -102 Z" fill="#EAF2FA"/>
+    <!-- Right-half cel shadow on blade -->
+    <path d="M 0 -122 L 11 -102 L 10 74 L 0 74 Z" fill="#9BB0C9"/>
+    <!-- Blade fuller & glossy tip highlight -->
+    <path d="M 0 -96 L 0 66" stroke="#5D708A" stroke-width="3" stroke-linecap="round"/>
+    <path d="M -5 -100 L -5 -68" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 0 -122 L 11 -102 L 10 74 L -10 74 L -11 -102 Z" stroke="#1E2433" stroke-width="5.5" stroke-linejoin="round"/>
+    <!-- Grip -->
+    <rect x="-5.5" y="78" width="11" height="24" rx="2" fill="#5E3A2F"/>
+    <path d="M 0 78 L 5.5 78 L 5.5 102 L 0 102 Z" fill="#3E241C"/>
+    <rect x="-5.5" y="78" width="11" height="24" rx="2" stroke="#1E2433" stroke-width="5"/>
+    <!-- Crossguard (cel-shaded gold) -->
+    <path d="M -25 71 Q 0 76 25 71 L 23 82 Q 0 86 -23 82 Z" fill="#F5BC42"/>
+    <path d="M 0 74 Q 14 74 25 71 L 23 82 Q 11 85 0 84 Z" fill="#C47E16"/>
+    <path d="M -18 75 L -6 76" stroke="#FFE694" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M -25 71 Q 0 76 25 71 L 23 82 Q 0 86 -23 82 Z" stroke="#1E2433" stroke-width="5.5" stroke-linejoin="round"/>
+    <!-- Pommel -->
+    <circle cx="0" cy="109" r="9.5" fill="#F5BC42"/>
+    <path d="M 0 99.5 A 9.5 9.5 0 0 1 0 118.5 Z" fill="#C47E16"/>
+    <circle cx="-3" cy="106" r="2.5" fill="#FFE694"/>
+    <circle cx="0" cy="109" r="9.5" stroke="#1E2433" stroke-width="5.5"/>
+  </g>
+
+  <!-- Sword B: bottom-right hilt to top-left tip -->
+  <g transform="translate(128, 134) rotate(-44)">
+    <!-- Blade (top-right edge lit, bottom-left edge shaded) -->
+    <path d="M 0 -122 L 11 -102 L 10 74 L -10 74 L -11 -102 Z" fill="#EAF2FA"/>
+    <!-- Left/underside cel shadow on blade -->
+    <path d="M 0 -122 L 0 74 L -10 74 L -11 -102 Z" fill="#9BB0C9"/>
+    <!-- Blade fuller & glossy tip highlight -->
+    <path d="M 0 -96 L 0 66" stroke="#5D708A" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 5 -100 L 5 -68" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 0 -122 L 11 -102 L 10 74 L -10 74 L -11 -102 Z" stroke="#1E2433" stroke-width="5.5" stroke-linejoin="round"/>
+    <!-- Grip -->
+    <rect x="-5.5" y="78" width="11" height="24" rx="2" fill="#5E3A2F"/>
+    <path d="M -5.5 78 L 0 78 L 0 102 L -5.5 102 Z" fill="#3E241C"/>
+    <rect x="-5.5" y="78" width="11" height="24" rx="2" stroke="#1E2433" stroke-width="5"/>
+    <!-- Crossguard (cel-shaded gold) -->
+    <path d="M -25 71 Q 0 76 25 71 L 23 82 Q 0 86 -23 82 Z" fill="#F5BC42"/>
+    <path d="M -25 71 Q -14 74 0 74 L 0 84 Q -11 85 -23 82 Z" fill="#C47E16"/>
+    <path d="M 6 76 L 18 75" stroke="#FFE694" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M -25 71 Q 0 76 25 71 L 23 82 Q 0 86 -23 82 Z" stroke="#1E2433" stroke-width="5.5" stroke-linejoin="round"/>
+    <!-- Pommel -->
+    <circle cx="0" cy="109" r="9.5" fill="#F5BC42"/>
+    <path d="M 0 99.5 A 9.5 9.5 0 0 0 0 118.5 Z" fill="#C47E16"/>
+    <circle cx="3" cy="106" r="2.5" fill="#FFE694"/>
+    <circle cx="0" cy="109" r="9.5" stroke="#1E2433" stroke-width="5.5"/>
+  </g>
+
+  <!-- 2. DARK BLUE SHIELD EMBLEM -->
+  <g>
+    <!-- Base fill clipped to shield -->
+    <g clip-path="url(#shield-clip)">
+      <rect x="52" y="54" width="152" height="176" fill="#1E468F"/>
+      <!-- Right-side / lower-right cel shadow band -->
+      <path d="M 128 58 L 204 58 L 204 228 L 128 228 Z" fill="#143066"/>
+      <!-- Top-left bright bevel rim -->
+      <path d="M 60 72 Q 128 60 196 72 L 196 84 Q 128 72 72 82 L 72 132 Q 72 180 128 210 L 128 224 Q 56 188 56 132 Z" fill="#3266BF"/>
+      <!-- Inner recessed dark blue badge field -->
+      <path d="M 72 82 Q 128 72 184 82 L 184 132 Q 184 178 128 208 Q 72 178 72 132 Z" fill="#193A7A"/>
+      <!-- Right half of inner shield slightly deeper blue -->
+      <path d="M 128 76 L 188 76 L 188 212 L 128 212 Z" fill="#122B5B"/>
+      <!-- Inner shield divider groove -->
+      <path d="M 72 82 Q 128 72 184 82 L 184 132 Q 184 178 128 208 Q 72 178 72 132 Z" stroke="#0E2046" stroke-width="4" stroke-linejoin="round"/>
+      <!-- Glossy rim highlight on top-left corner -->
+      <path d="M 66 78 Q 92 71 114 71" stroke="#6BA0F5" stroke-width="4" stroke-linecap="round"/>
+      <path d="M 65 86 L 65 112" stroke="#6BA0F5" stroke-width="3.5" stroke-linecap="round"/>
+      <!-- Drop shadow cast by helmet onto shield -->
+      <path d="M 88 128 C 88 92 168 92 168 128 L 164 166 Q 158 194 128 208 Q 98 194 92 166 Z" transform="translate(4, 7)" fill="#0B1938" opacity="0.72"/>
+    </g>
+    <!-- Bold shield outer outline -->
+    <path d="M 60 72 Q 128 60 196 72 L 196 132 Q 196 188 128 222 Q 60 188 60 132 Z" stroke="#1E2433" stroke-width="6" stroke-linejoin="round"/>
+  </g>
+
+  <!-- 3. KNIGHT HELMET & RED PLUME -->
+  <!-- Neck / Gorget Collar -->
+  <g>
+    <path d="M 94 176 L 162 176 L 158 194 Q 128 208 98 194 Z" fill="#8EA3BE"/>
+    <path d="M 128 176 L 162 176 L 158 194 Q 143 201 128 202 Z" fill="#647894"/>
+    <path d="M 94 176 L 162 176 L 158 194 Q 128 208 98 194 Z" stroke="#1E2433" stroke-width="5.5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Red Plume Crest -->
+  <g>
+    <g clip-path="url(#plume-clip)">
+      <rect x="92" y="18" width="88" height="64" fill="#E63242"/>
+      <!-- Cel shadow on underside and rear tufts -->
+      <path d="M 108 68 C 122 60 142 56 174 52 L 176 78 L 106 78 Z" fill="#A81829"/>
+      <path d="M 148 34 C 154 38 156 46 150 54 L 176 54 L 176 34 Z" fill="#C41F32"/>
+      <!-- Cel highlight band along upper crest -->
+      <path d="M 107 48 C 107 32 126 23 148 29 C 156 31 163 36 167 40 C 152 34 134 33 122 40 C 115 44 112 52 114 62 C 108 58 107 53 107 48 Z" fill="#FF6B78"/>
+    </g>
+    <!-- Glossy white specular curve on plume -->
+    <path d="M 114 40 C 119 31 132 28 144 31" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Plume outline & inner tuft notch -->
+    <path d="M 114 74 C 102 62 98 44 110 32 C 124 20 152 24 170 40 C 160 44 155 48 152 52 C 162 52 170 57 172 64 C 160 64 150 67 142 74 Z" stroke="#1E2433" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 134 55 Q 144 51 154 52" stroke="#1E2433" stroke-width="4.5" stroke-linecap="round"/>
+
+    <!-- Metallic Plume Crest Holder -->
+    <path d="M 111 72 Q 128 66 145 72 L 143 81 Q 128 77 113 81 Z" fill="#F5BC42"/>
+    <path d="M 128 69 Q 137 69 145 72 L 143 81 Q 136 79 128 79 Z" fill="#C47E16"/>
+    <path d="M 111 72 Q 128 66 145 72 L 143 81 Q 128 77 113 81 Z" stroke="#1E2433" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Silver Helmet Dome -->
+  <g>
+    <g clip-path="url(#helmet-dome-clip)">
+      <rect x="76" y="70" width="104" height="72" fill="#E3ECF6"/>
+      <!-- Cel shadow on right side of dome -->
+      <path d="M 128 70 L 180 70 L 180 142 L 128 142 C 136 122 138 92 128 70 Z" fill="#95AAC4"/>
+      <!-- Deeper underside brow shadow -->
+      <path d="M 80 118 Q 128 130 176 118 L 176 138 L 80 138 Z" fill="#7C92AE" opacity="0.65"/>
+      <!-- Glossy specular highlight arc on upper-left dome -->
+      <path d="M 94 110 C 96 94 106 84 118 81" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="93" cy="118" r="2.8" fill="#FFFFFF"/>
+    </g>
+    <path d="M 82 126 C 80 94 102 74 128 74 C 154 74 176 94 174 126 Q 128 138 82 126 Z" stroke="#1E2433" stroke-width="5.5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Silver Helmet Faceplate / Visor -->
+  <g>
+    <g clip-path="url(#helmet-visor-clip)">
+      <rect x="76" y="118" width="104" height="86" fill="#E3ECF6"/>
+      <!-- Right-side cel shadow plane -->
+      <path d="M 128 122 L 180 122 L 180 204 L 128 204 Z" fill="#95AAC4"/>
+      <!-- Lower jaw bevel shadow on left side -->
+      <path d="M 80 166 Q 102 186 128 194 L 128 204 L 80 204 Z" fill="#AEBFD4"/>
+      <!-- Under-brow shadow band -->
+      <path d="M 80 122 Q 128 134 176 122 L 176 134 Q 128 144 80 134 Z" fill="#6F84A1" opacity="0.45"/>
+      <!-- Glossy white specular edge left of center ridge -->
+      <path d="M 121 149 L 121 180" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M 91 149 L 94 166" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Visor Eye Slits -->
+    <path d="M 88 130 Q 106 135 122 138 L 120 147 Q 104 144 90 139 Z" fill="#1E2433"/>
+    <path d="M 168 130 Q 150 135 134 138 L 136 147 Q 152 144 166 139 Z" fill="#1E2433"/>
+
+    <!-- Center Visor Ridge Line -->
+    <path d="M 128 131 L 128 196" stroke="#1E2433" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Breathing Vents (3 per cheek) -->
+    <g fill="#1E2433">
+      <circle cx="98" cy="156" r="3"/>
+      <circle cx="104" cy="165" r="3"/>
+      <circle cx="110" cy="174" r="3"/>
+      <circle cx="158" cy="156" r="3"/>
+      <circle cx="152" cy="165" r="3"/>
+      <circle cx="146" cy="174" r="3"/>
+    </g>
+
+    <!-- Bold Visor Outer Outline -->
+    <path d="M 80 124 Q 128 136 176 124 L 172 154 Q 168 182 128 198 Q 88 182 84 154 Z" stroke="#1E2433" stroke-width="5.5" stroke-linejoin="round"/>
+
+    <!-- Temple Hinge Rivets -->
+    <circle cx="81" cy="130" r="5" fill="#E3ECF6" stroke="#1E2433" stroke-width="4"/>
+    <circle cx="175" cy="130" r="5" fill="#95AAC4" stroke="#1E2433" stroke-width="4"/>
+  </g>
+</svg>
