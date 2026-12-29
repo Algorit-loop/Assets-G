@@ -1,0 +1,21 @@
+{
+  "id": "hiep-si",
+  "title": "Hiệp sĩ",
+  "category": "sprite",
+  "method": "code-canvas",
+  "status": "review",
+  "size": "256x256",
+  "style": "cel-shaded",
+  "prompt": "Hiệp sĩ cầm kiếm và khiên, có mũ và giáp",
+  "versions": [
+    {
+      "version": "v1",
+      "file": "v1.png",
+      "method": "code-canvas",
+      "createdAt": "2026-12-29T11:49:00.000Z"
+    }
+  ],
+  "feedback": [],
+  "createdAt": "2026-12-29T11:46:02.858Z",
+  "updatedAt": "2026-12-29T11:49:00.000Z"
+}
