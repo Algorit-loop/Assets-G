@@ -59,13 +59,13 @@ Sau khi sửa `studio/server.mjs` hoặc `studio/public/presets.js`, chạy lạ
 ## Quy trình giao việc cho AI (dùng được với mọi AI)
 1. *(Tùy chọn)* Mở tab **Mẫu tham khảo** để xem 2 chủ đề **Hiệp sĩ** (26 mẫu và 8 mẫu so sánh cách tạo) và **Rồng** (22/26 mẫu, còn chờ 4 ảnh Image Gen). Bấm **Dùng lựa chọn này** để mở form đã chọn sẵn cấu hình.
 2. Nhấn **+ Yêu cầu mới** trên `localhost`: bạn chỉ cần nhập **Tên asset** và **Mô tả chi tiết**; các mục còn lại (*Loại*, *Cách tạo*, *Kích thước*, *Phong cách*) đều là danh sách chọn sẵn.
-3. Bấm **Tạo & Copy lệnh giao AI** — server tạo file riêng `assets/<id>/asset.json` và tự copy đoạn lệnh dùng **đường dẫn tương đối** (`assets/<id>/asset.json`), mang dự án sang máy khác vẫn dùng bình thường.
+3. Bấm **Tạo & Copy prompt cho AI** — server tạo file riêng `assets/<id>/asset.json` và tự copy đoạn lệnh dùng **đường dẫn tương đối** (`assets/<id>/asset.json`), mang dự án sang máy khác vẫn dùng bình thường.
 4. **Dán đoạn lệnh vào khung chat AI** (Antigravity, Claude Code, Cursor, Codex...):
    - AI làm theo [docs/ai-workflow.md](docs/ai-workflow.md): đọc `assets/<id>/asset.json`, tạo bản tiếp theo `v<số>` vào cùng thư mục (không ghi đè bản cũ), cập nhật `versions` và chuyển `status` sang `"review"`.
 5. Quay lại trình duyệt `localhost` (trang tự tải lại khi bạn focus vào tab):
    - Bấm vào asset để kiểm tra trên Light-Table (click ảnh để phóng to 2×, đổi nền Caro/Tối/Sáng, bật Pixel).
-   - Xem lại **Thông số lựa chọn** và sửa **Mô tả yêu cầu** nếu cần; mô tả được tự lưu khi copy lệnh.
-   - Bấm **Duyệt**, hoặc nhập ghi chú rồi bấm **Yêu cầu sửa & Copy lệnh cho AI**.
+   - Xem lại **Thông số lựa chọn** và sửa **Mô tả yêu cầu** bằng nút **Update** (có nút **Quay lại** nếu ghi nhầm); nút **Copy prompt cho AI** sẽ hiện ra khi có cập nhật mô tả hoặc yêu cầu sửa mới.
+   - Bấm **Duyệt**, hoặc nhập ghi chú rồi bấm **Yêu cầu sửa & Copy prompt cho AI** (khi AI chưa làm có thể **Chỉnh sửa** hoặc **Xóa** yêu cầu để quay về trạng thái cũ).
 
 ## Tài liệu
 Xem [docs/README.md](docs/README.md). Các vấn đề chưa sửa nằm ở [docs/known-issues.md](docs/known-issues.md).

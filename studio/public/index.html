@@ -101,7 +101,7 @@
               <img id="previewImg" alt="" />
               <div id="previewEmpty" class="stage-empty hidden">
                 <p>Chưa có bản vẽ cho yêu cầu này.</p>
-                <span>Bấm "Copy lệnh giao AI" bên phải rồi dán vào khung chat.</span>
+                <span>Bấm "Copy prompt cho AI" bên phải rồi dán vào khung chat.</span>
               </div>
             </div>
 
@@ -115,7 +115,7 @@
                 <code class="file-path" id="detailFilePath"></code>
               </div>
               <button type="button" id="copyAiBtn" class="btn btn-primary btn-full">
-                Copy lệnh giao AI
+                Copy prompt cho AI
               </button>
             </section>
 
@@ -127,9 +127,14 @@
             <section class="inspector-section">
               <div class="section-head">
                 <label for="detailPrompt">Mô tả yêu cầu</label>
-                <button type="button" id="savePromptBtn" class="btn btn-ghost btn-sm hidden">
-                  Lưu thay đổi
-                </button>
+                <div class="section-actions">
+                  <button type="button" id="updatePromptBtn" class="btn btn-ghost btn-sm hidden">
+                    Update
+                  </button>
+                  <button type="button" id="revertPromptBtn" class="btn btn-ghost btn-sm hidden">
+                    Quay lại
+                  </button>
+                </div>
               </div>
               <textarea id="detailPrompt" class="textarea" rows="4"></textarea>
             </section>
@@ -149,7 +154,7 @@
                   required
                 ></textarea>
                 <button type="submit" class="btn btn-revision btn-full">
-                  Yêu cầu sửa & Copy lệnh cho AI
+                  Yêu cầu sửa & Copy prompt cho AI
                 </button>
               </form>
             </section>
@@ -278,7 +283,7 @@
 
           <footer class="dialog-footer">
             <button type="button" id="cancelNewBtn" class="btn btn-ghost">Hủy</button>
-            <button type="submit" class="btn btn-primary">Tạo & Copy lệnh giao AI</button>
+            <button type="submit" class="btn btn-primary">Tạo & Copy prompt cho AI</button>
           </footer>
         </form>
       </div>

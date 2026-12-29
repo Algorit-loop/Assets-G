@@ -33,6 +33,29 @@ const MIME_TYPES = {
 
 const VALID_STATUSES = new Set(['idea', 'in_progress', 'review', 'revision', 'approved']);
 
+function getLatestVersion(asset) {
+  const versions = Array.isArray(asset?.versions) ? asset.versions : [];
+  return versions.length ? versions[versions.length - 1] : null;
+}
+
+function getPendingFeedback(asset) {
+  const fb = Array.isArray(asset?.feedback) ? asset.feedback : [];
+  if (!fb.length || asset?.status !== 'revision') return null;
+  const last = fb[fb.length - 1];
+  const latestVer = getLatestVersion(asset);
+  if (!latestVer?.createdAt || !last?.createdAt) return last;
+  return last.createdAt >= latestVer.createdAt ? last : null;
+}
+
+function hasPendingPromptUpdate(asset) {
+  if (typeof asset?.previousPrompt !== 'string') return false;
+  const latestVer = getLatestVersion(asset);
+  if (latestVer?.createdAt && asset.promptUpdatedAt && latestVer.createdAt > asset.promptUpdatedAt) {
+    return false;
+  }
+  return true;
+}
+
 // Dùng chung danh sách với giao diện để hai bên không lệch nhau
 const FIELD_OPTIONS = {
   category: new Set(CATEGORIES.map((o) => o.value)),
@@ -130,7 +153,7 @@ function normalizeAsset(raw, folderId) {
       })
     : [];
 
-  return {
+  const normalized = {
     id,
     title: raw.title || id,
     category: raw.category || 'icon',
@@ -139,6 +162,8 @@ function normalizeAsset(raw, folderId) {
     size: raw.size || '256x256',
     style: raw.style || '',
     prompt: raw.prompt || '',
+    previousPrompt: typeof raw.previousPrompt === 'string' ? raw.previousPrompt : null,
+    promptUpdatedAt: raw.promptUpdatedAt || null,
     versions,
     feedback: Array.isArray(raw.feedback) ? raw.feedback : [],
     createdAt: raw.createdAt || null,
@@ -146,6 +171,9 @@ function normalizeAsset(raw, folderId) {
     folderPath: toRelativePosix(folderPath),
     specPath: toRelativePosix(specPath),
   };
+  normalized.hasPendingPromptUpdate = hasPendingPromptUpdate(normalized);
+  normalized.pendingFeedbackId = getPendingFeedback(normalized)?.id || null;
+  return normalized;
 }
 
 function readAllAssets() {
@@ -394,7 +422,26 @@ const server = http.createServer(async (req, res) => {
       const asset = found.raw;
       if (typeof body.title === 'string' && body.title.trim()) asset.title = body.title.trim();
       Object.assign(asset, pickOptionFields(body, asset));
-      if (typeof body.prompt === 'string') asset.prompt = body.prompt.trim();
+
+      if (body.revertPrompt === true) {
+        if (!hasPendingPromptUpdate(asset)) {
+          return sendError(res, 400, 'Không có bản cập nhật mô tả để quay lại');
+        }
+        asset.prompt = asset.previousPrompt;
+        delete asset.previousPrompt;
+        delete asset.promptUpdatedAt;
+      } else if (typeof body.prompt === 'string') {
+        const nextPrompt = body.prompt.trim();
+        if (body.savePreviousPrompt === true) {
+          if (hasPendingPromptUpdate(asset)) {
+            return sendError(res, 409, 'Mô tả đã được cập nhật, hãy quay lại trước khi sửa tiếp');
+          }
+          asset.previousPrompt = typeof asset.prompt === 'string' ? asset.prompt : '';
+          asset.promptUpdatedAt = new Date().toISOString();
+        }
+        asset.prompt = nextPrompt;
+      }
+
       if (typeof body.status === 'string') {
         asset.status = body.status;
       }
@@ -435,18 +482,26 @@ const server = http.createServer(async (req, res) => {
       }
 
       const asset = found.raw;
+      if (getPendingFeedback(asset)) {
+        return sendError(res, 409, 'Đã có yêu cầu sửa đang chờ AI xử lý. Hãy chỉnh sửa hoặc xóa yêu cầu đó trước.');
+      }
+
       const version = body.version ? String(body.version) : null;
       const versions = Array.isArray(asset.versions) ? asset.versions : [];
       if (version && !versions.some((v) => v.version === version)) {
         return sendError(res, 400, `Không có bản ${version}`);
       }
       if (!Array.isArray(asset.feedback)) asset.feedback = [];
-      asset.feedback.push({
+      const item = {
         id: `fb-${Date.now()}`,
         version,
         comment,
         createdAt: new Date().toISOString(),
-      });
+      };
+      if (typeof body.status === 'string' && body.status !== asset.status) {
+        item.prevStatus = asset.status;
+      }
+      asset.feedback.push(item);
 
       if (typeof body.status === 'string') {
         asset.status = body.status;
@@ -454,6 +509,48 @@ const server = http.createServer(async (req, res) => {
 
       const updated = writeSingleAsset(found.folderId, asset);
       return sendJson(res, 201, updated);
+    }
+
+    const feedbackItemMatch = pathname.match(/^\/api\/assets\/([^/]+)\/feedback\/([^/]+)$/);
+    if (feedbackItemMatch && req.method === 'PATCH') {
+      const [, id, fbId] = feedbackItemMatch;
+      const body = await readBody(req);
+      const found = readSingleAsset(id);
+      if (!found) return sendError(res, 404, 'Không tìm thấy asset');
+
+      const comment = String(body.comment || '').trim();
+      if (!comment) return sendError(res, 400, 'Nội dung ghi chú không được trống');
+
+      const asset = found.raw;
+      const pending = getPendingFeedback(asset);
+      if (!pending || pending.id !== fbId) {
+        return sendError(res, 409, 'Chỉ có thể chỉnh sửa yêu cầu đang chờ AI xử lý');
+      }
+
+      pending.comment = comment;
+      const updated = writeSingleAsset(found.folderId, asset);
+      return sendJson(res, 200, updated);
+    }
+
+    if (feedbackItemMatch && req.method === 'DELETE') {
+      const [, id, fbId] = feedbackItemMatch;
+      const found = readSingleAsset(id);
+      if (!found) return sendError(res, 404, 'Không tìm thấy asset');
+
+      const asset = found.raw;
+      const pending = getPendingFeedback(asset);
+      if (!pending || pending.id !== fbId) {
+        return sendError(res, 409, 'Chỉ có thể xóa yêu cầu đang chờ AI xử lý');
+      }
+
+      asset.feedback = asset.feedback.filter((item) => item.id !== fbId);
+      const fallbackStatus = (Array.isArray(asset.versions) && asset.versions.length > 0) ? 'review' : 'idea';
+      asset.status = pending.prevStatus && VALID_STATUSES.has(pending.prevStatus)
+        ? pending.prevStatus
+        : fallbackStatus;
+
+      const updated = writeSingleAsset(found.folderId, asset);
+      return sendJson(res, 200, updated);
     }
 
     if (pathname.startsWith('/assets/')) {

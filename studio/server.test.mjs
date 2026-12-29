@@ -167,3 +167,65 @@ test('truy cập trực tiếp /asset/<id> trả về trang index.html', async (
   assert.equal(res.status, 200);
   assert.match(res.headers.get('content-type') || '', /text\/html/);
 });
+
+test('yêu cầu sửa: chỉ cho 1 lần chờ AI, sửa giữ nguyên trạng thái, xóa quay về trạng thái cũ', async () => {
+  writeSpec('a', { status: 'review', versions: [{ version: 'v1', file: 'v1.svg', createdAt: '2026-12-29T01:00:00.000Z' }] });
+
+  const first = await api('POST', '/api/assets/a/feedback', {
+    comment: 'đổi màu xanh',
+    version: 'v1',
+    status: 'revision',
+  });
+  assert.equal(first.status, 201);
+  assert.equal(first.data.status, 'revision');
+  assert.ok(first.data.pendingFeedbackId);
+
+  // Chặn gửi thêm yêu cầu sửa khi AI chưa làm
+  const dup = await api('POST', '/api/assets/a/feedback', {
+    comment: 'thêm yêu cầu 2',
+    version: 'v1',
+    status: 'revision',
+  });
+  assert.equal(dup.status, 409);
+
+  // Chỉnh sửa yêu cầu đang chờ: giữ nguyên status = revision
+  const fbId = first.data.pendingFeedbackId;
+  const edited = await api('PATCH', `/api/assets/a/feedback/${fbId}`, { comment: 'đổi màu đỏ' });
+  assert.equal(edited.status, 200);
+  assert.equal(edited.data.status, 'revision');
+  assert.equal(edited.data.pendingFeedbackId, fbId);
+  assert.equal(readSpec('a').feedback[0].comment, 'đổi màu đỏ');
+
+  // Xóa yêu cầu đang chờ: quay lại trạng thái cũ (review)
+  const deleted = await api('DELETE', `/api/assets/a/feedback/${fbId}`);
+  assert.equal(deleted.status, 200);
+  assert.equal(deleted.data.status, 'review');
+  assert.equal(deleted.data.pendingFeedbackId, null);
+  assert.equal(readSpec('a').feedback.length, 0);
+});
+
+test('mô tả yêu cầu: Update 1 lần lưu bản cũ và hỗ trợ Quay lại', async () => {
+  writeSpec('a', { status: 'review', prompt: 'mô tả gốc' });
+
+  const updated = await api('PATCH', '/api/assets/a', {
+    prompt: 'mô tả mới',
+    savePreviousPrompt: true,
+  });
+  assert.equal(updated.status, 200);
+  assert.equal(updated.data.prompt, 'mô tả mới');
+  assert.equal(updated.data.hasPendingPromptUpdate, true);
+
+  // Không cho Update tiếp khi chưa Quay lại
+  const blocked = await api('PATCH', '/api/assets/a', {
+    prompt: 'mô tả lần 2',
+    savePreviousPrompt: true,
+  });
+  assert.equal(blocked.status, 409);
+
+  // Quay lại mô tả cũ
+  const reverted = await api('PATCH', '/api/assets/a', { revertPrompt: true });
+  assert.equal(reverted.status, 200);
+  assert.equal(reverted.data.prompt, 'mô tả gốc');
+  assert.equal(reverted.data.hasPendingPromptUpdate, false);
+  assert.equal(readSpec('a').previousPrompt, undefined);
+});

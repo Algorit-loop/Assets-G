@@ -43,12 +43,12 @@ Test tự chạy server riêng ở cổng trống với thư mục tạm, không
 ## Hành vi giao diện cần giữ
 
 - **Đường dẫn theo asset:** bấm vào một asset sẽ đổi URL sang `/asset/<id>` (hỗ trợ Back/Forward, mở trực tiếp bằng link hoặc mở tab mới); đóng cửa sổ sẽ đưa URL về `/`.
-- **Mô tả đang gõ dở** được giữ khi trang tự tải lại. "Copy lệnh giao AI" và "Yêu cầu sửa" tự lưu mô tả trước; lưu lỗi thì dừng lại. Đóng cửa sổ khi chưa lưu sẽ hỏi xác nhận trước khi bỏ thay đổi.
+- **Khối "Giao việc cho AI" & nút "Copy prompt cho AI":** bị ẩn khi asset đang ở `review` hoặc `approved` mà chưa có yêu cầu sửa mới hay cập nhật mô tả mới. Chỉ hiện lại khi asset ở `idea`/`in_progress`, khi có yêu cầu sửa đang chờ AI, hoặc khi vừa Update mô tả yêu cầu.
+- **Yêu cầu sửa (mỗi lượt 1 yêu cầu):** khi đã gửi yêu cầu sửa mà AI chưa tạo bản mới thì ẩn form gửi thêm, thay vào đó hiện nút **Chỉnh sửa** (giữ nguyên trạng thái `revision`) và **Xóa** (quay về trạng thái trước đó).
+- **Mô tả yêu cầu (Update / Quay lại):** sửa mô tả hiện nút **Update**; sau khi Update chỉ được cập nhật 1 lần cho tới khi AI tạo bản mới, khóa ô nhập và hiện nút **Quay lại** để hoàn tác mô tả cũ nếu ghi nhầm. Mô tả đang gõ dở vẫn được giữ khi trang tự tải lại; đóng cửa sổ khi chưa Update sẽ hỏi xác nhận.
 - **Phiên bản:** đang xem bản mới nhất thì tự chuyển sang bản mới hơn. Đang xem bản cũ thì giữ nguyên.
 - **Ghi chú sửa** được gắn với bản đang xem lúc bấm gửi.
-- **Lệnh giao AI** trỏ tới [ai-workflow.md](ai-workflow.md) và không ghi sẵn số bản; AI tự xác định để tránh ghi đè. Đổi tên hay chuyển file này thì sửa `AI_WORKFLOW_PATH` trong `app.js`.
-- **Lệnh giao AI** chỉ kèm ghi chú gần nhất khi asset chưa ở trạng thái chờ duyệt hoặc đã duyệt.
+- **Prompt cho AI** trỏ tới [ai-workflow.md](ai-workflow.md), khóa phạm vi độc lập trong `assets/<id>/` (không đọc các asset khác) và không ghi sẵn số bản; AI tự xác định để tránh ghi đè. Đổi tên hay chuyển file này thì sửa `AI_WORKFLOW_PATH` trong `app.js`.
 - **Copy lỗi** không làm dừng việc tạo yêu cầu hay gửi ghi chú; trang báo để người dùng bấm copy lại.
 - **`asset.json` hỏng** hiện thành thẻ lỗi ở mọi tab trạng thái.
-- **Thứ tự trong chi tiết asset:** chờ duyệt hoặc đã duyệt thì phần đánh giá nằm trên; các trạng thái khác thì phần giao việc cho AI nằm trên.
 - **Thông số lựa chọn** (Loại, Phong cách, Cách tạo, Kích thước) hiện ở cả chi tiết asset và cửa sổ xem mẫu, dùng chung hàm `specGridHtml`.

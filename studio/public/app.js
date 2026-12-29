@@ -43,6 +43,8 @@ const state = {
   zoomed: false,
   pixelated: false,
   originalPrompt: '',
+  editingFeedbackId: null,
+  editingFeedbackDraft: '',
   selectedStyle: 'flat-minimal',
   styleFocusIndex: -1,
   activeExample: null,
@@ -86,7 +88,8 @@ const els = {
   copyAiBtn: document.getElementById('copyAiBtn'),
   detailSpecGrid: document.getElementById('detailSpecGrid'),
   detailPrompt: document.getElementById('detailPrompt'),
-  savePromptBtn: document.getElementById('savePromptBtn'),
+  updatePromptBtn: document.getElementById('updatePromptBtn'),
+  revertPromptBtn: document.getElementById('revertPromptBtn'),
   approveBtn: document.getElementById('approveBtn'),
   deleteBtn: document.getElementById('deleteBtn'),
   feedbackList: document.getElementById('feedbackList'),
@@ -294,21 +297,26 @@ function categoryDisplay(value) {
 // Quy trình chi tiết cho AI, tính từ thư mục gốc dự án
 const AI_WORKFLOW_PATH = 'docs/ai-workflow.md';
 
+function getPendingFeedback(asset) {
+  if (!asset?.pendingFeedbackId) return null;
+  return (asset.feedback || []).find((item) => item.id === asset.pendingFeedbackId) || null;
+}
+
 function buildAiCommand(asset) {
-  // Bản đang chờ duyệt hoặc đã duyệt nghĩa là ghi chú trước đó đã được xử lý
-  const feedbackDone = asset.status === 'review' || asset.status === 'approved';
-  const latestFb = !feedbackDone && asset.feedback?.length ? asset.feedback[asset.feedback.length - 1] : null;
+  const pendingFb = getPendingFeedback(asset);
 
   const lines = [
     `Hãy tạo bản tiếp theo cho asset 2D dưới đây (đường dẫn tính từ thư mục gốc dự án).`,
     ``,
     `- Quy trình bắt buộc, đọc trước khi làm: ${AI_WORKFLOW_PATH}`,
     `- File yêu cầu: ${asset.specPath}`,
+    `- Phạm vi độc lập: chỉ đọc/ghi trong ${asset.folderPath}/, KHÔNG liệt kê hay đọc các thư mục asset khác trong ${state.assetsDir}/.`,
     ``,
     `- Asset: ${asset.title} (${asset.id})`,
     `- Loại: ${categoryDisplay(asset.category)} | Cách tạo: ${METHOD_LABELS[asset.method] || asset.method} | Kích thước: ${asset.size}`,
     asset.style ? `- Phong cách: ${styleDisplay(asset.style)}` : null,
-    latestFb ? `- Feedback mới nhất cần sửa: ${latestFb.comment}` : null,
+    asset.hasPendingPromptUpdate ? `- Lưu ý: Mô tả yêu cầu trong file đã được cập nhật.` : null,
+    pendingFb ? `- Feedback mới nhất cần sửa: ${pendingFb.comment}` : null,
     ``,
     `Tự xác định số bản tiếp theo theo quy trình, không ghi đè bản cũ.`,
   ].filter((line) => line !== null);
@@ -761,6 +769,8 @@ function openDetail(id, { updateUrl = true } = {}) {
   state.zoomed = false;
   applyStageZoom(els.previewStage, els.previewImg, false);
   state.pixelated = asset.category === 'sprite' || asset.style === 'pixel-16bit';
+  state.editingFeedbackId = null;
+  state.editingFeedbackDraft = '';
   els.detailPrompt.value = state.originalPrompt = asset.prompt || '';
   renderDetail(asset);
   els.detailModal.classList.remove('hidden');
@@ -769,12 +779,14 @@ function openDetail(id, { updateUrl = true } = {}) {
 }
 
 function closeDetail(force = false, { updateUrl = true } = {}) {
-  if (!force && state.activeId && els.detailPrompt.value !== state.originalPrompt) {
+  if (!force && state.activeId && !els.detailPrompt.readOnly && els.detailPrompt.value !== state.originalPrompt) {
     if (!window.confirm('Mô tả yêu cầu có thay đổi chưa lưu. Đóng và bỏ thay đổi?')) {
       return false;
     }
   }
   state.activeId = null;
+  state.editingFeedbackId = null;
+  state.editingFeedbackDraft = '';
   state.zoomed = false;
   applyStageZoom(els.previewStage, els.previewImg, false);
   els.detailModal.classList.add('hidden');
@@ -788,26 +800,49 @@ function renderDetail(asset) {
   els.detailStatusBadge.textContent = st.label;
   els.detailStatusBadge.className = `status-pill ${st.cls}`;
 
-  // Việc cần làm tiếp nằm trên cùng: đã có bản để xem thì đánh giá trước, còn lại thì giao AI trước.
-  // Chỉ đổi chỗ khi cần, để không mất con trỏ đang gõ lúc trang tự tải lại.
-  const reviewFirst = asset.status === 'review' || asset.status === 'approved';
-  const [first, second] = reviewFirst
-    ? [els.reviewSection, els.handoffSection]
-    : [els.handoffSection, els.reviewSection];
-  if (first.parentElement.firstElementChild !== first) first.parentElement.prepend(first);
-  if (first.nextElementSibling !== second) first.after(second);
-  els.copyAiBtn.classList.toggle('btn-primary', !reviewFirst);
-  els.copyAiBtn.classList.toggle('btn-ghost', reviewFirst);
+  const pendingFb = getPendingFeedback(asset);
+  const hasPendingPrompt = Boolean(asset.hasPendingPromptUpdate);
+  const showHandoff =
+    asset.status === 'idea' ||
+    asset.status === 'in_progress' ||
+    Boolean(pendingFb) ||
+    hasPendingPrompt;
+
+  els.handoffSection.classList.toggle('hidden', !showHandoff);
+  if (showHandoff) {
+    if (els.handoffSection.parentElement.firstElementChild !== els.handoffSection) {
+      els.handoffSection.parentElement.prepend(els.handoffSection);
+    }
+    els.copyAiBtn.classList.add('btn-primary');
+    els.copyAiBtn.classList.remove('btn-ghost');
+  }
 
   els.detailFilePath.textContent = asset.specPath;
   els.detailSpecGrid.innerHTML = specGridHtml(asset, asset.size);
-  // Giữ phần mô tả đang gõ dở khi trang tự tải lại
-  const hasDraft = els.detailPrompt.value !== state.originalPrompt;
-  state.originalPrompt = asset.prompt || '';
-  if (!hasDraft) els.detailPrompt.value = state.originalPrompt;
-  els.savePromptBtn.classList.toggle('hidden', els.detailPrompt.value === state.originalPrompt);
+
+  if (hasPendingPrompt) {
+    els.detailPrompt.readOnly = true;
+    state.originalPrompt = asset.prompt || '';
+    els.detailPrompt.value = state.originalPrompt;
+    els.updatePromptBtn.classList.add('hidden');
+    els.revertPromptBtn.classList.remove('hidden');
+  } else {
+    els.detailPrompt.readOnly = false;
+    // Giữ phần mô tả đang gõ dở khi trang tự tải lại
+    const hasDraft = els.detailPrompt.value !== state.originalPrompt;
+    state.originalPrompt = asset.prompt || '';
+    if (!hasDraft) els.detailPrompt.value = state.originalPrompt;
+    els.updatePromptBtn.classList.toggle('hidden', els.detailPrompt.value.trim() === state.originalPrompt.trim());
+    els.revertPromptBtn.classList.add('hidden');
+  }
 
   els.approveBtn.classList.toggle('hidden', asset.status === 'approved');
+  els.revisionForm.classList.toggle('hidden', Boolean(pendingFb));
+
+  if (state.editingFeedbackId && (!pendingFb || state.editingFeedbackId !== pendingFb.id)) {
+    state.editingFeedbackId = null;
+    state.editingFeedbackDraft = '';
+  }
 
   const versions = asset.versions || [];
   if (versions.length > 1) {
@@ -847,18 +882,51 @@ function renderDetail(asset) {
   }
 
   const fb = asset.feedback || [];
-  els.feedbackList.innerHTML = fb.length
-    ? fb
-        .map(
-          (item) => `
-          <div class="feedback-item">
-            <div class="feedback-meta">${item.version ? `${escapeHtml(item.version)}, ` : ''}${formatTime(item.createdAt)}</div>
-            <div>${escapeHtml(item.comment)}</div>
-          </div>
-        `
-        )
-        .join('')
-    : '';
+  const editingInput = els.feedbackList.querySelector('.feedback-edit-input');
+  const isActivelyEditing = Boolean(editingInput && document.activeElement === editingInput && state.editingFeedbackId);
+  if (!isActivelyEditing) {
+    els.feedbackList.innerHTML = fb.length
+      ? fb
+          .map((item) => {
+            const isPending = Boolean(pendingFb && item.id === pendingFb.id);
+            const meta = `${item.version ? `${escapeHtml(item.version)}, ` : ''}${formatTime(item.createdAt)}`;
+            if (isPending && state.editingFeedbackId === item.id) {
+              return `
+                <div class="feedback-item feedback-item-pending" data-fb-id="${escapeHtml(item.id)}">
+                  <div class="feedback-head">
+                    <div class="feedback-meta">${meta}</div>
+                  </div>
+                  <div class="feedback-edit-form">
+                    <textarea class="textarea feedback-edit-input" rows="2">${escapeHtml(state.editingFeedbackDraft)}</textarea>
+                    <div class="feedback-edit-actions">
+                      <button type="button" class="btn btn-ghost btn-sm feedback-action-btn" data-action="cancel-edit">Hủy</button>
+                      <button type="button" class="btn btn-primary btn-sm feedback-action-btn" data-action="save-edit">Lưu</button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }
+            const actionsHtml = isPending
+              ? `
+                <div class="feedback-actions">
+                  <button type="button" class="btn btn-ghost btn-sm feedback-action-btn" data-action="edit">Chỉnh sửa</button>
+                  <button type="button" class="btn btn-ghost btn-sm feedback-action-btn feedback-action-delete" data-action="delete">Xóa</button>
+                </div>
+              `
+              : '';
+            return `
+              <div class="feedback-item${isPending ? ' feedback-item-pending' : ''}" data-fb-id="${escapeHtml(item.id)}">
+                <div class="feedback-head">
+                  <div class="feedback-meta">${meta}</div>
+                  ${actionsHtml}
+                </div>
+                <div>${escapeHtml(item.comment)}</div>
+              </div>
+            `;
+          })
+          .join('')
+      : '';
+  }
 }
 
 // Events
@@ -888,52 +956,68 @@ els.previewStage.addEventListener('click', () => {
   applyStageZoom(els.previewStage, els.previewImg, state.zoomed);
 });
 
-// Lưu mô tả đang sửa (nếu có). Trả về false khi lưu thất bại.
-async function savePromptDraft(targetId = state.activeId) {
-  const id = targetId;
-  const draft = els.detailPrompt.value;
-  if (!id || draft === state.originalPrompt) return true;
-  try {
-    const res = await fetch(`/api/assets/${encodeURIComponent(id)}`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ prompt: draft }),
-    });
-    if (!res.ok) return false;
-    if (state.activeId === id) state.originalPrompt = draft;
-    await loadAssets();
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 els.copyAiBtn.addEventListener('click', () =>
   withBusy(els.copyAiBtn, async () => {
     const id = state.activeId;
     if (!id) return;
-    if (!(await savePromptDraft(id))) return showToast('Lưu mô tả thất bại, chưa copy lệnh');
     const asset = state.assets.find((a) => a.id === id);
     if (!asset) return;
     const copied = await copyText(buildAiCommand(asset));
     showToast(
       copied
-        ? 'Đã copy lệnh giao AI — dán vào khung chat để chạy'
+        ? 'Đã copy prompt cho AI — dán vào khung chat để chạy'
         : 'Trình duyệt không cho copy, hãy thử bấm lại'
     );
   })
 );
 
 els.detailPrompt.addEventListener('input', () => {
-  const dirty = els.detailPrompt.value !== state.originalPrompt;
-  els.savePromptBtn.classList.toggle('hidden', !dirty);
+  if (els.detailPrompt.readOnly) return;
+  const dirty = els.detailPrompt.value.trim() !== state.originalPrompt.trim();
+  els.updatePromptBtn.classList.toggle('hidden', !dirty);
 });
 
-els.savePromptBtn.addEventListener('click', () =>
-  withBusy(els.savePromptBtn, async () => {
-    if (!state.activeId) return;
-    if (!(await savePromptDraft(state.activeId))) return showToast('Lưu yêu cầu thất bại');
-    showToast('Đã lưu thay đổi vào asset.json');
+els.updatePromptBtn.addEventListener('click', () =>
+  withBusy(els.updatePromptBtn, async () => {
+    const id = state.activeId;
+    if (!id) return;
+    const nextPrompt = els.detailPrompt.value.trim();
+    if (nextPrompt === state.originalPrompt.trim()) return;
+    try {
+      const res = await fetch(`/api/assets/${encodeURIComponent(id)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt: nextPrompt, savePreviousPrompt: true }),
+      });
+      if (!res.ok) return showToast('Cập nhật mô tả thất bại');
+      state.originalPrompt = nextPrompt;
+      await loadAssets();
+      showToast('Đã cập nhật mô tả — bấm "Copy prompt cho AI" hoặc "Quay lại" nếu cần sửa');
+    } catch {
+      showToast('Không kết nối được tới server');
+    }
+  })
+);
+
+els.revertPromptBtn.addEventListener('click', () =>
+  withBusy(els.revertPromptBtn, async () => {
+    const id = state.activeId;
+    if (!id) return;
+    try {
+      const res = await fetch(`/api/assets/${encodeURIComponent(id)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ revertPrompt: true }),
+      });
+      if (!res.ok) return showToast('Không thể quay lại mô tả cũ');
+      const updated = await res.json();
+      state.originalPrompt = updated.prompt || '';
+      els.detailPrompt.value = state.originalPrompt;
+      await loadAssets();
+      showToast('Đã quay lại mô tả trước đó');
+    } catch {
+      showToast('Không kết nối được tới server');
+    }
   })
 );
 
@@ -976,6 +1060,85 @@ els.deleteBtn.addEventListener('click', () =>
   })
 );
 
+els.feedbackList.addEventListener('input', (e) => {
+  if (e.target.classList.contains('feedback-edit-input')) {
+    state.editingFeedbackDraft = e.target.value;
+  }
+});
+
+els.feedbackList.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-action]');
+  if (!btn) return;
+  const itemEl = btn.closest('.feedback-item');
+  const fbId = itemEl?.dataset.fbId;
+  const id = state.activeId;
+  if (!id || !fbId) return;
+
+  const action = btn.dataset.action;
+  const asset = state.assets.find((a) => a.id === id);
+  if (!asset) return;
+
+  if (action === 'edit') {
+    const pendingFb = getPendingFeedback(asset);
+    if (!pendingFb || pendingFb.id !== fbId) return;
+    state.editingFeedbackId = fbId;
+    state.editingFeedbackDraft = pendingFb.comment || '';
+    renderDetail(asset);
+    const input = els.feedbackList.querySelector('.feedback-edit-input');
+    if (input) {
+      input.focus();
+      input.setSelectionRange(input.value.length, input.value.length);
+    }
+    return;
+  }
+
+  if (action === 'cancel-edit') {
+    state.editingFeedbackId = null;
+    state.editingFeedbackDraft = '';
+    renderDetail(asset);
+    return;
+  }
+
+  if (action === 'save-edit') {
+    const comment = state.editingFeedbackDraft.trim();
+    if (!comment) return showToast('Nội dung yêu cầu sửa không được trống');
+    withBusy(btn, async () => {
+      try {
+        const res = await fetch(`/api/assets/${encodeURIComponent(id)}/feedback/${encodeURIComponent(fbId)}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ comment }),
+        });
+        if (!res.ok) return showToast('Không cập nhật được yêu cầu sửa');
+        state.editingFeedbackId = null;
+        state.editingFeedbackDraft = '';
+        await loadAssets();
+        showToast('Đã cập nhật yêu cầu sửa');
+      } catch {
+        showToast('Không kết nối được tới server');
+      }
+    });
+    return;
+  }
+
+  if (action === 'delete') {
+    withBusy(btn, async () => {
+      try {
+        const res = await fetch(`/api/assets/${encodeURIComponent(id)}/feedback/${encodeURIComponent(fbId)}`, {
+          method: 'DELETE',
+        });
+        if (!res.ok) return showToast('Không xóa được yêu cầu sửa');
+        state.editingFeedbackId = null;
+        state.editingFeedbackDraft = '';
+        await loadAssets();
+        showToast('Đã xóa yêu cầu sửa và quay lại trạng thái cũ');
+      } catch {
+        showToast('Không kết nối được tới server');
+      }
+    });
+  }
+});
+
 els.revisionForm.addEventListener('submit', (e) => {
   e.preventDefault();
   const submitBtn = els.revisionForm.querySelector('button[type="submit"]');
@@ -985,7 +1148,6 @@ els.revisionForm.addEventListener('submit', (e) => {
     const comment = els.feedbackInput.value.trim();
     if (!comment) return;
     const reviewedVersion = state.activeVersion; // bản đang xem lúc bấm gửi
-    if (!(await savePromptDraft(id))) return showToast('Lưu mô tả thất bại, chưa gửi yêu cầu sửa');
 
     try {
       const res = await fetch(`/api/assets/${encodeURIComponent(id)}/feedback`, {
@@ -1004,8 +1166,8 @@ els.revisionForm.addEventListener('submit', (e) => {
       const copied = await copyText(buildAiCommand(updated));
       showToast(
         copied
-          ? 'Đã lưu yêu cầu sửa & copy lệnh giao AI'
-          : 'Đã lưu yêu cầu sửa, chưa copy được — bấm "Copy lệnh giao AI"'
+          ? 'Đã lưu yêu cầu sửa & copy prompt cho AI'
+          : 'Đã lưu yêu cầu sửa, chưa copy được — bấm "Copy prompt cho AI"'
       );
     } catch {
       showToast('Không kết nối được tới server');
@@ -1154,8 +1316,8 @@ els.newAssetForm.addEventListener('submit', (e) => {
       openDetail(created.id);
       showToast(
         copied
-          ? 'Đã tạo asset.json & copy lệnh giao AI'
-          : 'Đã tạo asset, chưa copy được — bấm "Copy lệnh giao AI"'
+          ? 'Đã tạo asset.json & copy prompt cho AI'
+          : 'Đã tạo asset, chưa copy được — bấm "Copy prompt cho AI"'
       );
     } catch {
       showToast('Không kết nối được tới server');
