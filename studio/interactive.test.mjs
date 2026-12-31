@@ -97,7 +97,7 @@ if (relDir) {
   fs.writeFileSync(path.join(absDir, nextVer + '.svg'), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="gold"/></svg>');
 }
 
-console.log(JSON.stringify({ type: 'stream_event', event: { type: 'content_block_delta', delta: { type: 'text_delta', text: 'Đã tạo ' + nextVer + (resumedSession ? ' (resumed:' + resumedSession + ')' : ' (fresh)') + (reqEffort ? ' [effort:' + reqEffort + ']' : '') } } }));
+console.log(JSON.stringify({ type: 'stream_event', event: { type: 'content_block_delta', delta: { type: 'text_delta', text: 'Đã tạo ' + nextVer + (resumedSession ? ' (resumed:' + resumedSession + ')' : ' (fresh)') + (reqEffort ? ' [effort:' + reqEffort + ']' : '') + ' [cwd:' + process.cwd() + ']' } } }));
 console.log(JSON.stringify({ type: 'result', subtype: 'success', is_error: false, duration_ms: 1200, usage: { input_tokens: 1000, cache_read_input_tokens: 200, output_tokens: 300 }, result: 'Hoàn tất ' + nextVer }));
 `
   );
@@ -375,6 +375,9 @@ test('luồng đầy đủ: v1 → v2 → v3 → Undo về v1 (thùng rác) → 
   assert.equal(afterT1.conversation.totalUsage.totalTokens, 1500);
   assert.ok(afterT1.conversation.storagePath.endsWith(`${id}/conversation.json`));
   assert.ok(afterT1.conversation.workspaceDir);
+  // Claude chạy trong thư mục assets nên session được CLI lưu theo thư mục đó
+  assert.ok(afterT1.conversation.turns[0].assistantText.includes(`[cwd:${fs.realpathSync(dir)}]`));
+  assert.equal(fs.realpathSync(afterT1.conversation.workspaceDir), fs.realpathSync(dir));
   assert.match(afterT1.conversation.turns[0].assistantText, /Đã tạo v1 \(fresh\) \[effort:high\]/);
 
   // Lượt 2: chỉnh sửa liên tiếp → tự resume session lượt 1, tạo v2

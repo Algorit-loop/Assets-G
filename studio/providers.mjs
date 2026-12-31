@@ -150,15 +150,17 @@ export function buildTurnPrompt({
   isBranchedFromUndo,
   historySummary,
   assetsDirRel,
+  rootDirRel = '',
 }) {
+  const root = rootDirRel ? `${rootDirRel}/` : '';
   const lines = [
     `Bạn đang làm việc trực tiếp trong 2D Asset Studio cho asset "${asset.title}" (${asset.id}).`,
     ``,
     `Quy tắc bắt buộc:`,
-    `- Đọc và tuân theo quy tắc tạo ảnh tại: docs/ai-workflow.md (và .agents/skills/ nếu style là pixel-16bit).`,
+    `- Đọc và tuân theo quy tắc tạo ảnh tại: ${root}docs/ai-workflow.md (và ${root}.agents/skills/ nếu style là pixel-16bit).`,
     `- Đọc cấu hình cố định (category, style, method, size, prompt) từ ${asset.specPath}. Chỉ đọc, KHÔNG tự sửa file này.`,
     `- CHỈ xử lý yêu cầu liên quan đến tạo/chỉnh sửa asset 2D này. Từ chối ngắn gọn mọi yêu cầu ngoài phạm vi (giải toán, hỏi đáp ngoài lề, truy cập hệ thống, xóa/sửa file ngoài ${asset.folderPath}/).`,
-    `- Phạm vi độc lập: CHỈ đọc/ghi trong thư mục ${asset.folderPath}/ (cùng docs/ai-workflow.md và .agents/skills/ khi cần). KHÔNG liệt kê hay đọc các thư mục asset khác trong ${assetsDirRel}/.`,
+    `- Phạm vi độc lập: CHỈ đọc/ghi trong thư mục ${asset.folderPath}/ (cùng ${root}docs/ai-workflow.md và ${root}.agents/skills/ khi cần). KHÔNG liệt kê hay đọc các thư mục asset khác trong ${assetsDirRel}/.`,
     `- KHÔNG ghi đè, đổi tên hay xóa bất kỳ bản vẽ hoặc script cũ nào.`,
     `- Lưu bản mới lần này thành: ${asset.folderPath}/${nextVersion}.<đuôi> (đúng theo method "${asset.method}"; nếu sinh từ script thì lưu kèm ${asset.folderPath}/${nextVersion}.py hoặc ${nextVersion}.mjs).`,
   ];
@@ -207,7 +209,7 @@ export function getClaudeAllowedTools(method) {
   return 'Read,Write,Edit';
 }
 
-function buildSpawnSpec(providerId, binPath, prompt, sessionId, model, effort, method) {
+function buildSpawnSpec(providerId, binPath, prompt, sessionId, model, effort, method, extraDirs = []) {
   const cleanModel = typeof model === 'string' ? model.trim() : '';
   const cleanEffort = typeof effort === 'string' ? effort.trim() : '';
 
@@ -224,6 +226,9 @@ function buildSpawnSpec(providerId, binPath, prompt, sessionId, model, effort, m
       '--allowedTools',
       getClaudeAllowedTools(method),
     ];
+    for (const dir of extraDirs) {
+      args.push('--add-dir', dir);
+    }
     if (cleanModel) {
       args.push('--model', cleanModel);
     }
@@ -447,6 +452,7 @@ export function spawnProviderTurn({
   effort,
   method,
   cwd,
+  extraDirs = [],
   onEvent,
   onExit,
 }) {
@@ -457,7 +463,7 @@ export function spawnProviderTurn({
     throw new Error(`Chưa tìm thấy CLI "${meta.bin}" trên máy. ${meta.installHint}`);
   }
 
-  const { cmd, args } = buildSpawnSpec(providerId, binPath, prompt, sessionId, model, effort, method);
+  const { cmd, args } = buildSpawnSpec(providerId, binPath, prompt, sessionId, model, effort, method, extraDirs);
   const needsShell = process.platform === 'win32' && /\.(cmd|bat)$/i.test(cmd);
   const child = spawn(cmd, args, {
     cwd,

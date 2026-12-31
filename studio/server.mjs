@@ -117,8 +117,19 @@ function getAssetDir(id) {
   return path.join(ASSETS_DIR, name);
 }
 
-function toRelativePosix(absPath) {
-  return path.relative(ROOT_DIR, absPath).split(path.sep).join('/');
+function toRelativePosix(absPath, fromDir = ROOT_DIR) {
+  return path.relative(fromDir, absPath).split(path.sep).join('/');
+}
+
+// Thư mục chạy CLI quyết định nơi CLI lưu session: Claude lưu theo assets/, provider khác theo thư mục gốc
+function agentCwdFor(providerId) {
+  return providerId === 'claude' ? ASSETS_DIR : ROOT_DIR;
+}
+
+// Thư mục ngoài cwd mà CLI vẫn cần đọc (quy tắc tạo ảnh và skills)
+function agentExtraDirs(cwd) {
+  if (cwd === ROOT_DIR) return [];
+  return [path.join(ROOT_DIR, 'docs'), path.join(ROOT_DIR, '.agents')].filter((dir) => fs.existsSync(dir));
 }
 
 function normalizeVersionFile(rawFile, folderId) {
@@ -322,9 +333,9 @@ function closeAssetWatcher(assetId) {
   assetWatchers.delete(assetId);
 }
 
-function conversationMeta(found, asset) {
+function conversationMeta(found, asset, providerId) {
   return {
-    workspaceDir: ROOT_DIR,
+    workspaceDir: agentCwdFor(providerId),
     storagePath: toRelativePosix(path.join(found.dir, 'conversation.json')),
     assetDir: asset.folderPath,
   };
@@ -357,7 +368,7 @@ function loadAssetConversationState(assetId) {
   return {
     found,
     asset,
-    conversation: decorateConversation(conv, asset, Boolean(liveRun), conversationMeta(found, asset)),
+    conversation: decorateConversation(conv, asset, Boolean(liveRun), conversationMeta(found, asset, conv.provider)),
     rawConversation: conv,
   };
 }
@@ -684,17 +695,26 @@ const server = http.createServer(async (req, res) => {
       );
       const resumeSessionId = canResumeSession ? conv.sessions[providerId] : null;
 
+      const agentCwd = agentCwdFor(providerId);
+      // Đường dẫn trong prompt tính từ thư mục CLI đang chạy
+      const promptAsset = {
+        ...loaded.asset,
+        folderPath: toRelativePosix(loaded.found.dir, agentCwd),
+        specPath: toRelativePosix(path.join(loaded.found.dir, 'asset.json'), agentCwd),
+      };
+
       // Session mới chưa biết các lượt trước nên cần kèm tóm tắt hội thoại
       const buildPrompt = (sessionId) =>
         buildTurnPrompt({
-          asset: loaded.asset,
+          asset: promptAsset,
           userPrompt,
           nextVersion,
           baseVersion,
           isInitial,
           isBranchedFromUndo: false,
           historySummary: sessionId ? '' : buildHistorySummary(conv),
-          assetsDirRel: toRelativePosix(ASSETS_DIR),
+          assetsDirRel: toRelativePosix(ASSETS_DIR, agentCwd) || '.',
+          rootDirRel: toRelativePosix(ROOT_DIR, agentCwd),
         });
 
       const beforeVersions = new Set((loaded.asset.versions || []).map((v) => v.version));
@@ -738,7 +758,8 @@ const server = http.createServer(async (req, res) => {
           model: requestedModel,
           effort: requestedEffort,
           method: loaded.asset.method,
-          cwd: ROOT_DIR,
+          cwd: agentCwd,
+          extraDirs: agentExtraDirs(agentCwd),
           onEvent: (ev) => {
             if (ev.kind === 'session' && ev.sessionId) {
               turn.sessionId = ev.sessionId;
@@ -835,7 +856,7 @@ const server = http.createServer(async (req, res) => {
                 : normalizeAsset(rawAsset, latestFound.folderId);
 
               writeConversation(latestFound.dir, conv);
-              const decorated = decorateConversation(conv, finalAsset, false, conversationMeta(latestFound, finalAsset));
+              const decorated = decorateConversation(conv, finalAsset, false, conversationMeta(latestFound, finalAsset, conv.provider));
               broadcastAssetEvent(id, 'turn_completed', {
                 turn,
                 asset: finalAsset,
@@ -862,7 +883,7 @@ const server = http.createServer(async (req, res) => {
       writeConversation(loaded.found.dir, conv);
 
       const runningAsset = normalizeAsset(loaded.found.raw, loaded.found.folderId);
-      const decorated = decorateConversation(conv, runningAsset, true, conversationMeta(loaded.found, runningAsset));
+      const decorated = decorateConversation(conv, runningAsset, true, conversationMeta(loaded.found, runningAsset, conv.provider));
 
       broadcastAssetEvent(id, 'turn_started', {
         turn,
@@ -983,7 +1004,7 @@ const server = http.createServer(async (req, res) => {
       conv.sessions = { claude: null, codex: null, antigravity: null };
       writeConversation(loaded.found.dir, conv);
 
-      const decorated = decorateConversation(conv, updatedAsset, false, conversationMeta(loaded.found, updatedAsset));
+      const decorated = decorateConversation(conv, updatedAsset, false, conversationMeta(loaded.found, updatedAsset, conv.provider));
       broadcastAssetEvent(id, 'conversation_updated', {
         asset: updatedAsset,
         conversation: decorated,

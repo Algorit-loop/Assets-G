@@ -41,7 +41,7 @@ Test tự chạy server riêng ở cổng trống với thư mục tạm và moc
 
 1. Người dùng bấm **+ Tạo asset**, điền thông số, chọn provider theo gói (**Claude**, **Codex** hoặc **Antigravity**) rồi bấm **Tạo**.
 2. Server ghi `assets/<id>/asset.json` và `conversation.json`; giao diện chuyển sang màn hình workspace chia đôi `/asset/<id>` và tự khởi chạy lượt đầu tiên tạo `v1`.
-3. Server spawn CLI chính chủ theo phiên đăng nhập gói sẵn có trên máy, đẩy từng đoạn text và hoạt động tool call qua SSE về cột **Hội thoại với AI**. AI chỉ cần xuất file ảnh `assets/<id>/v<n>.<đuôi>` theo [ai-workflow.md](ai-workflow.md); server tự động ghi nhận phiên bản mới vào `asset.json` và cập nhật cột **Live Preview**.
+3. Server spawn CLI chính chủ theo phiên đăng nhập gói sẵn có trên máy, đẩy từng đoạn text và hoạt động tool call qua SSE về cột **Hội thoại với AI**. AI chỉ cần xuất file ảnh `assets/<id>/v<n>.<đuôi>` theo [ai-workflow.md](ai-workflow.md); server tự động ghi nhận phiên bản mới vào `asset.json` và cập nhật cột **Live Preview**. Claude chạy với thư mục làm việc là `assets/` (được thêm quyền đọc `docs/` và `.agents/` qua `--add-dir`), nên session của Claude được CLI lưu theo `assets/`; Codex và Antigravity chạy ở thư mục gốc dự án. Đường dẫn trong prompt được tính tương đối từ thư mục làm việc đó.
 4. Người dùng nhắn yêu cầu chỉnh sửa trực tiếp trong hội thoại để sinh `v2`, `v3`... (tự động resume session nếu đi thẳng trên cùng provider).
 5. Khi bấm **Undo** về một mốc trước (ví dụ từ `v3` về `v1`), hộp thoại hỏi bạn muốn **Xóa hẳn** hay **Cho vào thùng rác** (`assets/.trash/`) các phiên bản sau đó (`v2`, `v3`). Sau khi Undo, hội thoại và phiên bản hiện tại quay sạch về `v1` để lần prompt tiếp theo sửa tiếp từ `v1`.
 
