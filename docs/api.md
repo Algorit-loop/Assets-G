@@ -25,7 +25,7 @@ Trả về danh sách các subscription CLI (`claude`, `codex`, `antigravity`), 
 
 ## GET /api/usage?provider=\<id\>
 
-Trả `{ provider, available, signedIn, plan, limits, fetchedAt }`. `limits` là mảng `{ label, percent, resetsAt }` (`percent` là phần trăm đã dùng, `resetsAt` theo ISO 8601) hoặc `null` khi CLI chưa cài, chưa đăng nhập hay không trả dữ liệu. Nguồn: Claude dùng `control_request` `get_usage`, Codex dùng `account/rateLimits/read` của `codex app-server`, Antigravity dùng `agy usage --json`. Kết quả hợp lệ được giữ 60 giây và làm mới sau mỗi lượt chạy của provider đó; truyền thêm `&force=1` để buộc đọc lại ngay từ CLI. Trạng thái chưa đăng nhập hoặc lỗi tạm thời không bị giữ cache.
+Trả `{ provider, available, signedIn, plan, limits, fetchedAt }`. `limits` là mảng `{ label, percent, resetsAt }` (`percent` là phần trăm đã dùng, `resetsAt` theo ISO 8601) hoặc `null` khi CLI chưa cài, chưa đăng nhập hay không trả dữ liệu. Nguồn: Claude dùng `control_request` `get_usage` (trạng thái đăng nhập lấy từ `claude auth status --json`), Codex dùng `account/rateLimits/read` của `codex app-server`, Antigravity dùng `agy usage --json`. Kết quả hợp lệ được giữ 60 giây và làm mới sau mỗi lượt chạy của provider đó; truyền thêm `&force=1` để buộc đọc lại ngay từ CLI. Trạng thái chưa đăng nhập hoặc lỗi tạm thời không bị giữ cache.
 
 ## GET /api/assets
 

@@ -267,7 +267,10 @@ function handleDeleteAsset(id, res) {
   closeAssetWatcher(id);
   closeAssetStreams(id);
   // Đợi CLI vừa bị dừng thoát hẳn rồi mới xóa session của nó
-  discardSessions(collectSessions(readConversation(dir).turns), running ? 2000 : 0);
+  const turns = readConversation(dir).turns;
+  // Session của lượt đang chạy chưa được ghi vào file
+  if (running) turns.push(running.turn);
+  discardSessions(collectSessions(turns), running ? 2000 : 0);
   // Không xóa hẳn: chuyển vào assets/.trash để còn khôi phục được
   const trashDir = path.join(ASSETS_DIR, '.trash');
   fs.mkdirSync(trashDir, { recursive: true });

@@ -1,4 +1,4 @@
-import { parseJson, runProbe } from './model-catalog.mjs';
+import { parseJson, probeClaudeSignedIn, runProbe } from './model-catalog.mjs';
 
 const CACHE_MS = 60000;
 
@@ -100,6 +100,7 @@ export function parseAgyUsage(stdout) {
 
 async function probeClaudeUsage(binPath, cwd) {
   let reply = null;
+  const auth = probeClaudeSignedIn(binPath, cwd);
   await runProbe(
     binPath,
     ['-p', '--input-format', 'stream-json', '--output-format', 'stream-json', '--verbose', '--no-session-persistence'],
@@ -116,6 +117,8 @@ async function probeClaudeUsage(binPath, cwd) {
       },
     }
   );
+  // Chưa đăng nhập thì get_usage vẫn trả success nhưng không có hạn mức
+  if ((await auth) === false) return { signedIn: false, usage: null };
   if (!reply) return { signedIn: null, usage: null };
   if (reply.subtype !== 'success') {
     return { signedIn: /log ?in|auth/i.test(String(reply.error || '')) ? false : null, usage: null };

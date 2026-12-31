@@ -261,8 +261,17 @@ export function parseJson(line) {
   }
 }
 
+// Stream-json của Claude vẫn trả lời bình thường khi chưa đăng nhập, nên phải hỏi riêng `auth status`.
+// Trả true/false, hoặc null khi CLI không trả lời được.
+export async function probeClaudeSignedIn(binPath, cwd) {
+  const { stdout } = await runProbe(binPath, ['auth', 'status', '--json'], { cwd });
+  const loggedIn = parseJson(stdout.trim())?.loggedIn;
+  return typeof loggedIn === 'boolean' ? loggedIn : null;
+}
+
 async function probeClaude(binPath, cwd) {
   const replies = {};
+  const auth = probeClaudeSignedIn(binPath, cwd);
   await runProbe(
     binPath,
     ['-p', '--input-format', 'stream-json', '--output-format', 'stream-json', '--verbose', '--no-session-persistence'],
@@ -281,7 +290,7 @@ async function probeClaude(binPath, cwd) {
       },
     }
   );
-  return { catalog: parseClaudeCatalog(replies.init, replies.settings), signedIn: null };
+  return { catalog: parseClaudeCatalog(replies.init, replies.settings), signedIn: await auth };
 }
 
 async function probeCodex(binPath, cwd) {

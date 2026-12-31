@@ -52,6 +52,12 @@ before(async () => {
 const fs = require('node:fs');
 const path = require('node:path');
 const args = process.argv.slice(2);
+const signedOut = fs.existsSync(path.join(__dirname, 'claude-signed-out'));
+if (args[0] === 'auth') {
+  console.log(JSON.stringify({ loggedIn: !signedOut }));
+  process.exitCode = signedOut ? 1 : 0;
+  return;
+}
 if (args.includes('--input-format')) {
   const efforts = ['low', 'medium', 'high'];
   const reply = (request_id, response) =>
@@ -62,6 +68,7 @@ if (args.includes('--input-format')) {
     { value: 'haiku', resolvedModel: 'claude-haiku-9', displayName: 'Haiku 9', description: 'Fastest' },
   ] });
   reply('settings', { effective: { model: 'opus' }, applied: { model: 'claude-opus-9-2', effort: 'medium' } });
+  if (signedOut) return reply('usage', { subscription_type: null, rate_limits: null });
   reply('usage', { subscription_type: 'max', rate_limits: { limits: [
     { kind: 'session', percent: 12, percent_precise: 12.4, resets_at: '2030-01-01T05:00:00+00:00' },
     { kind: 'weekly_all', percent: 81, resets_at: '2030-01-03T00:00:00+00:00' },
@@ -434,12 +441,40 @@ test('parse usage của từng CLI', () => {
   assert.equal(parseCodexUsage({}), null);
 });
 
+test('Claude chưa đăng nhập: báo ở cả danh sách provider và usage, đăng nhập xong nhận ra ngay', async () => {
+  const marker = path.join(binDir, 'claude-signed-out');
+  const claudeSignedIn = async () =>
+    (await api('GET', '/api/providers')).data.providers.find((p) => p.id === 'claude').signedIn;
+
+  fs.writeFileSync(marker, '');
+  try {
+    const usage = await api('GET', '/api/usage?provider=claude&force=1');
+    assert.equal(usage.data.signedIn, false);
+    assert.equal(usage.data.limits, null);
+
+    // Danh mục model được làm mới sau 60 giây, nên kiểm tra trực tiếp với cache mới
+    const { getCatalog } = await import('./model-catalog.mjs');
+    const bin = path.join(binDir, process.platform === 'win32' ? 'mock-claude.cmd' : 'mock-claude');
+    assert.equal((await getCatalog('claude', bin, dir)).signedIn, false);
+
+    fs.rmSync(marker);
+    assert.equal((await getCatalog('claude', bin, dir)).signedIn, true);
+    assert.equal(await claudeSignedIn(), true);
+  } finally {
+    fs.rmSync(marker, { force: true });
+  }
+});
+
 test('usage cache: không ghi đè dữ liệu cũ sau invalidateUsage và không cache lỗi chưa đăng nhập', async () => {
   const counterFile = path.join(binDir, 'usage-count.txt');
   const slowUsageCli = writeMockCli(
     'slow-claude-usage',
     `
 const fs = require('node:fs');
+if (process.argv[2] === 'auth') {
+  console.log(JSON.stringify({ loggedIn: true }));
+  return;
+}
 const countFile = ${JSON.stringify(counterFile)};
 const n = fs.existsSync(countFile) ? Number(fs.readFileSync(countFile, 'utf-8')) + 1 : 1;
 fs.writeFileSync(countFile, String(n));
@@ -718,4 +753,21 @@ test('SSE stream gửi sự kiện thời gian thực và hỗ trợ dừng ti�
   assert.equal(afterStop.conversation.turns[0].status, 'aborted');
 
   controller.abort();
+
+  // Xóa asset khi lượt đầu còn đang chạy: session chưa kịp ghi vào file vẫn được dọn
+  const other = await api('POST', '/api/assets', { title: 'Kiếm đang chạy', prompt: 'Kiếm', provider: 'claude' });
+  await api('POST', `/api/assets/${other.data.id}/turns`, { prompt: '__SLEEP__', provider: 'claude' });
+  const proj = path.join(dir, '.claude-config', 'projects', '-tmp');
+  fs.mkdirSync(proj, { recursive: true });
+  const sessionFile = path.join(proj, 'sess-sleep.jsonl');
+  fs.writeFileSync(sessionFile, '{}');
+  const deadline = Date.now() + 3000;
+  while (Date.now() < deadline) {
+    const { data } = await api('GET', `/api/assets/${other.data.id}/conversation`);
+    if (data.conversation.turns[0].sessionId) break;
+    await new Promise((r) => setTimeout(r, 30));
+  }
+  await api('DELETE', `/api/assets/${other.data.id}`);
+  await new Promise((r) => setTimeout(r, 2200));
+  assert.ok(!fs.existsSync(sessionFile));
 });
