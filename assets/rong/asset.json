@@ -3,7 +3,7 @@
   "title": "Rồng",
   "category": "icon",
   "method": "hybrid",
-  "status": "revision",
+  "status": "review",
   "size": "256x256",
   "style": "Flat",
   "prompt": "Chủ đạo là màu đỏ, trắng một chút\nRồng có 4 chân và 2 cánh, giống như các rồng thần thoại\nRồng trưởng thành",
@@ -21,14 +21,8 @@
       "version": "v1",
       "comment": "ádsadasd",
       "createdAt": "2026-12-29T04:38:21.278Z"
-    },
-    {
-      "id": "fb-1798519107946",
-      "version": "v1",
-      "comment": "đâsd",
-      "createdAt": "2026-12-29T04:38:27.946Z"
     }
   ],
   "createdAt": "2026-12-29T03:05:29.773Z",
-  "updatedAt": "2026-12-29T04:38:27.946Z"
+  "updatedAt": "2026-12-30T10:33:23.075Z"
 }

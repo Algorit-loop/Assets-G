@@ -1,0 +1,31 @@
+{
+  "id": "linh-thu-ho",
+  "title": "Linh Thú Hổ",
+  "category": "icon",
+  "method": "code-svg",
+  "size": "512x512",
+  "style": "metallic-emblem",
+  "prompt": "Tôi muốn biểu tượng linh thú hổ, có viền, vòng tròn",
+  "versions": [
+    {
+      "version": "v1",
+      "file": "v1.svg",
+      "method": "code-svg",
+      "createdAt": "2026-12-31T02:26:49.139Z"
+    },
+    {
+      "version": "v2",
+      "file": "v2.svg",
+      "method": "code-svg",
+      "createdAt": "2026-12-31T02:46:11.505Z"
+    },
+    {
+      "version": "v3",
+      "file": "v3.svg",
+      "method": "code-svg",
+      "createdAt": "2026-12-31T02:50:51.975Z"
+    }
+  ],
+  "createdAt": "2026-12-31T02:25:28.732Z",
+  "updatedAt": "2026-12-31T02:50:51.975Z"
+}
