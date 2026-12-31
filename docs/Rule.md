@@ -27,12 +27,41 @@ description: Quy tắc chung, kiến trúc, tài liệu và commit cho dự án 
 - **Đồng bộ bắt buộc (code ↔ docs):** mọi thay đổi về API, định dạng dữ liệu, luồng làm việc, hành vi giao diện hoặc khi xử lý một mục trong `docs/known-issues.md` phải cập nhật tài liệu tương ứng **trong cùng lần sửa / cùng commit**.
 - Tài liệu chỉ ghi đúng trạng thái hiện tại của code — không để mô tả cũ tồn tại song song.
 
-## Commit
+## Commit Rule
 
-- Viết commit message **bằng tiếng Anh**.
-- Định dạng: `<type>(<scope>): <short imperative summary>`
-  - `type`: `feat`, `fix`, `asset`, `docs`, `refactor`, `test`, `chore`
-  - Ví dụ: `fix(server): return 400 on invalid status`, `asset(thap-ban-cung): add v2`
-- **1 commit = 1 mục đích rõ ràng**, không gộp nhiều thay đổi không liên quan vào cùng một commit (và tách riêng commit code với commit `assets/`).
-- Không commit file runtime hoặc rác (`.studio.pid`, `.studio.log`, `assets/.trash/`).
+### Format
+
+```text
+<type>(scope): <title>
+
+<body>
+```
+
+### Rules
+
+- **Language**: English only.
+- **Atomic**: One commit = one purpose (one feature, fix, or refactor). Never bundle unrelated changes.
+- **Title**: Imperative mood, lowercase after `:`, max 72 characters, no trailing period.
+- **Body**: Required. Leave one blank line after the title. Match the level of detail to the size of the change — brief for small changes, more thorough (using short paragraphs or bullets) for larger ones — focusing on *why* and key impact.
+
+### Types
+
+- `feat` — new feature
+- `fix` — bug fix
+- `refactor` — code restructure without behavior change
+- `perf` — performance improvement
+- `style` — formatting or visual polish
+- `test` — add or update tests
+- `docs` — documentation changes
+- `chore` — config, dependencies, or tooling
+
+### Example
+
+```text
+feat(scope): add cancel support for active downloads
+
+Allow users to cancel queued or running tasks cleanly. Queued tasks are
+removed immediately, and running tasks stop mid-stream and clean up
+partial files on disk.
+```
 - Không tự ý `git push` hoặc thao tác ghi đè lịch sử git khi chưa được yêu cầu.
