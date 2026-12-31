@@ -3,6 +3,25 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CATEGORIES, METHODS, SIZES, STYLES } from './public/presets.js';
+import {
+  VALID_PROVIDER_IDS,
+  buildTurnPrompt,
+  detectProviders,
+  detectProvidersWithCatalog,
+  spawnProviderTurn,
+} from './providers.mjs';
+import {
+  buildHistorySummary,
+  collectVersionFiles,
+  computeNextVersion,
+  decorateConversation,
+  getActivePath,
+  getActiveVersionFromConversation,
+  listVersionImageFiles,
+  readConversation,
+  reconcileNewVersion,
+  writeConversation,
+} from './conversation.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -31,29 +50,16 @@ const MIME_TYPES = {
   '.md': 'text/markdown; charset=utf-8',
 };
 
-const VALID_STATUSES = new Set(['idea', 'in_progress', 'review', 'revision', 'approved']);
+// Tiến trình AI đang chạy theo assetId: assetId -> { turnId, provider, aborted, stop() }
+const activeRuns = new Map();
+// Kết nối SSE theo assetId: assetId -> Set<http.ServerResponse>
+const sseClients = new Map();
+// Watcher thư mục theo assetId khi có người đang mở workspace
+const assetWatchers = new Map();
 
 function getLatestVersion(asset) {
   const versions = Array.isArray(asset?.versions) ? asset.versions : [];
   return versions.length ? versions[versions.length - 1] : null;
-}
-
-function getPendingFeedback(asset) {
-  const fb = Array.isArray(asset?.feedback) ? asset.feedback : [];
-  if (!fb.length || asset?.status !== 'revision') return null;
-  const last = fb[fb.length - 1];
-  const latestVer = getLatestVersion(asset);
-  if (!latestVer?.createdAt || !last?.createdAt) return last;
-  return last.createdAt >= latestVer.createdAt ? last : null;
-}
-
-function hasPendingPromptUpdate(asset) {
-  if (typeof asset?.previousPrompt !== 'string') return false;
-  const latestVer = getLatestVersion(asset);
-  if (latestVer?.createdAt && asset.promptUpdatedAt && latestVer.createdAt > asset.promptUpdatedAt) {
-    return false;
-  }
-  return true;
 }
 
 // Dùng chung danh sách với giao diện để hai bên không lệch nhau
@@ -119,7 +125,6 @@ function normalizeVersionFile(rawFile, folderId) {
   let fileName = String(rawFile || '').trim().replace(/\\/g, '/');
   if (!fileName) return { fileName: '', url: '' };
 
-  // Cho phép AI lỡ ghi "/assets/<id>/v1.svg" hoặc "assets/<id>/v1.svg"
   const prefix = `assets/${folderId}/`;
   const stripped = fileName.replace(/^\/+/, '');
   if (stripped.startsWith(prefix)) {
@@ -153,27 +158,21 @@ function normalizeAsset(raw, folderId) {
       })
     : [];
 
-  const normalized = {
+  return {
     id,
     title: raw.title || id,
     category: raw.category || 'icon',
     method: raw.method || 'code-svg',
-    status: VALID_STATUSES.has(raw.status) ? raw.status : 'idea',
     size: raw.size || '256x256',
     style: raw.style || '',
     prompt: raw.prompt || '',
-    previousPrompt: typeof raw.previousPrompt === 'string' ? raw.previousPrompt : null,
-    promptUpdatedAt: raw.promptUpdatedAt || null,
     versions,
-    feedback: Array.isArray(raw.feedback) ? raw.feedback : [],
     createdAt: raw.createdAt || null,
     updatedAt: raw.updatedAt || raw.createdAt || null,
     folderPath: toRelativePosix(folderPath),
     specPath: toRelativePosix(specPath),
+    running: activeRuns.has(id),
   };
-  normalized.hasPendingPromptUpdate = hasPendingPromptUpdate(normalized);
-  normalized.pendingFeedbackId = getPendingFeedback(normalized)?.id || null;
-  return normalized;
 }
 
 function readAllAssets() {
@@ -210,7 +209,7 @@ function readSingleAsset(id) {
   const specPath = path.join(dir, 'asset.json');
   if (!fs.existsSync(specPath)) return null;
   const raw = JSON.parse(fs.readFileSync(specPath, 'utf-8'));
-  return { raw, specPath, folderId: id };
+  return { raw, specPath, dir, folderId: id };
 }
 
 // Ghi ra file tạm rồi đổi tên, để không ai đọc phải file mới ghi được một nửa
@@ -232,17 +231,15 @@ function writeSingleAsset(id, data) {
   fs.mkdirSync(dir, { recursive: true });
   const specPath = path.join(dir, 'asset.json');
   const toSave = {
-    ...data, // giữ các trường khác có sẵn trong asset.json
+    ...data, // giữ các trường riêng có sẵn trong asset.json
     id,
     title: data.title,
     category: data.category,
     method: data.method,
-    status: data.status,
     size: data.size,
     style: data.style,
     prompt: data.prompt,
     versions: (data.versions || []).map(({ url, ...rest }) => rest),
-    feedback: data.feedback || [],
     createdAt: data.createdAt,
     updatedAt: new Date().toISOString(),
   };
@@ -260,6 +257,109 @@ function sendJson(res, statusCode, payload) {
 
 function sendError(res, statusCode, message) {
   sendJson(res, statusCode, { error: message });
+}
+
+function sendSseEvent(res, eventName, payload) {
+  try {
+    res.write(`event: ${eventName}\ndata: ${JSON.stringify(payload)}\n\n`);
+  } catch {
+    // Client đã đóng kết nối
+  }
+}
+
+function broadcastAssetEvent(assetId, eventName, payload) {
+  const clients = sseClients.get(assetId);
+  if (!clients || clients.size === 0) return;
+  for (const res of clients) {
+    sendSseEvent(res, eventName, payload);
+  }
+}
+
+function ensureAssetWatcher(assetId) {
+  if (assetWatchers.has(assetId)) return;
+  const dir = getAssetDir(assetId);
+  if (!dir || !fs.existsSync(dir)) return;
+
+  let debounceTimer = null;
+  let watcher;
+  try {
+    watcher = fs.watch(dir, (_eventType, filename) => {
+      if (filename && filename.startsWith('.')) return;
+      if (filename === 'conversation.json') return;
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => {
+        try {
+          const found = readSingleAsset(assetId);
+          if (!found) return;
+          const asset = normalizeAsset(found.raw, found.folderId);
+          broadcastAssetEvent(assetId, 'asset_updated', { asset });
+        } catch {
+          // Bỏ qua nếu file đang được ghi dở
+        }
+      }, 160);
+    });
+    watcher.on('error', () => {
+      closeAssetWatcher(assetId);
+    });
+    assetWatchers.set(assetId, {
+      watcher,
+      clear: () => clearTimeout(debounceTimer),
+    });
+  } catch {
+    // Không hỗ trợ watch trên môi trường này
+  }
+}
+
+function closeAssetWatcher(assetId) {
+  const entry = assetWatchers.get(assetId);
+  if (!entry) return;
+  entry.clear();
+  try {
+    entry.watcher.close();
+  } catch {
+    // ignore
+  }
+  assetWatchers.delete(assetId);
+}
+
+function conversationMeta(found, asset) {
+  return {
+    workspaceDir: ROOT_DIR,
+    storagePath: toRelativePosix(path.join(found.dir, 'conversation.json')),
+    assetDir: asset.folderPath,
+  };
+}
+
+function loadAssetConversationState(assetId) {
+  const found = readSingleAsset(assetId);
+  if (!found) return null;
+  const asset = normalizeAsset(found.raw, found.folderId);
+  const { defaultProvider } = detectProviders();
+  const conv = readConversation(found.dir, defaultProvider);
+  const liveRun = activeRuns.get(assetId);
+  if (liveRun?.turn) {
+    const idx = conv.turns.findIndex((t) => t.id === liveRun.turn.id);
+    if (idx !== -1) {
+      conv.turns[idx] = { ...liveRun.turn, tools: [...(liveRun.turn.tools || [])] };
+    }
+  } else {
+    let mutated = false;
+    for (const turn of conv.turns) {
+      if (turn.status === 'running') {
+        turn.status = 'aborted';
+        turn.error = turn.error || 'Tiến trình đã dừng khi server khởi động lại';
+        turn.completedAt = new Date().toISOString();
+        mutated = true;
+      }
+    }
+    if (mutated) writeConversation(found.dir, conv);
+  }
+  return {
+    found,
+    asset,
+    conversation: decorateConversation(conv, asset, Boolean(liveRun), conversationMeta(found, asset)),
+    rawConversation: conv,
+  };
 }
 
 function checkSameOrigin(req) {
@@ -364,6 +464,10 @@ const server = http.createServer(async (req, res) => {
       checkSameOrigin(req);
     }
 
+    if (pathname === '/api/providers' && req.method === 'GET') {
+      return sendJson(res, 200, await detectProvidersWithCatalog(ROOT_DIR));
+    }
+
     if (pathname === '/api/assets' && req.method === 'GET') {
       return sendJson(res, 200, {
         assetsDir: toRelativePosix(ASSETS_DIR),
@@ -376,6 +480,10 @@ const server = http.createServer(async (req, res) => {
       const title = String(body.title || '').trim();
       if (!title) return sendError(res, 400, 'Thiếu tên asset');
       const options = pickOptionFields(body);
+      const preferredProvider =
+        typeof body.provider === 'string' && VALID_PROVIDER_IDS.has(body.provider)
+          ? body.provider
+          : detectProviders().defaultProvider;
 
       const baseId = slugify(body.id || title);
       let id = baseId;
@@ -392,61 +500,47 @@ const server = http.createServer(async (req, res) => {
         title,
         category: options.category ?? 'icon',
         method: options.method ?? 'code-svg',
-        status: 'idea',
         size: options.size ?? '256x256',
         style: options.style ?? '',
         prompt: String(body.prompt || '').trim(),
         versions: [],
-        feedback: [],
         createdAt: now,
         updatedAt: now,
       });
 
-      return sendJson(res, 201, created);
+      const dir = getAssetDir(id);
+      const preferredModel = typeof body.model === 'string' ? body.model.trim() : '';
+      const preferredEffort = typeof body.effort === 'string' ? body.effort.trim() : '';
+      if (dir) {
+        const conv = readConversation(dir, preferredProvider);
+        conv.provider = preferredProvider;
+        conv.model = preferredModel;
+        conv.effort = preferredEffort;
+        writeConversation(dir, conv);
+      }
+
+      return sendJson(res, 201, {
+        ...created,
+        provider: preferredProvider,
+        model: preferredModel,
+        effort: preferredEffort,
+      });
     }
 
     const assetMatch = pathname.match(/^\/api\/assets\/([^/]+)$/);
     if (assetMatch && req.method === 'PATCH') {
       const id = assetMatch[1];
       const body = await readBody(req);
-      // Đọc sau khi nhận xong body: từ đây tới lúc ghi không có await,
-      // nên không ghi đè thay đổi AI vừa lưu trong lúc chờ
       const found = readSingleAsset(id);
       if (!found) return sendError(res, 404, 'Không tìm thấy asset');
 
-      if (body.status !== undefined) {
-        if (typeof body.status !== 'string' || !VALID_STATUSES.has(body.status)) {
-          return sendError(res, 400, 'Trạng thái (status) không hợp lệ');
-        }
-      }
       const asset = found.raw;
       if (typeof body.title === 'string' && body.title.trim()) asset.title = body.title.trim();
       Object.assign(asset, pickOptionFields(body, asset));
-
-      if (body.revertPrompt === true) {
-        if (!hasPendingPromptUpdate(asset)) {
-          return sendError(res, 400, 'Không có bản cập nhật mô tả để quay lại');
-        }
-        asset.prompt = asset.previousPrompt;
-        delete asset.previousPrompt;
-        delete asset.promptUpdatedAt;
-      } else if (typeof body.prompt === 'string') {
-        const nextPrompt = body.prompt.trim();
-        if (body.savePreviousPrompt === true) {
-          if (hasPendingPromptUpdate(asset)) {
-            return sendError(res, 409, 'Mô tả đã được cập nhật, hãy quay lại trước khi sửa tiếp');
-          }
-          asset.previousPrompt = typeof asset.prompt === 'string' ? asset.prompt : '';
-          asset.promptUpdatedAt = new Date().toISOString();
-        }
-        asset.prompt = nextPrompt;
-      }
-
-      if (typeof body.status === 'string') {
-        asset.status = body.status;
-      }
+      if (typeof body.prompt === 'string') asset.prompt = body.prompt.trim();
 
       const updated = writeSingleAsset(found.folderId, asset);
+      broadcastAssetEvent(id, 'asset_updated', { asset: updated });
       return sendJson(res, 200, updated);
     }
 
@@ -456,6 +550,13 @@ const server = http.createServer(async (req, res) => {
       if (!dir || !fs.existsSync(path.join(dir, 'asset.json'))) {
         return sendError(res, 404, 'Không tìm thấy asset');
       }
+      const running = activeRuns.get(id);
+      if (running) {
+        running.aborted = true;
+        running.stop();
+        activeRuns.delete(id);
+      }
+      closeAssetWatcher(id);
       // Không xóa hẳn: chuyển vào assets/.trash để còn khôi phục được
       const trashDir = path.join(ASSETS_DIR, '.trash');
       fs.mkdirSync(trashDir, { recursive: true });
@@ -464,93 +565,437 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, { trashPath: toRelativePosix(target) });
     }
 
-    const feedbackMatch = pathname.match(/^\/api\/assets\/([^/]+)\/feedback$/);
-    if (feedbackMatch && req.method === 'POST') {
-      const id = feedbackMatch[1];
-      const body = await readBody(req);
-      // Đọc sau khi nhận xong body: từ đây tới lúc ghi không có await,
-      // nên không ghi đè thay đổi AI vừa lưu trong lúc chờ
-      const found = readSingleAsset(id);
-      if (!found) return sendError(res, 404, 'Không tìm thấy asset');
+    // Hội thoại tương tác: lấy trạng thái hiện tại
+    const convMatch = pathname.match(/^\/api\/assets\/([^/]+)\/conversation$/);
+    if (convMatch && req.method === 'GET') {
+      const id = convMatch[1];
+      const loaded = loadAssetConversationState(id);
+      if (!loaded) return sendError(res, 404, 'Không tìm thấy asset');
+      return sendJson(res, 200, {
+        asset: loaded.asset,
+        conversation: loaded.conversation,
+      });
+    }
 
-      const comment = String(body.comment || '').trim();
-      if (!comment) return sendError(res, 400, 'Nội dung ghi chú không được trống');
-      if (body.status !== undefined && body.status !== null) {
-        if (typeof body.status !== 'string' || !VALID_STATUSES.has(body.status)) {
-          return sendError(res, 400, 'Trạng thái (status) không hợp lệ');
+    // SSE stream theo thời gian thực cho một asset
+    const streamMatch = pathname.match(/^\/api\/assets\/([^/]+)\/stream$/);
+    if (streamMatch && req.method === 'GET') {
+      const id = streamMatch[1];
+      const loaded = loadAssetConversationState(id);
+      if (!loaded) return sendError(res, 404, 'Không tìm thấy asset');
+
+      res.writeHead(200, {
+        'Content-Type': 'text/event-stream; charset=utf-8',
+        'Cache-Control': 'no-cache, no-transform',
+        Connection: 'keep-alive',
+      });
+      res.write('\n');
+
+      let clients = sseClients.get(id);
+      if (!clients) {
+        clients = new Set();
+        sseClients.set(id, clients);
+      }
+      clients.add(res);
+      ensureAssetWatcher(id);
+
+      sendSseEvent(res, 'connected', {
+        asset: loaded.asset,
+        conversation: loaded.conversation,
+      });
+
+      const heartbeat = setInterval(() => {
+        try {
+          res.write(': ping\n\n');
+        } catch {
+          clearInterval(heartbeat);
+        }
+      }, 25000);
+      heartbeat.unref();
+
+      req.on('close', () => {
+        clearInterval(heartbeat);
+        const set = sseClients.get(id);
+        if (set) {
+          set.delete(res);
+          if (set.size === 0) {
+            sseClients.delete(id);
+            closeAssetWatcher(id);
+          }
+        }
+      });
+      return;
+    }
+
+    // Gửi một lượt prompt cho subscription CLI chạy tạo/chỉnh sửa asset
+    const turnsMatch = pathname.match(/^\/api\/assets\/([^/]+)\/turns$/);
+    if (turnsMatch && req.method === 'POST') {
+      const id = turnsMatch[1];
+      const body = await readBody(req);
+      const loaded = loadAssetConversationState(id);
+      if (!loaded) return sendError(res, 404, 'Không tìm thấy asset');
+
+      if (activeRuns.has(id)) {
+        return sendError(res, 409, 'AI đang xử lý lượt hiện tại, hãy chờ hoàn tất hoặc bấm Dừng');
+      }
+
+      const conv = loaded.rawConversation;
+      const providerId =
+        typeof body.provider === 'string' && body.provider.trim()
+          ? body.provider.trim()
+          : conv.provider || detectProviders().defaultProvider;
+
+      if (!VALID_PROVIDER_IDS.has(providerId)) {
+        return sendError(res, 400, `Provider không hợp lệ: ${providerId}`);
+      }
+
+      const requestedModel =
+        typeof body.model === 'string'
+          ? body.model.trim()
+          : providerId === conv.provider
+            ? conv.model || ''
+            : '';
+
+      const requestedEffort =
+        typeof body.effort === 'string'
+          ? body.effort.trim()
+          : providerId === conv.provider
+            ? conv.effort || ''
+            : '';
+
+      const isInitial = Boolean(body.isInitial);
+      const userPrompt = String(body.prompt || '').trim() || (isInitial ? loaded.asset.prompt : '');
+      if (!userPrompt) {
+        return sendError(res, 400, 'Nội dung prompt không được trống');
+      }
+
+      const activePath = getActivePath(conv);
+      const parentTurn = activePath.length ? activePath[activePath.length - 1] : null;
+      const baseVersion = getActiveVersionFromConversation(conv, loaded.asset);
+
+      const nextVersion = computeNextVersion(loaded.found.dir, loaded.asset);
+
+      // Chỉ resume session nếu tiếp tục mạch thẳng trên cùng provider
+      const canResumeSession = Boolean(
+        conv.sessions?.[providerId] &&
+          parentTurn &&
+          parentTurn.provider === providerId &&
+          parentTurn.sessionId === conv.sessions[providerId]
+      );
+      const resumeSessionId = canResumeSession ? conv.sessions[providerId] : null;
+
+      // Session mới chưa biết các lượt trước nên cần kèm tóm tắt hội thoại
+      const buildPrompt = (sessionId) =>
+        buildTurnPrompt({
+          asset: loaded.asset,
+          userPrompt,
+          nextVersion,
+          baseVersion,
+          isInitial,
+          isBranchedFromUndo: false,
+          historySummary: sessionId ? '' : buildHistorySummary(conv),
+          assetsDirRel: toRelativePosix(ASSETS_DIR),
+        });
+
+      const beforeVersions = new Set((loaded.asset.versions || []).map((v) => v.version));
+      const beforeFiles = listVersionImageFiles(loaded.found.dir);
+      const startedAtMs = Date.now();
+
+      const turn = {
+        id: `turn-${startedAtMs}`,
+        parentTurnId: parentTurn ? parentTurn.id : null,
+        provider: providerId,
+        model: requestedModel,
+        effort: requestedEffort,
+        resolvedModel: null,
+        isInitial,
+        prompt: userPrompt,
+        baseVersion: baseVersion || null,
+        targetVersion: nextVersion,
+        producedVersion: null,
+        status: 'running',
+        assistantText: '',
+        tools: [],
+        usage: null,
+        durationMs: null,
+        sessionId: resumeSessionId,
+        error: null,
+        createdAt: new Date(startedAtMs).toISOString(),
+        completedAt: null,
+      };
+
+      let runner;
+      let streamError = null;
+      let receivedDelta = false;
+      let sessionMissing = false;
+      const runHandle = { turnId: turn.id, turn, provider: providerId, aborted: false, stop: () => {} };
+
+      const launch = (sessionId) =>
+        spawnProviderTurn({
+          providerId,
+          prompt: buildPrompt(sessionId),
+          sessionId,
+          model: requestedModel,
+          effort: requestedEffort,
+          method: loaded.asset.method,
+          cwd: ROOT_DIR,
+          onEvent: (ev) => {
+            if (ev.kind === 'session' && ev.sessionId) {
+              turn.sessionId = ev.sessionId;
+              conv.sessions[providerId] = ev.sessionId;
+            } else if (ev.kind === 'session_missing') {
+              sessionMissing = true;
+            } else if (ev.kind === 'model' && ev.model) {
+              turn.resolvedModel = ev.model;
+            } else if (ev.kind === 'usage') {
+              if (ev.usage) turn.usage = ev.usage;
+              if (typeof ev.durationMs === 'number') turn.durationMs = ev.durationMs;
+            } else if (ev.kind === 'delta' && ev.text) {
+              receivedDelta = true;
+              turn.assistantText += ev.text;
+              broadcastAssetEvent(id, 'turn_delta', { turnId: turn.id, text: ev.text });
+            } else if (ev.kind === 'assistant_block' && ev.text) {
+              if (!receivedDelta) {
+                turn.assistantText = turn.assistantText
+                  ? `${turn.assistantText}\n\n${ev.text}`
+                  : ev.text;
+                broadcastAssetEvent(id, 'turn_text', { turnId: turn.id, text: turn.assistantText });
+              }
+            } else if (ev.kind === 'tool') {
+              const entry = { name: ev.name, detail: ev.detail || '' };
+              const last = turn.tools[turn.tools.length - 1];
+              if (!last || last.name !== entry.name || last.detail !== entry.detail) {
+                if (turn.tools.length < 40) turn.tools.push(entry);
+                broadcastAssetEvent(id, 'turn_tool', { turnId: turn.id, tool: entry });
+              }
+            } else if (ev.kind === 'final' && ev.text) {
+              if (!turn.assistantText.trim()) {
+                turn.assistantText = ev.text;
+                broadcastAssetEvent(id, 'turn_text', { turnId: turn.id, text: turn.assistantText });
+              }
+            } else if (ev.kind === 'error' && ev.message) {
+              streamError = ev.message;
+            }
+          },
+          onExit: ({ code, stderr, spawnErr }) => {
+            // CLI không còn lưu session cũ: chạy lại chính lượt này một lần với session mới
+            if (sessionMissing) {
+              sessionMissing = false;
+              turn.sessionId = null;
+              conv.sessions[providerId] = null;
+              if (sessionId && !runHandle.aborted) {
+                try {
+                  runner = launch(null);
+                  return;
+                } catch (err) {
+                  streamError = err.message;
+                }
+              }
+            }
+
+            activeRuns.delete(id);
+            turn.completedAt = new Date().toISOString();
+            if (turn.durationMs === null) {
+              turn.durationMs = Date.now() - startedAtMs;
+            }
+
+            const latestFound = readSingleAsset(id);
+            let finalAsset = null;
+
+            if (latestFound) {
+              const rawAsset = latestFound.raw;
+              const { producedVersion, needsSave } = reconcileNewVersion({
+                assetDir: latestFound.dir,
+                asset: rawAsset,
+                beforeVersions,
+                beforeFiles,
+              });
+
+              if (producedVersion) {
+                turn.producedVersion = producedVersion;
+              }
+
+              if (runHandle.aborted) {
+                turn.status = 'aborted';
+                turn.error = 'Đã dừng theo yêu cầu người dùng';
+              } else if (spawnErr || (code !== 0 && !producedVersion) || (streamError && !producedVersion)) {
+                turn.status = 'error';
+                turn.error =
+                  streamError ||
+                  spawnErr?.message ||
+                  stderr ||
+                  `CLI thoát với mã lỗi ${code}`;
+              } else {
+                turn.status = 'done';
+                if (streamError) turn.error = streamError;
+              }
+
+              finalAsset = needsSave
+                ? writeSingleAsset(latestFound.folderId, rawAsset)
+                : normalizeAsset(rawAsset, latestFound.folderId);
+
+              writeConversation(latestFound.dir, conv);
+              const decorated = decorateConversation(conv, finalAsset, false, conversationMeta(latestFound, finalAsset));
+              broadcastAssetEvent(id, 'turn_completed', {
+                turn,
+                asset: finalAsset,
+                conversation: decorated,
+              });
+            }
+          },
+        });
+
+      try {
+        runner = launch(resumeSessionId);
+      } catch (err) {
+        return sendError(res, 400, err.message || 'Không khởi chạy được AI CLI');
+      }
+
+      runHandle.stop = () => runner.stop();
+      activeRuns.set(id, runHandle);
+
+      conv.provider = providerId;
+      conv.model = requestedModel;
+      conv.effort = requestedEffort;
+      conv.turns.push(turn);
+      conv.activeTurnId = turn.id;
+      writeConversation(loaded.found.dir, conv);
+
+      const runningAsset = normalizeAsset(loaded.found.raw, loaded.found.folderId);
+      const decorated = decorateConversation(conv, runningAsset, true, conversationMeta(loaded.found, runningAsset));
+
+      broadcastAssetEvent(id, 'turn_started', {
+        turn,
+        asset: runningAsset,
+        conversation: decorated,
+      });
+
+      return sendJson(res, 202, {
+        turn,
+        asset: runningAsset,
+        conversation: decorated,
+      });
+    }
+
+    // Dừng tiến trình AI đang chạy
+    const stopMatch = pathname.match(/^\/api\/assets\/([^/]+)\/turns\/stop$/);
+    if (stopMatch && req.method === 'POST') {
+      const id = stopMatch[1];
+      const running = activeRuns.get(id);
+      if (!running) {
+        return sendError(res, 404, 'Không có tiến trình AI nào đang chạy cho asset này');
+      }
+      running.aborted = true;
+      running.stop();
+      return sendJson(res, 200, { stopping: true, turnId: running.turnId });
+    }
+
+    // Undo về một lượt trước đó: xóa hẳn (mode='delete') hoặc chuyển vào thùng rác (mode='trash') các bản sau đó
+    const undoMatch = pathname.match(/^\/api\/assets\/([^/]+)\/undo$/);
+    if (undoMatch && req.method === 'POST') {
+      const id = undoMatch[1];
+      const body = await readBody(req);
+      const loaded = loadAssetConversationState(id);
+      if (!loaded) return sendError(res, 404, 'Không tìm thấy asset');
+      if (activeRuns.has(id)) {
+        return sendError(res, 409, 'Hãy dừng tiến trình AI đang chạy trước khi Undo');
+      }
+
+      const mode = body.mode === 'delete' ? 'delete' : 'trash';
+      const conv = loaded.rawConversation;
+      const activePath = getActivePath(conv);
+      if (!activePath.length) {
+        return sendError(res, 400, 'Không còn lượt nào để Undo');
+      }
+
+      let keepCount;
+      if (Object.prototype.hasOwnProperty.call(body, 'targetTurnId')) {
+        if (body.targetTurnId === null) {
+          keepCount = 0;
+        } else if (typeof body.targetTurnId === 'string') {
+          const idx = activePath.findIndex((t) => t.id === body.targetTurnId);
+          if (idx === -1) {
+            return sendError(res, 400, 'Không tìm thấy lượt hội thoại cần Undo tới');
+          }
+          keepCount = idx + 1;
+        } else {
+          return sendError(res, 400, 'targetTurnId không hợp lệ');
+        }
+      } else {
+        keepCount = activePath.length - 1;
+      }
+
+      const keptTurns = activePath.slice(0, keepCount);
+      const removedTurns = activePath.slice(keepCount);
+      if (!removedTurns.length) {
+        return sendError(res, 400, 'Đang ở đúng lượt này rồi, không có bước nào sau đó để Undo');
+      }
+
+      const removedVersions = removedTurns
+        .map((t) => t.producedVersion)
+        .filter((v) => typeof v === 'string' && v.trim());
+      const removedVersionSet = new Set(removedVersions.map((v) => v.toLowerCase()));
+
+      let trashPath = null;
+      if (removedVersionSet.size > 0) {
+        const filesToHandle = collectVersionFiles(loaded.found.dir, loaded.found.raw, removedVersionSet);
+        if (mode === 'delete') {
+          for (const fileName of filesToHandle) {
+            fs.rmSync(path.join(loaded.found.dir, fileName), { force: true });
+          }
+        } else {
+          const trashDir = path.join(ASSETS_DIR, '.trash', `${id}-undo-${Date.now()}`);
+          fs.mkdirSync(trashDir, { recursive: true });
+          for (const fileName of filesToHandle) {
+            const src = path.join(loaded.found.dir, fileName);
+            if (fs.existsSync(src)) {
+              fs.renameSync(src, path.join(trashDir, fileName));
+            }
+          }
+          fs.writeFileSync(
+            path.join(trashDir, 'undo-meta.json'),
+            JSON.stringify(
+              {
+                assetId: id,
+                undoneAt: new Date().toISOString(),
+                removedVersions,
+                removedTurns,
+              },
+              null,
+              2
+            ) + '\n',
+            'utf-8'
+          );
+          trashPath = toRelativePosix(trashDir);
         }
       }
 
-      const asset = found.raw;
-      if (getPendingFeedback(asset)) {
-        return sendError(res, 409, 'Đã có yêu cầu sửa đang chờ AI xử lý. Hãy chỉnh sửa hoặc xóa yêu cầu đó trước.');
+      const rawAsset = loaded.found.raw;
+      if (removedVersionSet.size > 0 && Array.isArray(rawAsset.versions)) {
+        rawAsset.versions = rawAsset.versions.filter(
+          (v) => !removedVersionSet.has(String(v?.version || '').toLowerCase())
+        );
       }
+      const updatedAsset = writeSingleAsset(loaded.found.folderId, rawAsset);
 
-      const version = body.version ? String(body.version) : null;
-      const versions = Array.isArray(asset.versions) ? asset.versions : [];
-      if (version && !versions.some((v) => v.version === version)) {
-        return sendError(res, 400, `Không có bản ${version}`);
-      }
-      if (!Array.isArray(asset.feedback)) asset.feedback = [];
-      const item = {
-        id: `fb-${Date.now()}`,
-        version,
-        comment,
-        createdAt: new Date().toISOString(),
-      };
-      if (typeof body.status === 'string' && body.status !== asset.status) {
-        item.prevStatus = asset.status;
-      }
-      asset.feedback.push(item);
+      conv.turns = keptTurns;
+      conv.activeTurnId = keptTurns.length ? keptTurns[keptTurns.length - 1].id : null;
+      conv.sessions = { claude: null, codex: null, antigravity: null };
+      writeConversation(loaded.found.dir, conv);
 
-      if (typeof body.status === 'string') {
-        asset.status = body.status;
-      }
+      const decorated = decorateConversation(conv, updatedAsset, false, conversationMeta(loaded.found, updatedAsset));
+      broadcastAssetEvent(id, 'conversation_updated', {
+        asset: updatedAsset,
+        conversation: decorated,
+      });
 
-      const updated = writeSingleAsset(found.folderId, asset);
-      return sendJson(res, 201, updated);
-    }
-
-    const feedbackItemMatch = pathname.match(/^\/api\/assets\/([^/]+)\/feedback\/([^/]+)$/);
-    if (feedbackItemMatch && req.method === 'PATCH') {
-      const [, id, fbId] = feedbackItemMatch;
-      const body = await readBody(req);
-      const found = readSingleAsset(id);
-      if (!found) return sendError(res, 404, 'Không tìm thấy asset');
-
-      const comment = String(body.comment || '').trim();
-      if (!comment) return sendError(res, 400, 'Nội dung ghi chú không được trống');
-
-      const asset = found.raw;
-      const pending = getPendingFeedback(asset);
-      if (!pending || pending.id !== fbId) {
-        return sendError(res, 409, 'Chỉ có thể chỉnh sửa yêu cầu đang chờ AI xử lý');
-      }
-
-      pending.comment = comment;
-      const updated = writeSingleAsset(found.folderId, asset);
-      return sendJson(res, 200, updated);
-    }
-
-    if (feedbackItemMatch && req.method === 'DELETE') {
-      const [, id, fbId] = feedbackItemMatch;
-      const found = readSingleAsset(id);
-      if (!found) return sendError(res, 404, 'Không tìm thấy asset');
-
-      const asset = found.raw;
-      const pending = getPendingFeedback(asset);
-      if (!pending || pending.id !== fbId) {
-        return sendError(res, 409, 'Chỉ có thể xóa yêu cầu đang chờ AI xử lý');
-      }
-
-      asset.feedback = asset.feedback.filter((item) => item.id !== fbId);
-      const fallbackStatus = (Array.isArray(asset.versions) && asset.versions.length > 0) ? 'review' : 'idea';
-      asset.status = pending.prevStatus && VALID_STATUSES.has(pending.prevStatus)
-        ? pending.prevStatus
-        : fallbackStatus;
-
-      const updated = writeSingleAsset(found.folderId, asset);
-      return sendJson(res, 200, updated);
+      return sendJson(res, 200, {
+        asset: updatedAsset,
+        conversation: decorated,
+        removedVersions,
+        mode,
+        trashPath,
+      });
     }
 
     if (pathname.startsWith('/assets/')) {
@@ -575,8 +1020,30 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
+function cleanupOnExit() {
+  for (const run of activeRuns.values()) {
+    run.aborted = true;
+    run.stop();
+  }
+  activeRuns.clear();
+  for (const assetId of Array.from(assetWatchers.keys())) {
+    closeAssetWatcher(assetId);
+  }
+}
+
+process.on('SIGTERM', () => {
+  cleanupOnExit();
+  server.close(() => process.exit(0));
+});
+process.on('SIGINT', () => {
+  cleanupOnExit();
+  server.close(() => process.exit(0));
+});
+
 ensureAssetsDir();
 server.listen(PORT, HOST, () => {
   const { port } = server.address();
   console.log(`2D Asset Studio đang chạy tại http://localhost:${port} (bind ${HOST}:${port})`);
+  // Lấy sẵn danh mục model để lần mở trang đầu tiên không phải chờ CLI
+  detectProvidersWithCatalog(ROOT_DIR).catch(() => {});
 });

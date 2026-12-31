@@ -22,12 +22,10 @@ function writeSpec(id, extra = {}) {
     title: id,
     category: 'icon',
     method: 'code-svg',
-    status: 'review',
     size: '256x256',
     style: 'cel-shaded',
     prompt: 'cũ',
     versions: [{ version: 'v1', file: 'v1.svg' }],
-    feedback: [],
     ...extra,
   };
   fs.writeFileSync(specPath(id), JSON.stringify(spec));
@@ -90,8 +88,8 @@ test('tạo asset với giá trị mặc định, trùng tên thì đổi id', a
   const first = await api('POST', '/api/assets', { title: 'Khiên gỗ' });
   assert.equal(first.status, 201);
   assert.equal(first.data.id, 'khien-go');
-  assert.equal(first.data.status, 'idea');
   assert.equal(first.data.size, '256x256');
+  assert.equal(first.data.status, undefined);
   const second = await api('POST', '/api/assets', { title: 'Khiên gỗ' });
   assert.equal(second.status, 201);
   assert.notEqual(second.data.id, 'khien-go');
@@ -103,12 +101,15 @@ test('từ chối giá trị ngoài danh sách khi tạo và sửa', async () =>
     assert.equal((await api('POST', '/api/assets', { title: 'b', ...bad })).status, 400);
     assert.equal((await api('PATCH', '/api/assets/a', bad)).status, 400);
   }
-  assert.equal((await api('PATCH', '/api/assets/a', { status: 'xyz' })).status, 400);
   assert.deepEqual(fs.readdirSync(dir), ['a']);
 });
 
-test('asset cũ có style chữ tự do vẫn sửa được, giữ trường riêng', async () => {
-  writeSpec('a', { style: 'bold outline', custom: 1 });
+test('asset cũ có style chữ tự do và trường cũ (status/feedback) vẫn đọc và sửa êm', async () => {
+  writeSpec('a', { style: 'bold outline', status: 'review', feedback: [{ id: 'fb-1', comment: 'cũ' }], custom: 1 });
+  const list = await api('GET', '/api/assets');
+  assert.equal(list.status, 200);
+  assert.equal(list.data.assets[0].id, 'a');
+
   const res = await api('PATCH', '/api/assets/a', { prompt: 'mới', style: 'bold outline' });
   assert.equal(res.status, 200);
   assert.equal(readSpec('a').style, 'bold outline');
@@ -116,26 +117,11 @@ test('asset cũ có style chữ tự do vẫn sửa được, giữ trường ri
   assert.equal(readSpec('a').custom, 1);
 });
 
-test('ghi chú: nhận bản có thật, từ chối bản không tồn tại', async () => {
-  writeSpec('a');
-  assert.equal((await api('POST', '/api/assets/a/feedback', { comment: 'x', version: 'v99' })).status, 400);
-  assert.equal((await api('POST', '/api/assets/a/feedback', { comment: ' ' })).status, 400);
-  const ok = await api('POST', '/api/assets/a/feedback', { comment: 'x', version: 'v1', status: 'revision' });
-  assert.equal(ok.status, 201);
-  assert.equal(readSpec('a').feedback.length, 1);
-  assert.equal(readSpec('a').status, 'revision');
-});
-
-test('không làm mất bản AI vừa thêm trong lúc request đang gửi', async () => {
+test('không làm mất bản mới vừa thêm trong lúc request PATCH đang gửi', async () => {
   const addV2 = () => writeSpec('a', { versions: [{ version: 'v1' }, { version: 'v2' }] });
-  for (const [method, url, body] of [
-    ['PATCH', '/api/assets/a', { prompt: 'mới' }],
-    ['POST', '/api/assets/a/feedback', { comment: 'x', version: 'v1' }],
-  ]) {
-    writeSpec('a');
-    assert.ok((await slowRequest(method, url, body, addV2)) < 300);
-    assert.deepEqual(readSpec('a').versions.map((v) => v.version), ['v1', 'v2']);
-  }
+  writeSpec('a');
+  assert.ok((await slowRequest('PATCH', '/api/assets/a', { prompt: 'mới' }, addV2)) < 300);
+  assert.deepEqual(readSpec('a').versions.map((v) => v.version), ['v1', 'v2']);
   assert.deepEqual(fs.readdirSync(path.join(dir, 'a')), ['asset.json']);
 });
 
@@ -166,66 +152,4 @@ test('truy cập trực tiếp /asset/<id> trả về trang index.html', async (
   const res = await fetch(`${base}/asset/gold-coin`);
   assert.equal(res.status, 200);
   assert.match(res.headers.get('content-type') || '', /text\/html/);
-});
-
-test('yêu cầu sửa: chỉ cho 1 lần chờ AI, sửa giữ nguyên trạng thái, xóa quay về trạng thái cũ', async () => {
-  writeSpec('a', { status: 'review', versions: [{ version: 'v1', file: 'v1.svg', createdAt: '2026-12-29T01:00:00.000Z' }] });
-
-  const first = await api('POST', '/api/assets/a/feedback', {
-    comment: 'đổi màu xanh',
-    version: 'v1',
-    status: 'revision',
-  });
-  assert.equal(first.status, 201);
-  assert.equal(first.data.status, 'revision');
-  assert.ok(first.data.pendingFeedbackId);
-
-  // Chặn gửi thêm yêu cầu sửa khi AI chưa làm
-  const dup = await api('POST', '/api/assets/a/feedback', {
-    comment: 'thêm yêu cầu 2',
-    version: 'v1',
-    status: 'revision',
-  });
-  assert.equal(dup.status, 409);
-
-  // Chỉnh sửa yêu cầu đang chờ: giữ nguyên status = revision
-  const fbId = first.data.pendingFeedbackId;
-  const edited = await api('PATCH', `/api/assets/a/feedback/${fbId}`, { comment: 'đổi màu đỏ' });
-  assert.equal(edited.status, 200);
-  assert.equal(edited.data.status, 'revision');
-  assert.equal(edited.data.pendingFeedbackId, fbId);
-  assert.equal(readSpec('a').feedback[0].comment, 'đổi màu đỏ');
-
-  // Xóa yêu cầu đang chờ: quay lại trạng thái cũ (review)
-  const deleted = await api('DELETE', `/api/assets/a/feedback/${fbId}`);
-  assert.equal(deleted.status, 200);
-  assert.equal(deleted.data.status, 'review');
-  assert.equal(deleted.data.pendingFeedbackId, null);
-  assert.equal(readSpec('a').feedback.length, 0);
-});
-
-test('mô tả yêu cầu: Update 1 lần lưu bản cũ và hỗ trợ Quay lại', async () => {
-  writeSpec('a', { status: 'review', prompt: 'mô tả gốc' });
-
-  const updated = await api('PATCH', '/api/assets/a', {
-    prompt: 'mô tả mới',
-    savePreviousPrompt: true,
-  });
-  assert.equal(updated.status, 200);
-  assert.equal(updated.data.prompt, 'mô tả mới');
-  assert.equal(updated.data.hasPendingPromptUpdate, true);
-
-  // Không cho Update tiếp khi chưa Quay lại
-  const blocked = await api('PATCH', '/api/assets/a', {
-    prompt: 'mô tả lần 2',
-    savePreviousPrompt: true,
-  });
-  assert.equal(blocked.status, 409);
-
-  // Quay lại mô tả cũ
-  const reverted = await api('PATCH', '/api/assets/a', { revertPrompt: true });
-  assert.equal(reverted.status, 200);
-  assert.equal(reverted.data.prompt, 'mô tả gốc');
-  assert.equal(reverted.data.hasPendingPromptUpdate, false);
-  assert.equal(readSpec('a').previousPrompt, undefined);
 });

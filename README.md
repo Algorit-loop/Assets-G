@@ -1,71 +1,67 @@
 # 2D Asset Studio
 
-Dự án tạo, quản lý và review bộ **assets 2D** theo mô hình **Người quản lý / Review (localhost) ↔ AI tạo asset (Code SVG/Canvas & Image Gen)**.
+Dự án tạo và chỉnh sửa **assets 2D** trực tiếp trên trình duyệt local, kết nối các **AI CLI dùng gói đăng ký (Subscription)**: **Claude** (Claude Pro/Max), **Codex** (ChatGPT Plus/Pro) và **Antigravity** (Google AI Pro/Ultra).
 
 ## Cấu trúc thư mục
-Mỗi asset được tách thành **một thư mục riêng**, tự chứa yêu cầu và các bản vẽ của nó (không dùng 1 file manifest lớn):
+Mỗi asset nằm trong **một thư mục riêng**, tự chứa thông số, các phiên bản ảnh và lịch sử hội thoại:
 
 ```text
 .
 ├── studio.mjs                 # Script điều khiển đa nền tảng (Windows/Linux/macOS)
-├── start.bat                  # Khởi động server nền trên Windows (ưu tiên .node/ cục bộ)
-├── stop.bat                   # Dừng server trên Windows
-├── start.sh                   # Khởi động server nền trên Linux/macOS (bind 0.0.0.0:4173)
-├── stop.sh                    # Dừng server trên Linux/macOS
+├── start.bat / stop.bat       # Khởi động / dừng server nền trên Windows
+├── start.sh / stop.sh         # Khởi động / dừng server nền trên Linux/macOS (mặc định 0.0.0.0:4173)
 ├── .agents/skills/
-│   ├── frontend-design/       # Skill thiết kế giao diện (clone từ anthropics/skills)
-│   └── game-assets/           # Skill vẽ sprite/pixel art (từ PlayableIntelligence/game-creator)
+│   ├── frontend-design/       # Skill thiết kế giao diện
+│   └── game-assets/           # Skill vẽ sprite/pixel art
 ├── docs/                      # Tài liệu chi tiết, bắt đầu từ docs/README.md
 ├── assets/
-│   ├── gold-coin/
-│   │   ├── asset.json         # Yêu cầu, trạng thái, danh sách version, lịch sử feedback
-│   │   └── v1.svg             # Bản vẽ thực tế
-│   ├── health-potion/
-│   │   ├── asset.json
-│   │   └── v1.svg
-│   └── rong/
-│       ├── asset.json
-│       └── v1.png
+│   └── <id>/
+│       ├── asset.json         # Thông số asset và danh sách phiên bản (do server tự cập nhật)
+│       ├── conversation.json  # Lịch sử hội thoại tương tác, nhánh Undo và session CLI
+│       ├── v1.svg / v1.png    # Các phiên bản bản vẽ (không bao giờ ghi đè bản cũ)
+│       └── v1.py / v1.mjs     # Script sinh bản vẽ (nếu có)
 └── studio/
-    ├── server.mjs             # Node.js HTTP server tự quét assets/*/asset.json
-    ├── server.test.mjs        # Test API: node --test studio/server.test.mjs
-    └── public/                # Giao diện Light-Table tối giản trên localhost
+    ├── server.mjs             # Node.js HTTP + SSE server (zero-dependency)
+    ├── providers.mjs          # Runner cho 3 subscription CLI: claude, codex, antigravity
+    ├── model-catalog.mjs      # Danh mục model & effort lấy trực tiếp từ CLI
+    ├── conversation.mjs       # Quản lý lịch sử hội thoại, nhánh Undo và đồng bộ version
+    ├── server.test.mjs        # Test API asset
+    ├── interactive.test.mjs   # Test provider runner, streaming, Undo và version
+    └── public/                # Giao diện Gallery + Workspace chia đôi (Conversation ↔ Preview)
 ```
 
 ## Chạy & dừng server
 Trên Windows (tự ưu tiên dùng Node.js cục bộ trong `.node/`, không cần cài global):
 ```powershell
-.\start.bat   # Khởi động tại http://localhost:4173 (bind 0.0.0.0:4173)
+.\start.bat   # Khởi động tại http://localhost:4173 (mặc định bind 0.0.0.0:4173)
 .\stop.bat    # Dừng server
 ```
 
 Hoặc dùng trực tiếp script đa nền tảng (Windows, Linux, macOS):
 ```bash
-node studio.mjs start     # Khởi động tại http://localhost:4173 (bind 0.0.0.0:4173)
+node studio.mjs start     # Khởi động tại http://localhost:4173
 node studio.mjs stop      # Dừng server
 node studio.mjs restart   # Khởi động lại server
 node studio.mjs status    # Kiểm tra trạng thái server
 ```
 
-Trên Linux/macOS vẫn có thể dùng script shell cũ:
+Trên Linux/macOS:
 ```bash
-./start.sh    # Khởi động tại http://localhost:4173 (bind 0.0.0.0:4173)
-./stop.sh     # Dừng server
+./start.sh
+./stop.sh
 ```
-Đổi cổng nếu cần: `PORT=8080 node studio.mjs start` (PowerShell: `$env:PORT=8080; .\start.bat`, CMD: `set PORT=8080 && start.bat`). Chỉ mở trên máy này: đặt `HOST=127.0.0.1`.
+Đổi cổng nếu cần: `PORT=8080 node studio.mjs start`. Server mặc định lắng nghe `0.0.0.0:4173` (đặt `HOST=127.0.0.1` nếu chỉ muốn mở trên máy hiện tại).
 
-Sau khi sửa `studio/server.mjs` hoặc `studio/public/presets.js`, chạy lại `.\stop.bat` rồi `.\start.bat` (hoặc `node studio.mjs restart`).
+Sau khi sửa code trong `studio/*.mjs` hoặc `studio/public/presets.js`, chạy lại `node studio.mjs restart`.
 
-## Quy trình giao việc cho AI (dùng được với mọi AI)
-1. *(Tùy chọn)* Mở tab **Mẫu tham khảo** để xem 2 chủ đề **Hiệp sĩ** (26 mẫu và 8 mẫu so sánh cách tạo) và **Rồng** (22/26 mẫu, còn chờ 4 ảnh Image Gen). Bấm **Dùng lựa chọn này** để mở form đã chọn sẵn cấu hình.
-2. Nhấn **+ Yêu cầu mới** trên `localhost`: bạn chỉ cần nhập **Tên asset** và **Mô tả chi tiết**; các mục còn lại (*Loại*, *Cách tạo*, *Kích thước*, *Phong cách*) đều là danh sách chọn sẵn.
-3. Bấm **Tạo & Copy prompt cho AI** — server tạo file riêng `assets/<id>/asset.json` và tự copy đoạn lệnh dùng **đường dẫn tương đối** (`assets/<id>/asset.json`), mang dự án sang máy khác vẫn dùng bình thường.
-4. **Dán đoạn lệnh vào khung chat AI** (Antigravity, Claude Code, Cursor, Codex...):
-   - AI làm theo [docs/ai-workflow.md](docs/ai-workflow.md): đọc `assets/<id>/asset.json`, tạo bản tiếp theo `v<số>` vào cùng thư mục (không ghi đè bản cũ), cập nhật `versions` và chuyển `status` sang `"review"`.
-5. Quay lại trình duyệt `localhost` (trang tự tải lại khi bạn focus vào tab):
-   - Bấm vào asset để kiểm tra trên Light-Table (click ảnh để phóng to 2×, đổi nền Caro/Tối/Sáng, bật Pixel).
-   - Xem lại **Thông số lựa chọn** và sửa **Mô tả yêu cầu** bằng nút **Update** (có nút **Quay lại** nếu ghi nhầm); nút **Copy prompt cho AI** sẽ hiện ra khi có cập nhật mô tả hoặc yêu cầu sửa mới.
-   - Bấm **Duyệt**, hoặc nhập ghi chú rồi bấm **Yêu cầu sửa & Copy prompt cho AI** (khi AI chưa làm có thể **Chỉnh sửa** hoặc **Xóa** yêu cầu để quay về trạng thái cũ).
+## Quy trình làm việc
+1. Đăng nhập sẵn CLI gói bạn muốn dùng trên máy local (`claude`, `codex`, hoặc `agy`).
+2. *(Tùy chọn)* Mở tab **Mẫu tham khảo** để xem mẫu **Hiệp sĩ** / **Rồng**, bấm **Dùng lựa chọn này** để điền sẵn cấu hình.
+3. Nhấn **+ Tạo asset**: nhập tên, chọn Loại, Phong cách, Cách tạo, Kích thước, chọn **AI sử dụng (Claude / Codex / Antigravity)** và mô tả chi tiết, rồi bấm **Tạo**.
+4. Giao diện mở thẳng **workspace chia đôi (`/asset/<id>`)**:
+   - **Cột trái (Hội thoại với AI):** theo dõi trực tiếp phản hồi và các bước AI làm; nhắn yêu cầu chỉnh sửa ngay trong khung chat (luôn sửa tiếp từ phiên bản mới nhất của hội thoại); có nút **Dừng** khi AI đang chạy và nút **Undo** (hỏi bạn muốn **xóa hẳn** hay **cho vào thùng rác** `assets/.trash/` các phiên bản sau mốc Undo).
+   - **Cột phải (Live Preview):** tự động cập nhật ngay khi AI xuất `v1`, `v2`, `v3`...; bấm tab phiên bản bất kỳ chỉ để xem ảnh (không ảnh hưởng tới hội thoại), đổi nền Caro/Tối/Sáng, bật Pixel, phóng to 2×.
+   - Trên thanh trên cùng có thể đổi nhanh giữa **Claude / Codex / Antigravity** hoặc mở ngăn **Thông số** để xem lại thông số, mô tả gốc và xóa asset.
 
 ## Tài liệu
 Xem [docs/README.md](docs/README.md). Các vấn đề chưa sửa nằm ở [docs/known-issues.md](docs/known-issues.md).

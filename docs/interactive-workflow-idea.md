@@ -1,6 +1,6 @@
 # Ý tưởng: Quy trình tạo & chỉnh sửa asset 2D tương tác trực tiếp
 
-> **Trạng thái:** Ý tưởng / Định hướng phát triển (chưa triển khai).
+> **Trạng thái:** Đã triển khai (xem kiến trúc thực tế tại [architecture.md](architecture.md) và [api.md](api.md)).
 
 ## 1. Bối cảnh & vấn đề hiện tại
 

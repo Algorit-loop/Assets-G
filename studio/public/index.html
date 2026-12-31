@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,188 +7,357 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <header class="header">
-      <div class="header-inner">
-        <div class="title-block">
-          <h1>2D Asset Studio</h1>
-          <span class="workspace-path" id="workspacePath">assets/</span>
+    <!-- Top Navigation (Gallery) -->
+    <header class="topbar" id="studioHeader">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <a href="/" class="brand" id="brandLink" aria-label="2D Asset Studio">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="3" width="8" height="8" rx="2.2" fill="currentColor" />
+                <rect x="13" y="3" width="8" height="8" rx="4" fill="currentColor" opacity="0.55" />
+                <rect x="3" y="13" width="8" height="8" rx="4" fill="currentColor" opacity="0.55" />
+                <path d="M17 13L21 21H13L17 13Z" fill="currentColor" />
+              </svg>
+            </span>
+            <span class="brand-text">
+              <strong>2D Asset Studio</strong>
+              <span class="workspace-path" id="workspacePath">assets/</span>
+            </span>
+          </a>
+
+          <nav class="nav-segments" id="statusTabs" aria-label="Chuyển mục hiển thị"></nav>
         </div>
 
-        <div class="header-controls">
-          <input
-            type="search"
-            id="searchInput"
-            class="search-input"
-            placeholder="Tìm asset..."
-            aria-label="Tìm asset"
-          />
-          <button type="button" id="newAssetBtn" class="btn btn-primary">+ Yêu cầu mới</button>
+        <div class="topbar-right">
+          <div class="search-wrap" id="searchWrap">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20L16.65 16.65" stroke-linecap="round" />
+            </svg>
+            <input
+              type="search"
+              id="searchInput"
+              class="search-input"
+              placeholder="Tìm asset..."
+              aria-label="Tìm asset"
+            />
+            <kbd class="kbd-hint" aria-hidden="true">/</kbd>
+          </div>
+
+          <button type="button" class="icon-btn theme-toggle-btn" id="galleryThemeBtn" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke-linecap="round" />
+            </svg>
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <button type="button" id="newAssetBtn" class="btn btn-primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" stroke-linecap="round" />
+            </svg>
+            <span>Tạo asset</span>
+          </button>
         </div>
       </div>
-
-      <nav class="status-tabs" id="statusTabs" aria-label="Lọc theo trạng thái"></nav>
     </header>
 
-    <main class="main">
+    <!-- Gallery & Examples Main -->
+    <main class="main" id="galleryMain">
       <!-- Assets view -->
-      <section id="assetsView">
+      <section id="assetsView" class="view-section">
         <div class="contact-sheet" id="assetGrid"></div>
 
         <div class="empty-state hidden" id="emptyState">
-          <p>Chưa có asset nào trong mục này.</p>
-          <button type="button" id="emptyNewBtn" class="btn btn-primary">+ Tạo yêu cầu đầu tiên</button>
+          <div class="empty-visual" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="3" y="3" width="18" height="18" rx="4" />
+              <circle cx="9" cy="9" r="2" />
+              <path d="M21 15l-5-5L5 21" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3>Chưa có asset nào</h3>
+          <p>Tạo asset 2D đầu tiên và chỉnh sửa trực quan cùng AI ngay trên trình duyệt.</p>
+          <button type="button" id="emptyNewBtn" class="btn btn-primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" stroke-linecap="round" />
+            </svg>
+            <span>Tạo asset đầu tiên</span>
+          </button>
         </div>
       </section>
 
       <!-- Example Comparison Gallery view -->
-      <section id="examplesView" class="hidden">
-        <div class="theme-subtabs" id="exampleThemeTabs" role="tablist" aria-label="Chủ đề mẫu tham khảo"></div>
+      <section id="examplesView" class="view-section hidden">
+        <div class="examples-head">
+          <div class="theme-subtabs" id="exampleThemeTabs" role="tablist" aria-label="Chủ đề mẫu tham khảo"></div>
+          <div class="mode-switch" id="exampleModeSwitch"></div>
+        </div>
 
         <div class="examples-banner">
           <div class="examples-prompt">
             <div class="examples-title-row">
               <h2 id="exampleBannerHeading">Mẫu tham khảo</h2>
-              <span class="size-tag">SVG 256×256, Image Gen 1024×1024</span>
+              <span class="size-tag">SVG 256×256 · Image Gen 1024×1024</span>
             </div>
-            <p><strong id="examplePromptTitle"></strong></p>
-            <p id="examplePromptDesc"></p>
+            <p class="examples-prompt-title"><strong id="examplePromptTitle"></strong></p>
+            <p class="examples-prompt-desc" id="examplePromptDesc"></p>
           </div>
-          <div class="examples-controls">
-            <div class="mode-switch" id="exampleModeSwitch"></div>
-            <div class="method-pills" id="exampleMethodFilter"></div>
-          </div>
+          <div class="method-pills" id="exampleMethodFilter"></div>
         </div>
 
-        <div class="contact-sheet" id="examplesGrid"></div>
+        <div class="contact-sheet examples-grid" id="examplesGrid"></div>
       </section>
     </main>
 
-    <!-- Inspection Sheet Modal -->
-    <div class="backdrop hidden" id="detailModal">
-      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
-        <header class="sheet-header">
-          <div>
-            <div class="sheet-title-row">
-              <h2 id="detailTitle"></h2>
-              <span class="status-pill" id="detailStatusBadge"></span>
-            </div>
+    <!-- Interactive Split-View Workspace (/asset/<id>) -->
+    <section class="workspace hidden" id="workspaceView" aria-label="Không gian tạo asset tương tác">
+      <header class="ws-topbar">
+        <div class="ws-topbar-left">
+          <button type="button" id="wsBackBtn" class="btn btn-ghost btn-sm ws-back-btn" title="Quay lại danh sách asset">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M19 12H5M12 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Danh sách</span>
+          </button>
+          <span class="ws-sep" aria-hidden="true">/</span>
+          <div class="ws-title-group">
+            <h2 id="wsTitle"></h2>
+            <span class="live-badge hidden" id="wsRunningBadge">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>Đang tạo</span>
+            </span>
           </div>
-          <button type="button" class="close-btn" id="closeDetailBtn" aria-label="Đóng">✕</button>
-        </header>
+        </div>
 
-        <div class="sheet-body">
-          <!-- Left: Light-Table Preview -->
-          <div class="light-table">
-            <div class="light-table-bar">
-              <div class="version-tabs" id="versionTabs"></div>
-              <div class="preview-tools">
-                <button type="button" id="cycleBgBtn" class="btn btn-ghost btn-sm" title="Đổi nền kiểm tra alpha">
-                  Nền: Caro
-                </button>
-                <button type="button" id="pixelToggleBtn" class="btn btn-ghost btn-sm" aria-pressed="false">
-                  Pixel
-                </button>
-              </div>
+        <div class="ws-topbar-center">
+          <div class="provider-switch" id="wsProviderSwitch" role="group" aria-label="Chọn AI theo gói"></div>
+        </div>
+
+        <div class="ws-topbar-right">
+          <button type="button" id="wsInfoBtn" class="btn btn-ghost btn-sm" aria-expanded="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 16v-4M12 8h.01" stroke-linecap="round" />
+            </svg>
+            <span>Thông số</span>
+          </button>
+          <button type="button" class="icon-btn theme-toggle-btn" id="wsThemeBtn" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">
+            <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke-linecap="round" />
+            </svg>
+            <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Collapsible Asset Info Drawer -->
+      <div class="ws-info-drawer hidden" id="wsInfoDrawer">
+        <div class="ws-info-inner">
+          <div class="ws-info-col">
+            <div class="section-head">
+              <span>Thông số cố định</span>
+              <code class="file-path" id="wsFolderPath"></code>
             </div>
-
-            <div class="stage bg-checker" id="previewStage" title="Bấm vào ảnh để phóng to 2×">
-              <img id="previewImg" alt="" />
-              <div id="previewEmpty" class="stage-empty hidden">
-                <p>Chưa có bản vẽ cho yêu cầu này.</p>
-                <span>Bấm "Copy prompt cho AI" bên phải rồi dán vào khung chat.</span>
-              </div>
-            </div>
-
+            <dl class="spec-grid" id="wsSpecGrid"></dl>
           </div>
 
-          <!-- Right: Handoff, Brief & Review -->
-          <aside class="inspector">
-            <section class="handoff-box" id="handoffSection">
-              <div class="handoff-head">
-                <span class="handoff-label">Giao việc cho AI</span>
-                <code class="file-path" id="detailFilePath"></code>
-              </div>
-              <button type="button" id="copyAiBtn" class="btn btn-primary btn-full">
-                Copy prompt cho AI
-              </button>
-            </section>
+          <div class="ws-info-col ws-info-prompt">
+            <div class="section-head">
+              <span>Mô tả ban đầu</span>
+            </div>
+            <div class="ws-prompt-readonly" id="wsPromptText"></div>
+          </div>
 
-            <section class="inspector-section">
-              <div class="section-head"><span>Thông số lựa chọn</span></div>
-              <dl class="spec-grid" id="detailSpecGrid"></dl>
-            </section>
+          <div class="ws-info-col ws-info-actions">
+            <button type="button" id="wsDeleteBtn" class="btn btn-danger-ghost btn-sm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Xóa asset</span>
+            </button>
+          </div>
+        </div>
+      </div>
 
-            <section class="inspector-section">
-              <div class="section-head">
-                <label for="detailPrompt">Mô tả yêu cầu</label>
-                <div class="section-actions">
-                  <button type="button" id="updatePromptBtn" class="btn btn-ghost btn-sm hidden">
-                    Update
+      <!-- Main Split Layout: Conversation (left) + Splitter + Live Canvas (right) -->
+      <div class="ws-split" id="wsSplit">
+        <!-- Left Pane: AI Conversation -->
+        <div class="ws-chat-pane">
+          <div class="ws-pane-bar">
+            <div class="ws-pane-title">
+              <strong>Hội thoại</strong>
+              <span class="ws-branch-pill" id="wsBranchPill">Chưa tạo bản nào</span>
+            </div>
+            <button type="button" id="wsUndoBtn" class="btn btn-ghost btn-xs" disabled title="Quay lại bước trước đó">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M3 7v6h6M3 13a9 9 0 1 0 3-6.7L3 9" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Undo</span>
+            </button>
+          </div>
+
+          <div class="ws-session-strip" id="wsSessionStrip"></div>
+
+          <div class="chat-timeline" id="chatTimeline" aria-live="polite"></div>
+
+          <form id="chatForm" class="chat-composer-wrap">
+            <div class="composer-card" id="composerCard">
+              <textarea
+                id="chatInput"
+                class="composer-textarea"
+                rows="2"
+                placeholder="Mô tả chi tiết cần chỉnh sửa... (Enter để gửi, Shift+Enter xuống dòng)"
+              ></textarea>
+
+              <div class="composer-bar">
+                <div class="composer-bar-left">
+                  <button
+                    type="button"
+                    id="wsModelTrigger"
+                    class="ext-pill-trigger"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    title="Chọn model"
+                  >
+                    <svg class="ext-pill-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z" stroke-linejoin="round" />
+                    </svg>
+                    <span id="wsModelLabel"></span>
+                    <svg class="ext-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                      <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
                   </button>
-                  <button type="button" id="revertPromptBtn" class="btn btn-ghost btn-sm hidden">
-                    Quay lại
+
+                  <button
+                    type="button"
+                    id="wsEffortTrigger"
+                    class="ext-pill-trigger"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    title="Chọn effort"
+                  >
+                    <span class="effort-bars" id="wsEffortBars" data-level="default" aria-hidden="true">
+                      <i></i><i></i><i></i><i></i>
+                    </span>
+                    <span id="wsEffortLabel"></span>
+                    <svg class="ext-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                      <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+
+                  <span class="composer-target" id="composerTargetHint"></span>
+                  <span class="composer-provider-hint" id="composerProviderHint"></span>
+                </div>
+
+                <div class="composer-bar-right">
+                  <button type="submit" id="chatSendBtn" class="btn btn-primary composer-action-btn" title="Gửi yêu cầu (Enter)">
+                    <span>Gửi</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                      <path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                  <button type="button" id="chatStopBtn" class="btn btn-stop composer-action-btn hidden" title="Dừng tiến trình AI">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <rect x="4" y="4" width="16" height="16" rx="3" />
+                    </svg>
+                    <span>Dừng</span>
                   </button>
                 </div>
               </div>
-              <textarea id="detailPrompt" class="textarea" rows="4"></textarea>
-            </section>
+            </div>
+          </form>
+        </div>
 
-            <section class="inspector-section" id="reviewSection">
-              <div class="section-head"><span>Đánh giá & chỉnh sửa</span></div>
-              <button type="button" id="approveBtn" class="btn btn-approve btn-full">Duyệt</button>
+        <div
+          class="ws-splitter"
+          id="wsSplitter"
+          role="separator"
+          aria-orientation="vertical"
+          aria-label="Kéo để chỉnh độ rộng giữa hội thoại và xem trước"
+          title="Kéo để chỉnh độ rộng (nhấp đúp để đặt lại)"
+          tabindex="0"
+        ></div>
 
-              <div class="feedback-list" id="feedbackList"></div>
+        <!-- Right Pane: Live Canvas Preview -->
+        <div class="ws-preview-pane">
+          <div class="canvas-toolbar">
+            <div class="version-tabs" id="versionTabs" role="tablist" aria-label="Các phiên bản đã tạo"></div>
+            <div class="preview-tools">
+              <div class="bg-switch" id="wsBgSwitch" role="group" aria-label="Chọn nền kiểm tra">
+                <button type="button" class="bg-opt active" data-bg="checker" title="Nền caro kiểm tra trong suốt">Caro</button>
+                <button type="button" class="bg-opt" data-bg="dark" title="Nền tối">Tối</button>
+                <button type="button" class="bg-opt" data-bg="light" title="Nền sáng">Sáng</button>
+              </div>
+              <button type="button" id="pixelToggleBtn" class="btn btn-ghost btn-xs" aria-pressed="false" title="Hiển thị sắc nét cho Pixel Art">
+                Pixel
+              </button>
+              <button type="button" id="zoomToggleBtn" class="btn btn-ghost btn-xs" aria-pressed="false" title="Phóng to 2×">
+                2×
+              </button>
+            </div>
+          </div>
 
-              <form id="revisionForm" class="revision-form">
-                <textarea
-                  id="feedbackInput"
-                  class="textarea"
-                  rows="2"
-                  placeholder="Ghi chú cần AI chỉnh sửa ở bản tiếp theo..."
-                  required
-                ></textarea>
-                <button type="submit" class="btn btn-revision btn-full">
-                  Yêu cầu sửa & Copy prompt cho AI
-                </button>
-              </form>
-            </section>
+          <div class="canvas-viewport">
+            <div class="stage bg-checker ws-stage" id="previewStage" title="Bấm vào ảnh để phóng to 2×">
+              <div class="stage-live-pill hidden" id="stageLivePill">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span id="stageLiveText">AI đang tạo bản mới...</span>
+              </div>
+              <img id="previewImg" alt="" />
+              <div id="previewEmpty" class="stage-empty hidden">
+                <div class="stage-empty-icon" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <p>Chưa có bản vẽ</p>
+                <span id="previewEmptyHint">AI sẽ tạo v1 ngay khi chạy hoặc bạn có thể gửi yêu cầu ở khung bên trái.</span>
+              </div>
+            </div>
+          </div>
 
-            <section class="inspector-section danger-section">
-              <button type="button" id="deleteBtn" class="btn btn-delete btn-sm">Xóa asset</button>
-            </section>
-          </aside>
+          <div class="ws-preview-footer" id="previewFooter"></div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Example Preview Modal (Light-Table) -->
+    <!-- Example Preview Modal -->
     <div class="backdrop hidden" id="exampleModal">
       <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="exModalTitle">
         <header class="sheet-header">
-          <div>
-            <div class="sheet-title-row">
-              <h2 id="exModalTitle"></h2>
-              <span class="fit-badge fit-high hidden" id="exModalScore"></span>
-            </div>
+          <div class="sheet-title-row">
+            <h2 id="exModalTitle"></h2>
+            <span class="fit-badge fit-high hidden" id="exModalScore"></span>
           </div>
-          <button type="button" class="close-btn" id="closeExModalBtn" aria-label="Đóng">✕</button>
+          <button type="button" class="icon-btn close-btn" id="closeExModalBtn" aria-label="Đóng">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+            </svg>
+          </button>
         </header>
 
         <div class="sheet-body">
           <div class="light-table">
             <div class="light-table-bar">
-              <span class="artwork-ver" id="exModalSize">256×256</span>
+              <span class="mono-chip" id="exModalSize">256×256</span>
               <div class="preview-tools">
-                <button type="button" id="exCycleBgBtn" class="btn btn-ghost btn-sm" title="Đổi nền kiểm tra alpha">
+                <button type="button" id="exCycleBgBtn" class="btn btn-ghost btn-xs" title="Đổi nền kiểm tra alpha">
                   Nền: Caro
                 </button>
-                <button type="button" id="exPixelToggleBtn" class="btn btn-ghost btn-sm" aria-pressed="false">
+                <button type="button" id="exPixelToggleBtn" class="btn btn-ghost btn-xs" aria-pressed="false">
                   Pixel
                 </button>
               </div>
@@ -209,64 +378,107 @@
 
             <section class="inspector-section">
               <div class="section-head"><span>Prompt mẫu dùng chung</span></div>
-              <div class="prompt-readonly" id="exPromptBox"></div>
+              <div class="ws-prompt-readonly" id="exPromptBox"></div>
             </section>
 
             <button type="button" id="exUsePresetBtn" class="btn btn-primary btn-full">
-              Dùng lựa chọn này để tạo yêu cầu
+              Dùng lựa chọn này để tạo asset
             </button>
           </aside>
         </div>
       </div>
     </div>
 
-    <!-- New Request Modal -->
+    <!-- Create Asset Modal -->
     <div class="backdrop hidden" id="newModal">
       <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="newModalTitle">
         <header class="dialog-header">
-          <h2 id="newModalTitle">Tạo yêu cầu asset mới</h2>
-          <button type="button" class="close-btn" id="closeNewBtn" aria-label="Đóng">✕</button>
+          <div>
+            <h2 id="newModalTitle">Tạo asset mới</h2>
+            <p class="dialog-sub">Chọn cấu hình cố định ban đầu, sau đó chỉnh sửa trực tiếp cùng AI.</p>
+          </div>
+          <button type="button" class="icon-btn close-btn" id="closeNewBtn" aria-label="Đóng">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+            </svg>
+          </button>
         </header>
 
         <form id="newAssetForm" class="dialog-form">
-          <div class="field">
-            <label for="newTitle">Tên asset</label>
-            <input id="newTitle" class="input" required placeholder="Ví dụ: Khiên gỗ hiệp sĩ" />
-          </div>
-
-          <div class="field">
-            <label for="newCategory">1. Chọn loại asset</label>
-            <select id="newCategory" class="input"></select>
-          </div>
-
-          <div class="field">
-            <label for="styleTrigger">2. Chọn phong cách (sắp xếp theo độ phù hợp với loại)</label>
-            <div class="ranked-select" id="styleDropdown">
-              <button
-                type="button"
-                class="input ranked-trigger"
-                id="styleTrigger"
-                aria-haspopup="listbox"
-                aria-expanded="false"
-              >
-                <span class="ranked-trigger-label" id="styleTriggerLabel"></span>
-                <span class="ranked-trigger-right">
-                  <span class="fit-badge" id="styleTriggerScore"></span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </span>
-              </button>
-              <ul class="ranked-menu hidden" id="styleMenu" role="listbox"></ul>
+          <div class="field-row">
+            <div class="field">
+              <label for="newTitle">Tên asset</label>
+              <input id="newTitle" class="input" required placeholder="Ví dụ: Khiên gỗ hiệp sĩ" />
             </div>
+            <div class="field">
+              <label for="newCategoryTrigger">Loại asset</label>
+              <button type="button" class="input dd-trigger" id="newCategoryTrigger" aria-haspopup="listbox" aria-expanded="false">
+                <span class="dd-trigger-label" id="newCategoryLabel"></span>
+                <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="styleTrigger">Phong cách (xếp hạng theo độ phù hợp)</label>
+            <button type="button" class="input dd-trigger" id="styleTrigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="dd-trigger-label" id="styleTriggerLabel"></span>
+              <span class="dd-trigger-right">
+                <span class="fit-badge" id="styleTriggerScore"></span>
+                <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </button>
           </div>
 
           <div class="field-row">
             <div class="field">
-              <label for="newMethod">Cách tạo ưu tiên</label>
-              <select id="newMethod" class="input"></select>
+              <label for="newMethodTrigger">Cách tạo</label>
+              <button type="button" class="input dd-trigger" id="newMethodTrigger" aria-haspopup="listbox" aria-expanded="false">
+                <span class="dd-trigger-label" id="newMethodLabel"></span>
+                <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
             </div>
             <div class="field">
-              <label for="newSize">Kích thước</label>
-              <select id="newSize" class="input"></select>
+              <label for="newSizeTrigger">Kích thước</label>
+              <button type="button" class="input dd-trigger" id="newSizeTrigger" aria-haspopup="listbox" aria-expanded="false">
+                <span class="dd-trigger-label" id="newSizeLabel"></span>
+                <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>AI sử dụng (Gói đăng ký local)</label>
+            <div class="provider-cards" id="newProviderPicker" role="radiogroup" aria-label="Chọn AI theo gói"></div>
+            <span class="field-hint" id="newProviderHint"></span>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="newModelTrigger">Model</label>
+              <button type="button" class="input dd-trigger" id="newModelTrigger" aria-haspopup="listbox" aria-expanded="false">
+                <span class="dd-trigger-label" id="newModelLabel"></span>
+                <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+            <div class="field">
+              <label for="newEffortTrigger">Effort</label>
+              <button type="button" class="input dd-trigger" id="newEffortTrigger" aria-haspopup="listbox" aria-expanded="false">
+                <span class="dd-trigger-label" id="newEffortLabel"></span>
+                <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
             </div>
           </div>
 
@@ -275,7 +487,7 @@
             <textarea
               id="newPrompt"
               class="textarea"
-              rows="4"
+              rows="3"
               required
               placeholder="Màu sắc, bố cục, độ dày viền, góc nhìn, nền trong suốt..."
             ></textarea>
@@ -283,11 +495,45 @@
 
           <footer class="dialog-footer">
             <button type="button" id="cancelNewBtn" class="btn btn-ghost">Hủy</button>
-            <button type="submit" class="btn btn-primary">Tạo & Copy prompt cho AI</button>
+            <button type="submit" class="btn btn-primary">
+              <span>Tạo</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
           </footer>
         </form>
       </div>
     </div>
+
+    <!-- Undo Confirmation Modal -->
+    <div class="backdrop hidden" id="undoModal">
+      <div class="dialog dialog-sm" role="dialog" aria-modal="true" aria-labelledby="undoModalTitle">
+        <header class="dialog-header">
+          <h2 id="undoModalTitle">Xác nhận Undo</h2>
+          <button type="button" class="icon-btn close-btn" id="closeUndoBtn" aria-label="Đóng">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+            </svg>
+          </button>
+        </header>
+
+        <div class="dialog-body">
+          <p class="undo-modal-desc" id="undoModalDesc"></p>
+          <p class="undo-modal-note" id="undoModalNote">
+            Chọn <strong>Có, xóa hẳn</strong> để xóa vĩnh viễn các phiên bản này, hoặc <strong>Không, cho vào thùng rác</strong> để chuyển vào <code>assets/.trash/</code>.
+          </p>
+          <footer class="dialog-footer undo-modal-footer">
+            <button type="button" id="undoCancelBtn" class="btn btn-ghost">Hủy</button>
+            <button type="button" id="undoTrashBtn" class="btn btn-soft">Không, cho vào thùng rác</button>
+            <button type="button" id="undoDeleteBtn" class="btn btn-stop">Có, xóa hẳn</button>
+          </footer>
+        </div>
+      </div>
+    </div>
+
+    <!-- Global Floating Custom Popover Portal -->
+    <div class="ui-popover hidden" id="uiPopover" role="dialog" aria-label="Danh sách lựa chọn"></div>
 
     <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
     <script type="module" src="/app.js"></script>

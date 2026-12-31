@@ -9,7 +9,7 @@ const PID_FILE = path.join(ROOT_DIR, '.studio.pid');
 const LOG_FILE = path.join(ROOT_DIR, '.studio.log');
 const SERVER_SCRIPT = path.join(ROOT_DIR, 'studio', 'server.mjs');
 const HOST = process.env.HOST || '0.0.0.0';
-const PORT = process.env.PORT || '80';
+const PORT = process.env.PORT || '4173';
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));

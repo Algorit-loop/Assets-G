@@ -1,54 +1,59 @@
 # Kiến trúc
 
-Ứng dụng chạy bằng Node.js, không có dependency và không cần bước build. Dữ liệu nằm trong file, không dùng database.
+Ứng dụng chạy bằng Node.js thuần, không có dependency ngoài và không cần bước build. Dữ liệu nằm hoàn toàn trong file, không dùng database.
 
 | File | Vai trò |
 |---|---|
-| `start.sh`, `stop.sh` | Chạy nền và dừng server. PID lưu ở `.studio.pid`, log ở `.studio.log` |
-| `studio/server.mjs` | HTTP server: API, giao diện và ảnh trong `assets/` |
-| `studio/server.test.mjs` | Test API, chạy trên thư mục tạm |
-| `studio/public/index.html` | Khung trang và 3 cửa sổ: chi tiết asset, xem mẫu, tạo yêu cầu |
-| `studio/public/app.js` | Toàn bộ xử lý giao diện |
-| `studio/public/presets.js` | Danh sách loại, phong cách, cách tạo, kích thước, điểm phù hợp và mẫu Hiệp sĩ. Server cũng dùng file này để kiểm tra dữ liệu |
+| `studio.mjs`, `start.sh`, `stop.sh`, `start.bat`, `stop.bat` | Chạy nền và dừng server. PID lưu ở `.studio.pid`, log ở `.studio.log` |
+| `studio/server.mjs` | HTTP + SSE server: API asset, API hội thoại tương tác, stream thời gian thực (`fs.watch`) và phục vụ ảnh trong `assets/` |
+| `studio/providers.mjs` | Nhận diện và thực thi 3 subscription CLI (`claude`, `codex`, `agy`), parse stream NDJSON về sự kiện thống nhất |
+| `studio/conversation.mjs` | Đọc/ghi `conversation.json`, quản lý nhánh Undo (không mất bản cũ) và tự động ghi nhận file ảnh phiên bản mới vào `asset.json` |
+| `studio/server.test.mjs`, `studio/interactive.test.mjs` | Test tự động toàn bộ API, provider runner, SSE và luồng Undo trên thư mục tạm |
+| `studio/public/index.html` | Giao diện danh sách asset, màn hình workspace chia đôi (`/asset/<id>`), cửa sổ xem mẫu và hộp tạo asset |
+| `studio/public/app.js` | Toàn bộ xử lý giao diện và kết nối SSE |
+| `studio/public/presets.js` | Danh sách loại, phong cách, cách tạo, kích thước, điểm phù hợp và mẫu Hiệp sĩ (dùng chung cho server và UI) |
 | `studio/public/dragon-examples.js` | Mẫu Rồng |
-| `studio/public/styles.css` | Giao diện |
-| `studio/public/examples/` | Ảnh mẫu; mẫu Rồng ở thư mục con `dragon/` |
-| `assets/<id>/` | Mỗi asset một thư mục, xem [asset-format.md](asset-format.md) |
+| `studio/public/styles.css` | Giao diện Light-Table & Workspace |
+| `assets/<id>/` | Mỗi asset một thư mục độc lập (`asset.json`, `conversation.json`, các bản `v1.*`, `v2.*`...), xem [asset-format.md](asset-format.md) |
 
 ## Cấu hình
 
 | Biến | Mặc định | Ý nghĩa |
 |---|---|---|
 | `PORT` | `4173` | Cổng |
-| `HOST` | `0.0.0.0` | Địa chỉ lắng nghe. Dùng `127.0.0.1` nếu chỉ mở trên máy này |
+| `HOST` | `0.0.0.0` | Địa chỉ lắng nghe (đặt `127.0.0.1` nếu chỉ mở trên máy hiện tại) |
 | `ASSETS_DIR` | `assets/` của dự án | Thư mục dữ liệu; test dùng để trỏ sang thư mục tạm |
+| `STUDIO_CLAUDE_BIN` | `claude` | Đường dẫn tùy chỉnh cho Claude Code CLI |
+| `STUDIO_CODEX_BIN` | `codex` | Đường dẫn tùy chỉnh cho OpenAI Codex CLI |
+| `STUDIO_AGY_BIN` | `agy` | Đường dẫn tùy chỉnh cho Antigravity CLI |
 
-Server không có đăng nhập. Sửa `server.mjs` hoặc `presets.js` thì phải chạy lại `./stop.sh && ./start.sh`. Sửa file khác trong `public/` thì chỉ cần tải lại trang.
+Server không có đăng nhập và dùng cho cá nhân trên máy local. Sửa file trong `studio/*.mjs` hoặc `studio/public/presets.js` thì cần chạy lại `node studio.mjs restart`. Sửa các file khác trong `studio/public/` chỉ cần tải lại trang.
 
 ## Test
 
 ```bash
-node --test studio/server.test.mjs
+node --test studio/*.test.mjs
 ```
 
-Test tự chạy server riêng ở cổng trống với thư mục tạm, không đụng tới `assets/` hay server đang chạy. Chạy lại sau mỗi lần sửa `server.mjs`.
+Test tự chạy server riêng ở cổng trống với thư mục tạm và mock CLI, không đụng tới `assets/` hay server đang chạy. Chạy lại sau mỗi lần sửa code server.
 
 ## Luồng làm việc
 
-1. Người dùng tạo yêu cầu. Server ghi `assets/<id>/asset.json`, trang copy lệnh giao AI.
-2. AI làm theo [ai-workflow.md](ai-workflow.md): đọc yêu cầu, tạo bản tiếp theo, thêm vào `versions` và đổi `status` thành `review`.
-3. Người dùng quay lại tab, trang tự tải lại dữ liệu.
-4. Người dùng duyệt, hoặc gửi ghi chú để chuyển sang `revision` và copy lệnh mới.
+1. Người dùng bấm **+ Tạo asset**, điền thông số, chọn provider theo gói (**Claude**, **Codex** hoặc **Antigravity**) rồi bấm **Tạo**.
+2. Server ghi `assets/<id>/asset.json` và `conversation.json`; giao diện chuyển sang màn hình workspace chia đôi `/asset/<id>` và tự khởi chạy lượt đầu tiên tạo `v1`.
+3. Server spawn CLI chính chủ theo phiên đăng nhập gói sẵn có trên máy, đẩy từng đoạn text và hoạt động tool call qua SSE về cột **Hội thoại với AI**. AI chỉ cần xuất file ảnh `assets/<id>/v<n>.<đuôi>` theo [ai-workflow.md](ai-workflow.md); server tự động ghi nhận phiên bản mới vào `asset.json` và cập nhật cột **Live Preview**.
+4. Người dùng nhắn yêu cầu chỉnh sửa trực tiếp trong hội thoại để sinh `v2`, `v3`... (tự động resume session nếu đi thẳng trên cùng provider).
+5. Khi bấm **Undo** về một mốc trước (ví dụ từ `v3` về `v1`), hộp thoại hỏi bạn muốn **Xóa hẳn** hay **Cho vào thùng rác** (`assets/.trash/`) các phiên bản sau đó (`v2`, `v3`). Sau khi Undo, hội thoại và phiên bản hiện tại quay sạch về `v1` để lần prompt tiếp theo sửa tiếp từ `v1`.
 
 ## Hành vi giao diện cần giữ
 
-- **Đường dẫn theo asset:** bấm vào một asset sẽ đổi URL sang `/asset/<id>` (hỗ trợ Back/Forward, mở trực tiếp bằng link hoặc mở tab mới); đóng cửa sổ sẽ đưa URL về `/`.
-- **Khối "Giao việc cho AI" & nút "Copy prompt cho AI":** bị ẩn khi asset đang ở `review` hoặc `approved` mà chưa có yêu cầu sửa mới hay cập nhật mô tả mới. Chỉ hiện lại khi asset ở `idea`/`in_progress`, khi có yêu cầu sửa đang chờ AI, hoặc khi vừa Update mô tả yêu cầu.
-- **Yêu cầu sửa (mỗi lượt 1 yêu cầu):** khi đã gửi yêu cầu sửa mà AI chưa tạo bản mới thì ẩn form gửi thêm, thay vào đó hiện nút **Chỉnh sửa** (giữ nguyên trạng thái `revision`) và **Xóa** (quay về trạng thái trước đó).
-- **Mô tả yêu cầu (Update / Quay lại):** sửa mô tả hiện nút **Update**; sau khi Update chỉ được cập nhật 1 lần cho tới khi AI tạo bản mới, khóa ô nhập và hiện nút **Quay lại** để hoàn tác mô tả cũ nếu ghi nhầm. Mô tả đang gõ dở vẫn được giữ khi trang tự tải lại; đóng cửa sổ khi chưa Update sẽ hỏi xác nhận.
-- **Phiên bản:** đang xem bản mới nhất thì tự chuyển sang bản mới hơn. Đang xem bản cũ thì giữ nguyên.
-- **Ghi chú sửa** được gắn với bản đang xem lúc bấm gửi.
-- **Prompt cho AI** trỏ tới [ai-workflow.md](ai-workflow.md), khóa phạm vi độc lập trong `assets/<id>/` (không đọc các asset khác) và không ghi sẵn số bản; AI tự xác định để tránh ghi đè. Đổi tên hay chuyển file này thì sửa `AI_WORKFLOW_PATH` trong `app.js`.
-- **Copy lỗi** không làm dừng việc tạo yêu cầu hay gửi ghi chú; trang báo để người dùng bấm copy lại.
-- **`asset.json` hỏng** hiện thành thẻ lỗi ở mọi tab trạng thái.
-- **Thông số lựa chọn** (Loại, Phong cách, Cách tạo, Kích thước) hiện ở cả chi tiết asset và cửa sổ xem mẫu, dùng chung hàm `specGridHtml`.
+- **Không có trạng thái tĩnh (`status`) hay "yêu cầu sửa" (`feedback`):** danh sách chính chỉ có 2 tab **Asset của tôi** và **Mẫu tham khảo** (cùng ô tìm kiếm); chỉ hiển thị chỉ báo động `Đang tạo...` khi tiến trình AI thực sự đang chạy.
+- **Đường dẫn theo asset:** bấm vào một asset hoặc bấm **Tạo** sẽ chuyển sang `/asset/<id>` trên cùng tab trình duyệt (hỗ trợ Back/Forward, mở trực tiếp bằng link hoặc Ctrl/Cmd+Click để mở tab mới); bấm **← Danh sách** sẽ đưa URL về `/`.
+- **Chỉ dùng subscription local, chọn model & effort chuẩn extension:** chọn giữa 3 provider (`Claude`, `Codex`, `Antigravity`) với danh sách model kèm version lấy trực tiếp từ CLI (có ô lọc / nhập model tùy chỉnh) và **Effort** theo đúng các mức model đó hỗ trợ. Nút chọn luôn hiện tên model và effort thật sẽ chạy, không ghi chung chung "Mặc định". CLI đi kèm extension trong editor được ưu tiên hơn bản trong `PATH` (ghi đè bằng `STUDIO_CLAUDE_BIN`, `STUDIO_CODEX_BIN`, `STUDIO_AGY_BIN`). Toàn bộ hộp chọn dùng Custom Popover nổi đồng bộ, không dùng `<select>` native. Không yêu cầu API key.
+- **Thanh kéo chia đôi & thông tin phiên trực quan:** có thanh kéo ở giữa để điều chỉnh tỷ lệ Conversation ↔ Preview (lưu vào `localStorage`, nhấp đúp để đặt lại), kèm thanh thông tin hiển thị thư mục **Workspace**, file lưu **conversation.json**, **Session ID** và **Usage** (tổng token + từng lượt).
+- **Preview tách biệt khỏi Conversation:** bấm chọn tab `v1`, `v2`, `v3` ở Preview chỉ để xem ảnh, không làm thay đổi phiên bản đang chỉnh sửa trong hội thoại (prompt mới luôn sửa tiếp từ phiên bản mới nhất của hội thoại).
+- **Undo có xác nhận rõ ràng:** khi Undo qua các bước đã tạo phiên bản mới, popup cho chọn **Có, xóa hẳn** (xóa vĩnh viễn file) hoặc **Không, cho vào thùng rác** (di chuyển sang `assets/.trash/`).
+- **Ngăn Thông số tối giản:** chỉ hiển thị thông số lựa chọn, thư mục asset, mô tả gốc và nút Xóa asset.
+- **Giới hạn phạm vi & quyền công cụ của AI:** [ai-workflow.md](ai-workflow.md) và prompt gửi AI yêu cầu từ chối mọi yêu cầu ngoài phạm vi tạo/chỉnh sửa asset 2D; riêng Claude CLI được giới hạn `--allowedTools` theo `method` (`code-svg`/`image-gen`: `Read,Write,Edit`, không mở `Bash`; `code-canvas`/`hybrid`: chỉ mở thêm `Bash(python3 *)`, `Bash(node *)`).
+- **`asset.json` hỏng** hiện thành thẻ lỗi ở danh sách asset.
+- **Thông số lựa chọn** (Loại, Phong cách, Cách tạo, Kích thước) hiện ở cả ngăn **Thông số** của workspace và cửa sổ xem mẫu, dùng chung hàm `specGridHtml`.
