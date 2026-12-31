@@ -7,56 +7,46 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
+    <div class="ambient-mesh" aria-hidden="true"></div>
+
     <!-- Top Navigation (Gallery) -->
     <header class="topbar" id="studioHeader">
       <div class="topbar-inner">
         <div class="topbar-left">
           <a href="/" class="brand" id="brandLink" aria-label="2D Asset Studio">
             <span class="brand-mark" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                <rect x="3" y="3" width="8" height="8" rx="2.2" fill="currentColor" />
-                <rect x="13" y="3" width="8" height="8" rx="4" fill="currentColor" opacity="0.55" />
-                <rect x="3" y="13" width="8" height="8" rx="4" fill="currentColor" opacity="0.55" />
-                <path d="M17 13L21 21H13L17 13Z" fill="currentColor" />
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="3" width="8" height="8" rx="2.5" fill="currentColor" />
+                <circle cx="17" cy="7" r="4" fill="currentColor" opacity="0.7" />
+                <circle cx="7" cy="17" r="4" fill="currentColor" opacity="0.7" />
+                <path d="M17 13L21.5 21H12.5L17 13Z" fill="currentColor" />
               </svg>
             </span>
             <span class="brand-text">
               <strong>2D Asset Studio</strong>
             </span>
           </a>
+        </div>
 
+        <div class="topbar-center">
           <nav class="nav-segments" id="statusTabs" aria-label="Chuyển mục hiển thị"></nav>
         </div>
 
         <div class="topbar-right">
-          <div class="search-wrap" id="searchWrap">
-            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <circle cx="11" cy="11" r="7" />
-              <path d="M20 20L16.65 16.65" stroke-linecap="round" />
-            </svg>
-            <input
-              type="search"
-              id="searchInput"
-              class="search-input"
-              placeholder="Tìm asset..."
-              aria-label="Tìm asset"
-            />
-            <kbd class="kbd-hint" aria-hidden="true">/</kbd>
-          </div>
-
           <button type="button" class="btn btn-ghost btn-sm" data-usage-open>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke-linecap="round" />
             </svg>
             <span>Usage</span>
           </button>
-          <button type="button" class="icon-btn theme-toggle-btn" id="galleryThemeBtn" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">
+
+          <button type="button" class="icon-btn" id="galleryThemeBtn" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">
             <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="12" cy="12" r="4" />
               <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke-linecap="round" />
@@ -67,7 +57,7 @@
           </button>
 
           <button type="button" id="newAssetBtn" class="btn btn-primary">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
               <path d="M12 5v14M5 12h14" stroke-linecap="round" />
             </svg>
             <span>Tạo asset</span>
@@ -80,11 +70,37 @@
     <main class="main" id="galleryMain">
       <!-- Assets view -->
       <section id="assetsView" class="view-section">
+        <div class="gallery-hero">
+          <div class="gallery-hero-top">
+            <div class="gallery-hero-copy">
+              <h1 class="gallery-heading">Thư viện 2D Asset</h1>
+              <div class="gallery-stats" id="galleryStats"></div>
+            </div>
+
+            <div class="search-wrap" id="searchWrap">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20L16.65 16.65" stroke-linecap="round" />
+              </svg>
+              <input
+                type="search"
+                id="searchInput"
+                class="search-input"
+                placeholder="Tìm theo tên, loại, phong cách..."
+                aria-label="Tìm asset"
+              />
+              <kbd class="kbd-hint" aria-hidden="true">/</kbd>
+            </div>
+          </div>
+
+          <div class="category-filter-bar" id="assetCategoryFilter" role="tablist" aria-label="Lọc theo loại asset"></div>
+        </div>
+
         <div class="contact-sheet" id="assetGrid"></div>
 
         <div class="empty-state hidden" id="emptyState">
           <div class="empty-visual" aria-hidden="true">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
               <rect x="3" y="3" width="18" height="18" rx="4" />
               <circle cx="9" cy="9" r="2" />
               <path d="M21 15l-5-5L5 21" stroke-linecap="round" stroke-linejoin="round" />
@@ -108,27 +124,30 @@
             </svg>
           </div>
           <h3>Không tìm thấy kết quả</h3>
-          <p id="searchEmptyText">Không có asset nào khớp với từ khóa tìm kiếm.</p>
-          <button type="button" id="clearSearchBtn" class="btn btn-soft btn-sm">Xóa tìm kiếm</button>
+          <p id="searchEmptyText">Không có asset nào khớp với bộ lọc hiện tại.</p>
+          <button type="button" id="clearSearchBtn" class="btn btn-soft btn-sm">Đặt lại bộ lọc</button>
         </div>
       </section>
 
       <!-- Example Comparison Gallery view -->
       <section id="examplesView" class="view-section hidden">
-        <div class="examples-head">
-          <div class="theme-subtabs" id="exampleThemeTabs" role="tablist" aria-label="Chủ đề mẫu tham khảo"></div>
-          <div class="mode-switch" id="exampleModeSwitch"></div>
-        </div>
-
         <div class="examples-banner">
-          <div class="examples-prompt">
-            <div class="examples-title-row">
-              <h2 id="exampleBannerHeading">Mẫu tham khảo</h2>
-              <span class="size-tag">SVG 256×256 · Image Gen 1024×1024</span>
+          <div class="examples-banner-top">
+            <div class="examples-prompt">
+              <div class="examples-title-row">
+                <h1 id="exampleBannerHeading">Mẫu tham khảo</h1>
+                <span class="size-tag">SVG 256×256 · Image Gen 1024×1024</span>
+              </div>
+              <p class="examples-prompt-title"><strong id="examplePromptTitle"></strong></p>
+              <p class="examples-prompt-desc" id="examplePromptDesc"></p>
             </div>
-            <p class="examples-prompt-title"><strong id="examplePromptTitle"></strong></p>
-            <p class="examples-prompt-desc" id="examplePromptDesc"></p>
+
+            <div class="examples-controls">
+              <div class="theme-subtabs" id="exampleThemeTabs" role="tablist" aria-label="Chủ đề mẫu tham khảo"></div>
+              <div class="mode-switch" id="exampleModeSwitch"></div>
+            </div>
           </div>
+
           <div class="method-pills" id="exampleMethodFilter"></div>
         </div>
 
@@ -140,15 +159,16 @@
     <section class="workspace hidden" id="workspaceView" aria-label="Không gian tạo asset tương tác">
       <header class="ws-topbar">
         <div class="ws-topbar-left">
-          <button type="button" id="wsBackBtn" class="btn btn-ghost btn-sm ws-back-btn" title="Quay lại danh sách asset">
+          <button type="button" id="wsBackBtn" class="btn btn-ghost btn-sm" title="Quay lại danh sách asset">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
               <path d="M19 12H5M12 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
-            <span>Danh sách</span>
+            <span>Thư viện</span>
           </button>
           <span class="ws-sep" aria-hidden="true">/</span>
           <div class="ws-title-group">
             <h2 id="wsTitle"></h2>
+            <span class="ws-meta-chip hidden" id="wsAssetMeta"></span>
             <span class="live-badge hidden" id="wsRunningBadge">
               <span class="pulse-dot" aria-hidden="true"></span>
               <span>Đang tạo</span>
@@ -177,7 +197,7 @@
             </svg>
             <span>Thông số</span>
           </button>
-          <button type="button" class="icon-btn theme-toggle-btn" id="wsThemeBtn" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">
+          <button type="button" class="icon-btn" id="wsThemeBtn" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">
             <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="12" cy="12" r="4" />
               <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke-linecap="round" />
@@ -199,7 +219,7 @@
             <dl class="spec-grid" id="wsSpecGrid"></dl>
           </div>
 
-          <div class="ws-info-col ws-info-prompt">
+          <div class="ws-info-col">
             <div class="section-head">
               <span>Mô tả ban đầu</span>
             </div>
@@ -223,7 +243,7 @@
         <div class="ws-chat-pane">
           <div class="ws-pane-bar">
             <div class="ws-pane-title">
-              <strong>Hội thoại</strong>
+              <strong>Hội thoại sáng tạo</strong>
             </div>
             <button type="button" id="wsUndoBtn" class="btn btn-ghost btn-xs" disabled title="Quay lại bước trước đó">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
@@ -333,7 +353,7 @@
           </div>
 
           <div class="canvas-viewport">
-            <div class="stage bg-checker ws-stage" id="previewStage" title="Bấm vào ảnh để phóng to 2×">
+            <div class="stage bg-checker" id="previewStage" title="Bấm vào ảnh để phóng to 2×">
               <div class="stage-live-pill hidden" id="stageLivePill">
                 <span class="pulse-dot" aria-hidden="true"></span>
                 <span id="stageLiveText">AI đang tạo bản mới...</span>

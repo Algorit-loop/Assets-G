@@ -1,4 +1,4 @@
-import { TOP_FIT_EXAMPLES } from './presets.js';
+import { CATEGORIES, TOP_FIT_EXAMPLES } from './presets.js';
 import { DRAGON_TOP_FIT_EXAMPLES } from './dragon-examples.js';
 import {
   state,
@@ -96,7 +96,6 @@ function renderCurrentView() {
   const isExamples = state.activeTab === 'examples';
   els.assetsView.classList.toggle('hidden', isExamples);
   els.examplesView.classList.toggle('hidden', !isExamples);
-  els.searchWrap.classList.toggle('hidden', isExamples);
 
   if (isExamples) renderExamples();
   else renderGrid();
@@ -104,27 +103,84 @@ function renderCurrentView() {
 
 function getFilteredAssets() {
   const q = els.searchInput.value.trim().toLowerCase();
-  if (!q) return state.assets;
+  const cat = state.assetCategoryFilter;
   return state.assets.filter((a) => {
+    if (cat !== 'all' && a.category !== cat) return false;
+    if (!q) return true;
     const hay = [a.id, a.title, a.category, a.method, a.style, a.prompt].join(' ').toLowerCase();
     return hay.includes(q);
   });
 }
 
+function renderGalleryMeta() {
+  const totalVersions = state.assets.reduce((sum, a) => sum + (a.versions?.length || 0), 0);
+  const runningCount = state.assets.filter((a) => a.running).length;
+
+  els.galleryStats.innerHTML = `
+    <span class="stat-chip"><strong>${state.assets.length}</strong> asset</span>
+    <span class="stat-chip"><strong>${totalVersions}</strong> phiên bản</span>
+    ${runningCount > 0 ? `<span class="stat-chip is-live"><span class="pulse-dot" aria-hidden="true"></span><strong>${runningCount}</strong> đang tạo</span>` : ''}
+  `;
+
+  const counts = new Map();
+  for (const a of state.assets) {
+    counts.set(a.category, (counts.get(a.category) || 0) + 1);
+  }
+  if (state.assetCategoryFilter !== 'all' && !counts.has(state.assetCategoryFilter)) {
+    state.assetCategoryFilter = 'all';
+  }
+
+  const usedCats = CATEGORIES.filter((c) => counts.has(c.value));
+  if (usedCats.length <= 1) {
+    els.assetCategoryFilter.innerHTML = '';
+    els.assetCategoryFilter.classList.add('hidden');
+    return;
+  }
+
+  els.assetCategoryFilter.classList.remove('hidden');
+  const pills = [
+    `<button type="button" role="tab" aria-selected="${state.assetCategoryFilter === 'all'}" class="cat-filter-pill ${state.assetCategoryFilter === 'all' ? 'active' : ''}" data-cat-filter="all">
+      Tất cả <span class="cat-filter-count">${state.assets.length}</span>
+    </button>`,
+    ...usedCats.map((c) => {
+      const shortLabel = c.label.split(/ [(/]/)[0];
+      const active = state.assetCategoryFilter === c.value;
+      return `
+        <button type="button" role="tab" aria-selected="${active}" class="cat-filter-pill ${active ? 'active' : ''}" data-cat="${escapeHtml(c.value)}" data-cat-filter="${escapeHtml(c.value)}">
+          <span class="cat-filter-dot" aria-hidden="true"></span>
+          ${escapeHtml(shortLabel)}
+          <span class="cat-filter-count">${counts.get(c.value)}</span>
+        </button>
+      `;
+    }),
+  ];
+  els.assetCategoryFilter.innerHTML = pills.join('');
+
+  els.assetCategoryFilter.querySelectorAll('[data-cat-filter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.assetCategoryFilter = btn.dataset.catFilter;
+      renderGrid();
+    });
+  });
+}
+
 function renderGrid() {
+  renderGalleryMeta();
   const rawQuery = els.searchInput.value.trim();
-  const hasQuery = Boolean(rawQuery);
+  const hasFilter = Boolean(rawQuery) || state.assetCategoryFilter !== 'all';
   const list = getFilteredAssets();
   const hasAnyAsset = state.assets.length > 0 || state.assetErrors.length > 0;
 
   els.emptyState.classList.toggle('hidden', hasAnyAsset);
-  const showSearchEmpty = hasAnyAsset && hasQuery && list.length === 0;
+  const showSearchEmpty = hasAnyAsset && hasFilter && list.length === 0;
   els.searchEmptyState.classList.toggle('hidden', !showSearchEmpty);
   if (showSearchEmpty) {
-    els.searchEmptyText.textContent = `Không tìm thấy asset nào khớp với "${rawQuery}".`;
+    els.searchEmptyText.textContent = rawQuery
+      ? `Không tìm thấy asset nào khớp với "${rawQuery}".`
+      : 'Không có asset nào thuộc loại đã chọn.';
   }
 
-  const errorCards = !hasQuery
+  const errorCards = !hasFilter
     ? state.assetErrors
         .map(
           (err) => `
@@ -164,7 +220,10 @@ function renderGrid() {
               ${runningBadge}
             </div>
             <div class="artwork-row artwork-sub">
-              <span class="artwork-kind">${escapeHtml([catShort, stShort].filter(Boolean).join(' · '))}</span>
+              <span class="artwork-meta-left">
+                <span class="cat-tag" data-cat="${escapeHtml(asset.category)}">${escapeHtml(catShort)}</span>
+                ${stShort ? `<span class="artwork-style">${escapeHtml(stShort)}</span>` : ''}
+              </span>
               <span class="artwork-ver">${escapeHtml(asset.size)}</span>
             </div>
           </div>
@@ -215,6 +274,7 @@ els.wsThemeBtn.addEventListener('click', toggleTheme);
 els.searchInput.addEventListener('input', renderGrid);
 els.clearSearchBtn.addEventListener('click', () => {
   els.searchInput.value = '';
+  state.assetCategoryFilter = 'all';
   renderGrid();
   els.searchInput.focus();
 });

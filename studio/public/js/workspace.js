@@ -8,6 +8,7 @@ import {
   formatDuration,
   getLatestVersion,
   getNextVersionLabel,
+  categoryDisplay,
   getProviderInfo,
   getModelLabel,
   getEffortLabel,
@@ -320,6 +321,11 @@ function renderWorkspaceHeader() {
   const asset = state.activeAsset;
   const isRunning = Boolean(state.conversation?.running || asset.running);
   els.wsTitle.textContent = asset.title;
+  if (els.wsAssetMeta) {
+    const catShort = categoryDisplay(asset.category).split(/ [(/]/)[0];
+    els.wsAssetMeta.textContent = `${catShort} · ${asset.size}`;
+    els.wsAssetMeta.classList.remove('hidden');
+  }
   els.wsRunningBadge.classList.toggle('hidden', !isRunning);
   els.wsConnBadge?.classList.toggle('hidden', !state.streamDisconnected);
   els.wsInfoBtn.setAttribute('aria-expanded', String(state.infoOpen));
@@ -563,7 +569,7 @@ function renderWorkspacePreview() {
   els.wsBgSwitch.querySelectorAll('.bg-opt').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.bg === bg.key);
   });
-  els.previewStage.className = `stage bg-${bg.key} ws-stage${state.zoomed ? ' zoomed' : ''}${isRunning ? ' is-generating' : ''}`;
+  els.previewStage.className = `stage bg-${bg.key}${state.zoomed ? ' zoomed' : ''}${isRunning ? ' is-generating' : ''}`;
   els.pixelToggleBtn.setAttribute('aria-pressed', String(state.pixelated));
   els.zoomToggleBtn.setAttribute('aria-pressed', String(state.zoomed));
 
