@@ -1,0 +1,59 @@
+{
+  "provider": "codex",
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "activeTurnId": "turn-1798702872434",
+  "sessions": {
+    "claude": null,
+    "codex": null,
+    "antigravity": null
+  },
+  "turns": [
+    {
+      "id": "turn-1798702872434",
+      "parentTurnId": null,
+      "provider": "claude",
+      "model": "sonnet",
+      "effort": "low",
+      "resolvedModel": "claude-sonnet-5-6",
+      "isInitial": true,
+      "prompt": "Test",
+      "baseVersion": null,
+      "targetVersion": "v1",
+      "producedVersion": "v1",
+      "status": "done",
+      "assistantText": "Tôi đã tạo `test/v1.svg`: icon phẳng tối giản 256×256, gồm một ống nghiệm nghiêng chứa dung dịch xanh lá có bọt khí, đặt trên nền tròn màu chàm nhạt.\n\nMô tả trong `asset.json` chỉ ghi \"Test\", nên tôi tự chọn hình ống nghiệm. Nếu bạn muốn hình khác (ví dụ dấu tick hay bảng kiểm tra) hoặc bảng màu khác, hãy cho tôi biết.\n\nTôi chưa render ảnh để xem thử. Lệnh ghi file kèm kiểm tra XML đầu tiên bị lỗi và không chạy, nên tôi đã ghi file bằng cách khác và chưa kiểm tra XML lại.",
+      "tools": [
+        {
+          "name": "Bash",
+          "detail": "cat test/asset.json ../docs/ai-workflow.md; ls -a test; ls ../.agents/skills"
+        },
+        {
+          "name": "Bash",
+          "detail": "[ ! -e test/v1.svg ] && cat > test/v1.svg <<'EOF'\n<svg xmlns=\"http://www.w3.org/2000/svg\" …"
+        },
+        {
+          "name": "Bash",
+          "detail": "ls -l /home/worker/blender/assets/test; cat /home/worker/blender/assets/test/v1.svg"
+        },
+        {
+          "name": "Write",
+          "detail": "assets/test/v1.svg"
+        }
+      ],
+      "usage": {
+        "inputTokens": 10,
+        "cacheReadTokens": 128182,
+        "cacheWriteTokens": 22524,
+        "outputTokens": 1621,
+        "thinkingTokens": 0,
+        "totalTokens": 152337
+      },
+      "durationMs": 12596,
+      "sessionId": "483cc9e8-b5fe-412e-841b-faeed25ea227",
+      "error": null,
+      "createdAt": "2026-12-31T07:41:12.434Z",
+      "completedAt": "2026-12-31T07:41:25.866Z"
+    }
+  ]
+}

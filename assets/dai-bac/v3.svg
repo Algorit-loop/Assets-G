@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="col" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#23262e"/>
+      <stop offset=".28" stop-color="#5a606d"/>
+      <stop offset=".58" stop-color="#2b2e37"/>
+      <stop offset="1" stop-color="#101116"/>
+    </linearGradient>
+    <linearGradient id="barrel" gradientUnits="userSpaceOnUse" x1="0" y1="-31" x2="0" y2="31">
+      <stop offset="0" stop-color="#3a3f4a"/>
+      <stop offset=".24" stop-color="#757c8b"/>
+      <stop offset=".55" stop-color="#2a2d36"/>
+      <stop offset="1" stop-color="#0e0f13"/>
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(6 -44)">
+    <!-- bóng đổ -->
+    <ellipse cx="117" cy="208" rx="72" ry="52" fill="#000" opacity=".22"/>
+
+    <g stroke="#0b0c10" stroke-width="2" stroke-linejoin="round">
+      <!-- đế tròn -->
+      <path d="M50 192.5 V204 A62 46 0 0 0 174 204 V192.5 Z" fill="url(#col)"/>
+      <ellipse cx="112" cy="192.5" rx="62" ry="46" fill="#3b3f4a"/>
+      <!-- hoa văn: viền vàng mặt đế -->
+      <ellipse cx="112" cy="192.5" rx="55" ry="41" fill="none" stroke="#d9a83c" stroke-width="2"/>
+      <!-- bậc đế -->
+      <path d="M64 186 V192.5 A48 36 0 0 0 160 192.5 V186 Z" fill="url(#col)"/>
+      <ellipse cx="112" cy="186" rx="48" ry="36" fill="#343843"/>
+      <!-- thân trụ -->
+      <path d="M78 157 L76 186 A36 27 0 0 0 148 186 L146 157 Z" fill="url(#col)"/>
+      <!-- hoa văn: hình thoi trên thân trụ -->
+      <g fill="#d9a83c" stroke-width="1">
+        <path d="M112 192 L118 200 L112 208 L106 200 Z"/>
+        <path d="M93 190 L97 196 L93 202 L89 196 Z"/>
+        <path d="M131 190 L135 196 L131 202 L127 196 Z"/>
+      </g>
+      <!-- mâm đỉnh -->
+      <path d="M70 150 V157 A42 31 0 0 0 154 157 V150 Z" fill="url(#col)"/>
+      <ellipse cx="112" cy="150" rx="42" ry="31" fill="#454a56"/>
+      <!-- hoa văn: viền vàng và chấm trên mâm -->
+      <ellipse cx="112" cy="150" rx="35" ry="25.5" fill="none" stroke="#d9a83c" stroke-width="2"/>
+      <g fill="#f0c65a" stroke="none">
+        <circle cx="76" cy="168" r="1.8"/>
+        <circle cx="92" cy="181" r="1.8"/>
+        <circle cx="112" cy="184.5" r="1.8"/>
+        <circle cx="132" cy="181" r="1.8"/>
+        <circle cx="148" cy="168" r="1.8"/>
+      </g>
+      <!-- khớp xoay -->
+      <path d="M92 143 V150 A20 15 0 0 0 132 150 V143 Z" fill="url(#col)"/>
+      <ellipse cx="112" cy="143" rx="20" ry="15" fill="#2c2f38"/>
+
+      <!-- má đỡ phía sau -->
+      <polygon points="117.2,116.2 150.2,140.6 144.1,117.2 139.7,105 127.7,96 123.3,101.8" fill="#1b1d23"/>
+
+      <!-- nòng pháo: trục nằm ngang trong hệ tọa độ đã xoay -->
+      <g transform="translate(112 124) rotate(23.7) scale(1.07 1)" fill="url(#barrel)">
+        <!-- núm đuôi -->
+        <path d="M-44 -9 H-34 V9 H-44 A6 9 0 0 1 -44 -9 Z"/>
+        <!-- khối đuôi -->
+        <path d="M-37 -17 L-28 -27 V27 L-37 17 A10.5 17 0 0 1 -37 -17 Z"/>
+        <path d="M-28 -28 L-9 -27 A17 27 0 0 1 -9 27 L-28 28 A17.5 28 0 0 1 -28 -28 Z"/>
+        <!-- đai -->
+        <path d="M-9 -31 H-3 A19.5 31 0 0 1 -3 31 H-9 A19.5 31 0 0 1 -9 -31 Z"/>
+        <!-- thân nòng thon -->
+        <path d="M-1 -26 L52 -20 A13 20 0 0 1 52 20 L-1 26 A16.5 26 0 0 0 -1 -26 Z"/>
+        <path d="M24 -26 H29 A16 25 0 0 1 29 25 H24 A16 25 0 0 0 24 -26 Z"/>
+        <!-- miệng nòng -->
+        <path d="M52 -24 L64 -26 A16.5 26 0 0 1 64 26 L52 24 A15 24 0 0 1 52 -24 Z"/>
+        <ellipse cx="64" cy="0" rx="16.5" ry="26" fill="#565d6b"/>
+        <ellipse cx="64.5" cy="0" rx="13.5" ry="21.5" fill="none" stroke="#d9a83c" stroke-width="2.5"/>
+        <ellipse cx="65" cy="0" rx="10.5" ry="17" fill="#1c1e25" stroke-width="1.5"/>
+        <ellipse cx="66" cy="1" rx="8" ry="13" fill="#030304" stroke="none"/>
+        <!-- hoa văn: đai vàng và dây xoắn trên nòng -->
+        <g fill="none" stroke="#d9a83c" stroke-width="2.5" stroke-linecap="round">
+          <path d="M-3 -31 A19.5 31 0 0 1 -3 31"/>
+          <path d="M52 -24 A15 24 0 0 0 52 24"/>
+          <g stroke-width="1.8">
+            <path d="M19 0 C22 -12 34 -14 34 -6 C34 0 26 0 27 -5"/>
+            <path d="M19 0 C22 12 34 14 34 6 C34 0 26 0 27 5"/>
+          </g>
+        </g>
+        <circle cx="19" cy="0" r="2.5" fill="#f0c65a" stroke="none"/>
+        <!-- vệt sáng -->
+        <path d="M2 -16 L46 -12" fill="none" stroke="#b9c0cd" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+      </g>
+
+      <!-- má đỡ phía trước (có bề dày) -->
+      <polygon points="77.3,145.8 110.3,170.2 104.2,146.8 99.8,134.6 87.8,125.6 83.4,131.4" fill="#1b1d23"/>
+      <polygon points="70.4,150.9 103.4,175.3 97.3,151.9 92.9,139.7 80.9,130.7 76.5,136.5" fill="#393e49"/>
+      <!-- hoa văn: chỉ vàng trên má đỡ -->
+      <polygon points="74,150.2 99.8,169.2 95,150.9 91.6,141.4 82.2,134.4 78.8,138.9" fill="none" stroke="#d9a83c" stroke-width="1.5"/>
+      <!-- chốt trục quay -->
+      <ellipse cx="86.5" cy="144" rx="8" ry="9.5" fill="#d9a83c"/>
+      <circle cx="85.5" cy="144.5" r="2.5" fill="#0b0c10" stroke="none"/>
+    </g>
+
+    <!-- đinh tán quanh đế -->
+    <g fill="#d9a83c" stroke="#0b0c10" stroke-width="1">
+      <circle cx="62" cy="225.5" r="2.6"/>
+      <circle cx="84" cy="239.5" r="2.6"/>
+      <circle cx="112" cy="244.5" r="2.6"/>
+      <circle cx="140" cy="239.5" r="2.6"/>
+      <circle cx="162" cy="225.5" r="2.6"/>
+    </g>
+  </g>
+</svg>

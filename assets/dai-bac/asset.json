@@ -1,0 +1,31 @@
+{
+  "id": "dai-bac",
+  "title": "Đại bác",
+  "category": "sprite",
+  "method": "code-svg",
+  "size": "256x256",
+  "style": "isometric",
+  "prompt": "tạo 1 cái trụ đại bác màu đen, nhìn góc nghiêng kiểu 3d 1 tí",
+  "versions": [
+    {
+      "version": "v1",
+      "file": "v1.svg",
+      "method": "code-svg",
+      "createdAt": "2026-12-31T06:49:15.867Z"
+    },
+    {
+      "version": "v2",
+      "file": "v2.svg",
+      "method": "code-svg",
+      "createdAt": "2026-12-31T06:50:33.990Z"
+    },
+    {
+      "version": "v3",
+      "file": "v3.svg",
+      "method": "code-svg",
+      "createdAt": "2026-12-31T07:24:15.698Z"
+    }
+  ],
+  "createdAt": "2026-12-31T06:47:56.236Z",
+  "updatedAt": "2026-12-31T07:24:15.698Z"
+}

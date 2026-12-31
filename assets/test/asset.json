@@ -1,0 +1,19 @@
+{
+  "id": "test",
+  "title": "Test",
+  "category": "icon",
+  "method": "code-svg",
+  "size": "256x256",
+  "style": "flat-minimal",
+  "prompt": "Test",
+  "versions": [
+    {
+      "version": "v1",
+      "file": "v1.svg",
+      "method": "code-svg",
+      "createdAt": "2026-12-31T07:41:25.867Z"
+    }
+  ],
+  "createdAt": "2026-12-31T07:41:12.035Z",
+  "updatedAt": "2026-12-31T08:27:17.976Z"
+}
