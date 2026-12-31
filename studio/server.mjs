@@ -608,6 +608,10 @@ async function handleUndo(id, req, res) {
   if (!removedTurns.length) {
     return sendError(res, 400, 'Đang ở đúng lượt này rồi, không có bước nào sau đó để Undo');
   }
+  const minKeep = conv.turns[0]?.isInitial ? 1 : 0;
+  if (keepCount < minKeep) {
+    return sendError(res, 400, 'Không thể Undo tin nhắn đầu tiên khi tạo asset');
+  }
 
   const removedVersions = removedTurns
     .map((t) => t.producedVersion)

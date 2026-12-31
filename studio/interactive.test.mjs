@@ -640,6 +640,12 @@ test('luồng đầy đủ: v1 → v2 → v3 → Undo về v1 (thùng rác) → 
   assert.deepEqual(undoneDelete.data.removedVersions, ['v2']);
   assert.equal(undoneDelete.data.trashPath, null);
   assert.deepEqual(undoneDelete.data.asset.versions.map((v) => v.version), ['v1']);
+
+  // Không cho phép Undo tin nhắn đầu tiên (isInitial)
+  const undoInitial = await api('POST', `/api/assets/${id}/undo`, { mode: 'delete' });
+  assert.equal(undoInitial.status, 400);
+  const undoNull = await api('POST', `/api/assets/${id}/undo`, { targetTurnId: null, mode: 'delete' });
+  assert.equal(undoNull.status, 400);
   assert.ok(!fs.existsSync(path.join(dir, id, 'v2.svg')));
   assert.equal(fs.readdirSync(path.join(dir, '.trash')).length, 1);
 

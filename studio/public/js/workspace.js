@@ -346,8 +346,11 @@ function renderChatTimeline({ scrollToBottom = false } = {}) {
 
   const isRunning = Boolean(conv.running);
   const activeTurns = conv.turns || [];
+  const minKeep = activeTurns[0]?.isInitial ? 1 : 0;
+  const canUndo = activeTurns.length > minKeep;
 
-  els.wsUndoBtn.disabled = isRunning || !activeTurns.length;
+  els.wsUndoBtn.classList.toggle('hidden', !canUndo);
+  els.wsUndoBtn.disabled = isRunning || !canUndo;
 
   let html = '';
 
@@ -687,6 +690,8 @@ function getUndoPreview(targetTurnId) {
 
   const removedTurns = activeTurns.slice(keepCount);
   if (!removedTurns.length) return null;
+  const minKeep = activeTurns[0]?.isInitial ? 1 : 0;
+  if (keepCount < minKeep) return null;
   const resolvedTargetId = keepCount > 0 ? activeTurns[keepCount - 1].id : null;
   const targetVer = keepCount > 0 ? activeTurns[keepCount - 1].producedVersion || null : null;
   const removedVersions = removedTurns
