@@ -5,6 +5,7 @@ Server nhận và trả JSON (trừ endpoint SSE trả `text/event-stream`). L�
 | Phương thức | Đường dẫn | Tác dụng |
 |---|---|---|
 | `GET` | `/api/providers` | Danh sách 3 subscription CLI (`claude`, `codex`, `antigravity`) và trạng thái có sẵn trên máy |
+| `GET` | `/api/usage?provider=<id>` | Hạn mức gói của provider đọc từ CLI (phần trăm đã dùng, thời điểm reset) |
 | `GET` | `/api/assets` | Danh sách asset, mới cập nhật trước |
 | `POST` | `/api/assets` | Tạo asset (và khởi tạo `conversation.json` với `provider` nếu có) |
 | `PATCH` | `/api/assets/<id>` | Sửa thông số hoặc mô tả asset |
@@ -22,11 +23,14 @@ Trả về danh sách các subscription CLI (`claude`, `codex`, `antigravity`), 
 
 `models` và `defaultModel` được hỏi trực tiếp từ CLI (`claude` stream-json `initialize`, `codex app-server` `model/list`, `agy models`), giống nguồn của extension, nên luôn đúng version. Mỗi model có `efforts` và `defaultEffort` riêng. Kết quả được lưu tạm và làm mới ngầm sau 60 giây; `live: false` nghĩa là đang dùng danh sách dự phòng trong `studio/model-catalog.mjs`.
 
+## GET /api/usage?provider=\<id\>
+
+Trả `{ provider, available, signedIn, plan, limits, fetchedAt }`. `limits` là mảng `{ label, percent, resetsAt }` (`percent` là phần trăm đã dùng, `resetsAt` theo ISO 8601) hoặc `null` khi CLI chưa cài, chưa đăng nhập hay không trả dữ liệu. Nguồn: Claude dùng `control_request` `get_usage`, Codex dùng `account/rateLimits/read` của `codex app-server`, Antigravity dùng `agy usage --json`. Kết quả hợp lệ được giữ 60 giây và làm mới sau mỗi lượt chạy của provider đó; truyền thêm `&force=1` để buộc đọc lại ngay từ CLI. Trạng thái chưa đăng nhập hoặc lỗi tạm thời không bị giữ cache.
+
 ## GET /api/assets
 
 ```json
 {
-  "assetsDir": "assets",
   "assets": [],
   "errors": [
     { "id": "ten-thu-muc", "specPath": "assets/ten-thu-muc/asset.json", "message": "..." }
@@ -38,15 +42,15 @@ Trả về danh sách các subscription CLI (`claude`, `codex`, `antigravity`), 
 
 ## POST /api/assets
 
-Bắt buộc có `title`. Có thể gửi `id`, `category`, `method`, `size`, `style`, `prompt`, `provider`. `id` mặc định tạo từ `title`, trùng thì thêm hậu tố số. `category`, `method`, `size`, `style` phải nằm trong danh sách ở [asset-format.md](asset-format.md), sai trả về `400`. Trả về `201`.
+Bắt buộc có `title`. Có thể gửi `id`, `category`, `method`, `size`, `style`, `prompt`, `provider`, `model`, `effort`. `id` mặc định tạo từ `title`, trùng thì thêm hậu tố số. `category`, `method`, `size`, `style` phải nằm trong danh sách ở [asset-format.md](asset-format.md), sai trả về `400`. Trả về `201`.
 
 ## POST /api/assets/\<id\>/turns
 
-Nhận `{ "prompt": "...", "provider": "claude|codex|antigravity", "model": "", "effort": "", "isInitial": false }`. Server luôn sửa tiếp dựa trên phiên bản mới nhất của hội thoại, tự xác định phiên bản tiếp theo (`v<n>`), khởi chạy CLI tương ứng theo gói đã đăng nhập sẵn trên máy (kèm cờ `--model`/`-m` và `--effort`/`-c model_reasoning_effort=...` nếu chọn), trả `202` cùng `{ turn, asset, conversation }`, ghi nhận `resolvedModel`, `effort`, `usage` (tokens), `durationMs`, và tự cập nhật `versions` trong `asset.json` ngay khi AI xuất file ảnh mới. Tiến trình chi tiết được đẩy qua `/api/assets/<id>/stream` (`turn_started`, `turn_delta`, `turn_text`, `turn_tool`, `asset_updated`, `turn_completed`).
+Nhận `{ "prompt": "...", "provider": "claude|codex|antigravity", "model": "", "effort": "", "isInitial": false }`. Server luôn sửa tiếp dựa trên phiên bản mới nhất của hội thoại, tự xác định phiên bản tiếp theo (`v<n>`), khởi chạy CLI tương ứng theo gói đã đăng nhập sẵn trên máy (kèm cờ `--model`/`-m` và `--effort`/`-c model_reasoning_effort=...` nếu chọn), trả `202` cùng `{ turn, asset, conversation }`, ghi nhận `resolvedModel`, `effort`, `usage` (tokens), `durationMs`, và tự cập nhật `versions` trong `asset.json` ngay khi AI xuất file ảnh mới. Tiến trình chi tiết được đẩy qua `/api/assets/<id>/stream` (`turn_started`, `turn_delta`, `turn_text`, `asset_updated`, `turn_completed`).
 
 ## POST /api/assets/\<id\>/undo
 
-Nhận `{ "targetTurnId": "<turnId|null>", "mode": "trash|delete" }` (bỏ qua `targetTurnId` sẽ lùi 1 bước; mặc định `mode` là `"trash"`). Các phiên bản sinh sau mốc Undo sẽ bị xóa khỏi `assets/<id>/` và `asset.json` (`mode: "delete"` xóa hẳn, `mode: "trash"` chuyển sang `assets/.trash/<id>-undo-<timestamp>/` kèm `undo-meta.json`), đồng thời reset session để lượt tiếp theo chạy sạch từ mốc vừa quay về.
+Nhận `{ "targetTurnId": "<turnId|null>", "mode": "trash|delete" }` (bỏ qua `targetTurnId` sẽ lùi 1 bước; mặc định `mode` là `"trash"`). Các phiên bản sinh sau mốc Undo sẽ bị xóa khỏi `assets/<id>/` và `asset.json` (`mode: "delete"` xóa hẳn, `mode: "trash"` chuyển sang `assets/.trash/<id>-undo-<timestamp>/` kèm `undo-meta.json`), đồng thời lượt tiếp theo không đi tiếp session có chứa các bước vừa Undo.
 
 ## PATCH /api/assets/\<id\>
 

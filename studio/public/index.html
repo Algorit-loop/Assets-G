@@ -28,7 +28,6 @@
             </span>
             <span class="brand-text">
               <strong>2D Asset Studio</strong>
-              <span class="workspace-path" id="workspacePath">assets/</span>
             </span>
           </a>
 
@@ -51,6 +50,12 @@
             <kbd class="kbd-hint" aria-hidden="true">/</kbd>
           </div>
 
+          <button type="button" class="btn btn-ghost btn-sm" data-usage-open>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke-linecap="round" />
+            </svg>
+            <span>Usage</span>
+          </button>
           <button type="button" class="icon-btn theme-toggle-btn" id="galleryThemeBtn" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">
             <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="12" cy="12" r="4" />
@@ -94,6 +99,18 @@
             <span>Tạo asset đầu tiên</span>
           </button>
         </div>
+
+        <div class="empty-state hidden" id="searchEmptyState">
+          <div class="empty-visual" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20L16.65 16.65" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3>Không tìm thấy kết quả</h3>
+          <p id="searchEmptyText">Không có asset nào khớp với từ khóa tìm kiếm.</p>
+          <button type="button" id="clearSearchBtn" class="btn btn-soft btn-sm">Xóa tìm kiếm</button>
+        </div>
       </section>
 
       <!-- Example Comparison Gallery view -->
@@ -136,6 +153,9 @@
               <span class="pulse-dot" aria-hidden="true"></span>
               <span>Đang tạo</span>
             </span>
+            <span class="conn-badge hidden" id="wsConnBadge">
+              Mất kết nối — đang kết nối lại...
+            </span>
           </div>
         </div>
 
@@ -144,6 +164,12 @@
         </div>
 
         <div class="ws-topbar-right">
+          <button type="button" class="btn btn-ghost btn-sm" data-usage-open>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke-linecap="round" />
+            </svg>
+            <span>Usage</span>
+          </button>
           <button type="button" id="wsInfoBtn" class="btn btn-ghost btn-sm" aria-expanded="false">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <circle cx="12" cy="12" r="9" />
@@ -169,7 +195,6 @@
           <div class="ws-info-col">
             <div class="section-head">
               <span>Thông số cố định</span>
-              <code class="file-path" id="wsFolderPath"></code>
             </div>
             <dl class="spec-grid" id="wsSpecGrid"></dl>
           </div>
@@ -199,7 +224,6 @@
           <div class="ws-pane-bar">
             <div class="ws-pane-title">
               <strong>Hội thoại</strong>
-              <span class="ws-branch-pill" id="wsBranchPill">Chưa tạo bản nào</span>
             </div>
             <button type="button" id="wsUndoBtn" class="btn btn-ghost btn-xs" disabled title="Quay lại bước trước đó">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
@@ -208,8 +232,6 @@
               <span>Undo</span>
             </button>
           </div>
-
-          <div class="ws-session-strip" id="wsSessionStrip"></div>
 
           <div class="chat-timeline" id="chatTimeline" aria-live="polite"></div>
 
@@ -456,7 +478,7 @@
           </div>
 
           <div class="field">
-            <label>AI sử dụng (Gói đăng ký local)</label>
+            <label>AI sử dụng</label>
             <div class="provider-cards" id="newProviderPicker" role="radiogroup" aria-label="Chọn AI theo gói"></div>
             <span class="field-hint" id="newProviderHint"></span>
           </div>
@@ -521,13 +543,31 @@
         <div class="dialog-body">
           <p class="undo-modal-desc" id="undoModalDesc"></p>
           <p class="undo-modal-note" id="undoModalNote">
-            Chọn <strong>Có, xóa hẳn</strong> để xóa vĩnh viễn các phiên bản này, hoặc <strong>Không, cho vào thùng rác</strong> để chuyển vào <code>assets/.trash/</code>.
+            Chọn <strong>Đưa vào thùng rác</strong> để còn khôi phục được, hoặc <strong>Xóa vĩnh viễn</strong> để xóa hẳn khỏi máy.
           </p>
           <footer class="dialog-footer undo-modal-footer">
             <button type="button" id="undoCancelBtn" class="btn btn-ghost">Hủy</button>
-            <button type="button" id="undoTrashBtn" class="btn btn-soft">Không, cho vào thùng rác</button>
-            <button type="button" id="undoDeleteBtn" class="btn btn-stop">Có, xóa hẳn</button>
+            <button type="button" id="undoTrashBtn" class="btn btn-soft">Đưa vào thùng rác</button>
+            <button type="button" id="undoDeleteBtn" class="btn btn-stop">Xóa vĩnh viễn</button>
           </footer>
+        </div>
+      </div>
+    </div>
+
+    <!-- Usage Modal -->
+    <div class="backdrop hidden" id="usageModal">
+      <div class="dialog dialog-sm" role="dialog" aria-modal="true" aria-labelledby="usageModalTitle">
+        <header class="dialog-header">
+          <h2 id="usageModalTitle">Usage</h2>
+          <button type="button" class="icon-btn close-btn" id="closeUsageBtn" aria-label="Đóng">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+            </svg>
+          </button>
+        </header>
+        <div class="dialog-body">
+          <nav class="nav-segments usage-tabs" id="usageTabs" aria-label="Chọn provider"></nav>
+          <div class="usage-panel" id="usagePanel"></div>
         </div>
       </div>
     </div>

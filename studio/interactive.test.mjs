@@ -6,7 +6,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseAgyCatalog, parseClaudeCatalog, parseCodexCatalog } from './model-catalog.mjs';
-import { buildTurnPrompt, getClaudeAllowedTools, parseProviderLine } from './providers.mjs';
+import { buildSpawnSpec, buildTurnPrompt, getClaudeAllowedTools, parseProviderLine } from './providers.mjs';
+import { getUsage, invalidateUsage, parseAgyUsage, parseClaudeUsage, parseCodexUsage } from './usage.mjs';
+import { collectSessions, deleteProviderSession } from './sessions.mjs';
 
 const SERVER = fileURLToPath(new URL('./server.mjs', import.meta.url));
 let dir;
@@ -60,15 +62,24 @@ if (args.includes('--input-format')) {
     { value: 'haiku', resolvedModel: 'claude-haiku-9', displayName: 'Haiku 9', description: 'Fastest' },
   ] });
   reply('settings', { effective: { model: 'opus' }, applied: { model: 'claude-opus-9-2', effort: 'medium' } });
+  reply('usage', { subscription_type: 'max', rate_limits: { limits: [
+    { kind: 'session', percent: 12, percent_precise: 12.4, resets_at: '2030-01-01T05:00:00+00:00' },
+    { kind: 'weekly_all', percent: 81, resets_at: '2030-01-03T00:00:00+00:00' },
+  ] } });
   return;
 }
+const sepIdx = args.indexOf('--');
 const pIdx = args.indexOf('-p');
-const prompt = pIdx >= 0 ? args[pIdx + 1] : '';
+const prompt = sepIdx >= 0 ? args[sepIdx + 1] : pIdx >= 0 ? args[pIdx + 1] : '';
+const sysIdx = args.indexOf('--append-system-prompt');
+const systemPrompt = sysIdx >= 0 ? args[sysIdx + 1] : '';
+fs.writeFileSync(path.join(__dirname, 'last-claude-args.json'), JSON.stringify(args));
 const resumeIdx = args.indexOf('--resume');
 const resumedSession = resumeIdx >= 0 ? args[resumeIdx + 1] : null;
 if (resumedSession && fs.existsSync(path.join(__dirname, 'sessions-expired'))) {
+  console.log(JSON.stringify({ type: 'stream_event', event: { type: 'content_block_delta', delta: { type: 'text_delta', text: 'stale-partial ' } } }));
+  console.log(JSON.stringify({ type: 'result', subtype: 'error_during_execution', is_error: true, result: 'stale-error', duration_ms: 0, session_id: resumedSession, errors: ['No conversation found with session ID: ' + resumedSession], startup_failure_reason: 'resume_target_not_found' }));
   console.error('No conversation found with session ID: ' + resumedSession);
-  console.log(JSON.stringify({ type: 'result', subtype: 'error_during_execution', is_error: true, duration_ms: 0, session_id: resumedSession, errors: ['No conversation found with session ID: ' + resumedSession], startup_failure_reason: 'resume_target_not_found' }));
   process.exitCode = 1;
   return;
 }
@@ -84,7 +95,7 @@ if (prompt.includes('__SLEEP__')) {
   return;
 }
 
-const targetMatch = prompt.match(/Lưu bản mới lần này thành: ([^\\s]+)\\/(v\\d+)\\./);
+const targetMatch = (prompt + '\\n' + systemPrompt).match(/Lưu bản mới lần này thành: ([^\\s]+)\\/(v\\d+)\\./);
 const relDir = targetMatch ? targetMatch[1] : null;
 const nextVer = targetMatch ? targetMatch[2] : 'v1';
 
@@ -115,11 +126,13 @@ if (args[0] === 'app-server') {
   ] } }));
   console.log(JSON.stringify({ id: 3, result: { config: {} } }));
   console.log(JSON.stringify({ id: 4, result: { account: null, requiresOpenaiAuth: true } }));
+  console.log(JSON.stringify({ id: 5, error: { code: -32600, message: 'codex account authentication required to read rate limits' } }));
   return;
 }
 if (args.includes('-a')) { console.error("error: unexpected argument '-a' found"); process.exit(2); }
 const prompt = args[args.length - 1] || '';
-const targetMatch = prompt.match(/Lưu bản mới lần này thành: ([^\\s]+)\\/(v\\d+)\\./);
+fs.writeFileSync(path.join(__dirname, 'last-codex-args.json'), JSON.stringify(args));
+const targetMatch = args.join('\\n').match(/Lưu bản mới lần này thành: ([^\\s]+)\\/(v\\d+)\\./);
 const relDir = targetMatch ? targetMatch[1] : null;
 const nextVer = targetMatch ? targetMatch[2] : 'v1';
 
@@ -139,6 +152,7 @@ console.log(JSON.stringify({ type: 'turn.completed', usage: { input_tokens: 10, 
     env: {
       ...process.env,
       ASSETS_DIR: dir,
+      CLAUDE_CONFIG_DIR: path.join(dir, '.claude-config'),
       HOST: '127.0.0.1',
       PORT: '0',
       STUDIO_CLAUDE_BIN: mockClaude,
@@ -190,15 +204,33 @@ test('buildTurnPrompt trỏ tới docs/ai-workflow.md và asset.json, không nh�
     nextVersion: 'v1',
     baseVersion: null,
     isInitial: true,
-    isBranchedFromUndo: false,
     historySummary: '',
-    assetsDirRel: 'assets',
+    rootDirRel: '..',
   });
 
   assert.match(prompt, /docs\/ai-workflow\.md/);
   assert.match(prompt, /assets\/khien-go\/asset\.json/);
   assert.match(prompt, /Từ chối ngắn gọn mọi yêu cầu ngoài phạm vi/);
   assert.doesNotMatch(prompt, /```json/);
+});
+
+test('buildSpawnSpec tách prompt bắt đầu bằng "-" bằng "--" và escape effort an toàn cho Codex', () => {
+  const dashPrompt = '- Đổi màu sang đỏ\n- Thêm viền vàng';
+
+  const claudeSpec = buildSpawnSpec('claude', '/bin/claude', dashPrompt, 'sess-1', 'opus', 'high', 'code-svg', ['../docs'], 'sys');
+  const claudeSep = claudeSpec.args.indexOf('--');
+  assert.ok(claudeSep > 0);
+  assert.equal(claudeSpec.args[claudeSep + 1], dashPrompt);
+
+  const codexNew = buildSpawnSpec('codex', '/bin/codex', dashPrompt, null, 'gpt-5', 'high"injected', 'code-svg', [], 'sys');
+  const codexSep = codexNew.args.indexOf('--');
+  assert.ok(codexSep > 0);
+  assert.equal(codexNew.args[codexSep + 1], dashPrompt);
+  assert.ok(codexNew.args.includes('model_reasoning_effort="high\\"injected"'));
+
+  const codexResume = buildSpawnSpec('codex', '/bin/codex', dashPrompt, 'thread-1', '', 'medium', 'code-svg', [], '');
+  const resumeIdx = codexResume.args.indexOf('resume');
+  assert.deepEqual(codexResume.args.slice(resumeIdx), ['resume', '--', 'thread-1', dashPrompt]);
 });
 
 test('getClaudeAllowedTools siết quyền Bash theo từng method', () => {
@@ -290,7 +322,6 @@ test('parseProviderLine xử lý đúng stream JSON của Claude, Codex và Anti
     [
       { kind: 'session', sessionId: 'c1' },
       { kind: 'delta', text: 'Đang vẽ' },
-      { kind: 'tool', name: 'write_file', detail: 'v1.svg' },
     ]
   );
 });
@@ -322,6 +353,125 @@ test('GET /api/providers trả về đủ 3 subscription provider và trạng th
   ]);
 
   assert.ok(agy.models.some((m) => m.value === 'gemini-helium'));
+});
+
+test('API usage: đọc hạn mức gói từ CLI, báo chưa đăng nhập hoặc chưa cài', async () => {
+  const claude = await api('GET', '/api/usage?provider=claude');
+  assert.equal(claude.status, 200);
+  assert.equal(claude.data.signedIn, true);
+  assert.equal(claude.data.plan, 'max');
+  assert.deepEqual(claude.data.limits, [
+    { label: '5 giờ', percent: 12, resetsAt: '2030-01-01T05:00:00.000Z' },
+    { label: 'Tuần', percent: 81, resetsAt: '2030-01-03T00:00:00.000Z' },
+  ]);
+
+  const codex = await api('GET', '/api/usage?provider=codex');
+  assert.equal(codex.data.signedIn, false);
+  assert.equal(codex.data.limits, null);
+
+  const agy = await api('GET', '/api/usage?provider=antigravity');
+  assert.equal(agy.data.available, false);
+
+  assert.equal((await api('GET', '/api/usage?provider=foo')).status, 400);
+});
+
+test('dọn session Claude: xóa file của đúng ID, bỏ qua ID không an toàn', async () => {
+  const configDir = fs.mkdtempSync(path.join(os.tmpdir(), 'studio-claude-config-'));
+  const prevConfig = process.env.CLAUDE_CONFIG_DIR;
+  process.env.CLAUDE_CONFIG_DIR = configDir;
+  try {
+    const project = path.join(configDir, 'projects', '-x-assets');
+    fs.mkdirSync(path.join(project, 'sess-aaaa1111'), { recursive: true });
+    fs.writeFileSync(path.join(project, 'sess-aaaa1111.jsonl'), '{}');
+    fs.writeFileSync(path.join(project, 'sess-keep2222.jsonl'), '{}');
+    fs.mkdirSync(path.join(configDir, 'file-history', 'sess-aaaa1111'), { recursive: true });
+
+    await deleteProviderSession({ providerId: 'claude', sessionId: 'sess-aaaa1111' });
+    await deleteProviderSession({ providerId: 'claude', sessionId: '../projects' });
+
+    assert.ok(!fs.existsSync(path.join(project, 'sess-aaaa1111.jsonl')));
+    assert.ok(!fs.existsSync(path.join(project, 'sess-aaaa1111')));
+    assert.ok(!fs.existsSync(path.join(configDir, 'file-history', 'sess-aaaa1111')));
+    assert.ok(fs.existsSync(path.join(project, 'sess-keep2222.jsonl')));
+    assert.ok(fs.existsSync(path.join(configDir, 'projects')));
+  } finally {
+    if (prevConfig === undefined) delete process.env.CLAUDE_CONFIG_DIR;
+    else process.env.CLAUDE_CONFIG_DIR = prevConfig;
+    fs.rmSync(configDir, { recursive: true, force: true });
+  }
+
+  assert.deepEqual(
+    collectSessions([
+      { provider: 'claude', sessionId: 's-1' },
+      { provider: 'claude', sessionId: 's-1' },
+      { provider: 'codex', sessionId: 't-9' },
+      { provider: 'claude', sessionId: null },
+    ]),
+    [{ providerId: 'claude', sessionId: 's-1' }, { providerId: 'codex', sessionId: 't-9' }]
+  );
+});
+
+test('parse usage của từng CLI', () => {
+  assert.deepEqual(
+    parseCodexUsage({ rateLimits: { planType: 'plus', primary: { usedPercent: 40, windowDurationMins: 10080, resetsAt: 1893456000 }, secondary: { usedPercent: 7.6, windowDurationMins: 300, resetsAt: null } } }),
+    { plan: 'plus', limits: [
+      { label: '5 giờ', percent: 8, resetsAt: null },
+      { label: 'Tuần', percent: 40, resetsAt: '2030-01-01T00:00:00.000Z' },
+    ] }
+  );
+  assert.deepEqual(
+    parseClaudeUsage({ subscription_type: 'pro', rate_limits: { five_hour: { utilization: 3 }, seven_day: { utilization: 79, resets_at: '2030-01-01T00:00:00Z' } } }).limits,
+    [
+      { label: '5 giờ', percent: 3, resetsAt: null },
+      { label: 'Tuần', percent: 79, resetsAt: '2030-01-01T00:00:00.000Z' },
+    ]
+  );
+  assert.deepEqual(
+    parseAgyUsage(JSON.stringify({ quota_info: { buckets: [{ display_name: 'Gemini Pro', remaining_fraction: 0.25, reset_time: '2030-01-01T00:00:00Z' }, { display_name: 'Rỗng', remaining_fraction: '' }] } })).limits,
+    [{ label: 'Gemini Pro', percent: 75, resetsAt: '2030-01-01T00:00:00.000Z' }]
+  );
+  assert.equal(parseAgyUsage(''), null);
+  assert.equal(parseCodexUsage({}), null);
+});
+
+test('usage cache: không ghi đè dữ liệu cũ sau invalidateUsage và không cache lỗi chưa đăng nhập', async () => {
+  const counterFile = path.join(binDir, 'usage-count.txt');
+  const slowUsageCli = writeMockCli(
+    'slow-claude-usage',
+    `
+const fs = require('node:fs');
+const countFile = ${JSON.stringify(counterFile)};
+const n = fs.existsSync(countFile) ? Number(fs.readFileSync(countFile, 'utf-8')) + 1 : 1;
+fs.writeFileSync(countFile, String(n));
+const delay = n === 1 ? 180 : 10;
+setTimeout(() => {
+  if (n === 1) {
+    console.log(JSON.stringify({ type: 'control_response', response: { subtype: 'success', request_id: 'usage', response: { subscription_type: 'pro', rate_limits: { limits: [{ kind: 'session', percent: 10 }] } } } }));
+  } else if (n === 2) {
+    console.log(JSON.stringify({ type: 'control_response', response: { subtype: 'error', request_id: 'usage', error: 'Please log in' } }));
+  } else {
+    console.log(JSON.stringify({ type: 'control_response', response: { subtype: 'success', request_id: 'usage', response: { subscription_type: 'pro', rate_limits: { limits: [{ kind: 'session', percent: 55 }] } } } }));
+  }
+}, delay);
+`
+  );
+
+  // Lần 1 đang chạy thì bị invalidate → kết quả lần 1 không được ghi đè cache cho lần gọi sau
+  const p1 = getUsage('claude', slowUsageCli, dir);
+  await new Promise((r) => setTimeout(r, 40));
+  invalidateUsage('claude');
+  const r1 = await p1;
+  assert.equal(r1.limits[0].percent, 10);
+
+  // Lần 2 trả chưa đăng nhập → không bị cache 60s
+  const r2 = await getUsage('claude', slowUsageCli, dir);
+  assert.equal(r2.signedIn, false);
+  assert.equal(r2.limits, null);
+
+  // Lần 3 gọi ngay lập tức vẫn hỏi lại CLI và lấy được 55%
+  const r3 = await getUsage('claude', slowUsageCli, dir);
+  assert.equal(r3.signedIn, true);
+  assert.equal(r3.limits[0].percent, 55);
 });
 
 test('danh mục model: chọn đúng mặc định, gộp biến thể effort của agy, trả null khi CLI không có dữ liệu', () => {
@@ -372,12 +522,12 @@ test('luồng đầy đủ: v1 → v2 → v3 → Undo về v1 (thùng rác) → 
   assert.equal(afterT1.conversation.activeVersion, 'v1');
   assert.equal(afterT1.conversation.turns[0].resolvedModel, 'opus');
   assert.equal(afterT1.conversation.turns[0].effort, 'high');
-  assert.equal(afterT1.conversation.totalUsage.totalTokens, 1500);
-  assert.ok(afterT1.conversation.storagePath.endsWith(`${id}/conversation.json`));
-  assert.ok(afterT1.conversation.workspaceDir);
   // Claude chạy trong thư mục assets nên session được CLI lưu theo thư mục đó
   assert.ok(afterT1.conversation.turns[0].assistantText.includes(`[cwd:${fs.realpathSync(dir)}]`));
-  assert.equal(fs.realpathSync(afterT1.conversation.workspaceDir), fs.realpathSync(dir));
+  assert.equal(afterT1.conversation.turns[0].usage.totalTokens, 1500);
+  const firstArgs = JSON.parse(fs.readFileSync(path.join(binDir, 'last-claude-args.json'), 'utf-8'));
+  assert.match(firstArgs[firstArgs.indexOf('--') + 1], /Quy tắc bắt buộc/);
+  assert.ok(!firstArgs.includes('--append-system-prompt'));
   assert.match(afterT1.conversation.turns[0].assistantText, /Đã tạo v1 \(fresh\) \[effort:high\]/);
 
   // Lượt 2: chỉnh sửa liên tiếp → tự resume session lượt 1, tạo v2
@@ -389,6 +539,11 @@ test('luồng đầy đủ: v1 → v2 → v3 → Undo về v1 (thùng rác) → 
   const afterT2 = await waitForTurnDone(id);
   assert.deepEqual(afterT2.asset.versions.map((v) => v.version), ['v1', 'v2']);
   assert.match(afterT2.conversation.turns[1].assistantText, /resumed:claude-sess-v1/);
+  // Lượt chỉnh sửa: tin nhắn đúng bằng chữ người dùng gõ (sau "--"), quy tắc đi qua system prompt
+  const editArgs = JSON.parse(fs.readFileSync(path.join(binDir, 'last-claude-args.json'), 'utf-8'));
+  assert.equal(editArgs[editArgs.indexOf('--') + 1], 'Đổi viền dày hơn');
+  assert.match(editArgs[editArgs.indexOf('--append-system-prompt') + 1], /Lưu bản mới lần này thành: [^\s]+\/v2\./);
+  for (const dir of editArgs.filter((_, i) => editArgs[i - 1] === '--add-dir')) assert.ok(!path.isAbsolute(dir));
 
   // Lượt 3: tạo v3
   const t3 = await api('POST', `/api/assets/${id}/turns`, {
@@ -400,11 +555,26 @@ test('luồng đầy đủ: v1 → v2 → v3 → Undo về v1 (thùng rác) → 
   assert.deepEqual(afterT3.asset.versions.map((v) => v.version), ['v1', 'v2', 'v3']);
 
   // Undo về v1 với mode='trash': v2 và v3 chuyển vào assets/.trash/, chỉ còn v1
+  // Giả lập file session của lượt bị Undo (kể cả session cũ đã nằm trong removedTurns)
+  const claudeProj = path.join(dir, '.claude-config', 'projects', '-tmp');
+  fs.mkdirSync(claudeProj, { recursive: true });
+  const convPath = path.join(dir, id, 'conversation.json');
+  const convRaw = JSON.parse(fs.readFileSync(convPath, 'utf-8'));
+  convRaw.turns[1].sessionId = 'claude-removed-turn2';
+  fs.writeFileSync(convPath, JSON.stringify(convRaw, null, 2));
+  fs.writeFileSync(path.join(claudeProj, 'claude-sess-v1.jsonl'), '{}');
+  fs.writeFileSync(path.join(claudeProj, 'claude-removed-turn2.jsonl'), '{}');
+
   const undoneTrash = await api('POST', `/api/assets/${id}/undo`, {
     targetTurnId: turn1Id,
     mode: 'trash',
   });
   assert.equal(undoneTrash.status, 200);
+  // Chờ setTimeout(..., 0) dọn session hoàn tất
+  await new Promise((r) => setTimeout(r, 80));
+  // v1 được giữ lại nên session của nó còn nguyên; session chỉ thuộc lượt bị Undo thì bị xóa
+  assert.ok(fs.existsSync(path.join(claudeProj, 'claude-sess-v1.jsonl')));
+  assert.ok(!fs.existsSync(path.join(claudeProj, 'claude-removed-turn2.jsonl')));
   assert.deepEqual(undoneTrash.data.removedVersions, ['v2', 'v3']);
   assert.equal(undoneTrash.data.conversation.activeVersion, 'v1');
   assert.deepEqual(undoneTrash.data.asset.versions.map((v) => v.version), ['v1']);
@@ -447,6 +617,35 @@ test('luồng đầy đủ: v1 → v2 → v3 → Undo về v1 (thùng rác) → 
   const afterCodex = await waitForTurnDone(id);
   assert.deepEqual(afterCodex.asset.versions.map((v) => v.version), ['v1', 'v2']);
   assert.equal(afterCodex.conversation.turns[1].assistantText, 'Codex đã xuất v2');
+  const codexArgs = JSON.parse(fs.readFileSync(path.join(binDir, 'last-codex-args.json'), 'utf-8'));
+  assert.equal(codexArgs[codexArgs.length - 1], 'Đổi màu nền sang xanh ngọc');
+  assert.ok(codexArgs.some((a) => a.startsWith('developer_instructions=') && a.includes(`thành: ${id}/v2.`)));
+});
+
+test('Undo lượt của provider khác không đụng tới session Claude của lượt được giữ lại', async () => {
+  const created = await api('POST', '/api/assets', { title: 'Khiên giữ', prompt: 'Khiên gỗ', provider: 'claude' });
+  const id = created.data.id;
+  await api('POST', `/api/assets/${id}/turns`, { prompt: 'Khiên gỗ', provider: 'claude', isInitial: true });
+  await waitForTurnDone(id);
+  const claudeProj = path.join(dir, '.claude-config', 'projects', '-tmp');
+  fs.mkdirSync(claudeProj, { recursive: true });
+  const sessionFile = path.join(claudeProj, 'claude-sess-v1.jsonl');
+  fs.writeFileSync(sessionFile, '{}');
+
+  await api('POST', `/api/assets/${id}/turns`, { prompt: 'Đổi màu', provider: 'codex' });
+  await waitForTurnDone(id);
+  await api('POST', `/api/assets/${id}/undo`, { mode: 'delete' });
+  await new Promise((r) => setTimeout(r, 80));
+  assert.ok(fs.existsSync(sessionFile));
+
+  await api('POST', `/api/assets/${id}/turns`, { prompt: 'Thêm viền', provider: 'claude' });
+  const after = await waitForTurnDone(id);
+  assert.match(after.conversation.turns[1].assistantText, /resumed:claude-sess-v1/);
+
+  // Xóa asset thì session đi theo
+  await api('DELETE', `/api/assets/${id}`);
+  await new Promise((r) => setTimeout(r, 80));
+  assert.ok(!fs.existsSync(sessionFile));
 });
 
 test('session Claude không còn trên máy: tự chạy lại bằng session mới trong cùng lượt', async () => {
@@ -454,7 +653,7 @@ test('session Claude không còn trên máy: tự chạy lại bằng session m�
   const id = created.data.id;
   await api('POST', `/api/assets/${id}/turns`, { prompt: 'Khiên gỗ', provider: 'claude', isInitial: true });
   const first = await waitForTurnDone(id);
-  assert.equal(first.conversation.sessions.claude, 'claude-sess-v1');
+  assert.equal(first.conversation.turns[0].sessionId, 'claude-sess-v1');
 
   const marker = path.join(binDir, 'sessions-expired');
   fs.writeFileSync(marker, '');
@@ -467,8 +666,8 @@ test('session Claude không còn trên máy: tự chạy lại bằng session m�
     assert.equal(turn.error, null);
     assert.equal(turn.producedVersion, 'v2');
     assert.match(turn.assistantText, /\(fresh\)/);
+    assert.doesNotMatch(turn.assistantText, /stale-partial/);
     assert.equal(turn.sessionId, 'claude-sess-v2');
-    assert.equal(conversation.sessions.claude, 'claude-sess-v2');
   } finally {
     fs.rmSync(marker);
   }

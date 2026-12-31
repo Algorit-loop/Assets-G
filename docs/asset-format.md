@@ -2,7 +2,7 @@
 
 Mỗi asset nằm ở `assets/<id>/`, gồm:
 - `asset.json`: thông số asset và danh sách phiên bản (do server tự cập nhật khi AI xuất file ảnh mới).
-- `conversation.json`: lịch sử hội thoại tương tác với AI, nhánh đang active (cho Undo/khôi phục) và session ID của từng provider.
+- `conversation.json`: lịch sử hội thoại tương tác với AI, kèm session ID của CLI ở từng lượt.
 - Các bản vẽ `v1.svg`, `v2.png`... và script tạo ra bản vẽ nếu có (`v1.py`, `v2.mjs`, cùng số với bản vẽ).
 
 ## `asset.json`
@@ -34,16 +34,11 @@ Mỗi asset nằm ở `assets/<id>/`, gồm:
 ```json
 {
   "provider": "claude",
-  "activeTurnId": "turn-1766976300000",
-  "sessions": {
-    "claude": "sess_...",
-    "codex": null,
-    "antigravity": null
-  },
+  "model": "sonnet",
+  "effort": "low",
   "turns": [
     {
       "id": "turn-1766976300000",
-      "parentTurnId": null,
       "provider": "claude",
       "isInitial": true,
       "prompt": "Khiên gỗ tròn, viền sắt, nền trong suốt",
@@ -52,7 +47,6 @@ Mỗi asset nằm ở `assets/<id>/`, gồm:
       "producedVersion": "v1",
       "status": "done",
       "assistantText": "Đã tạo v1.svg...",
-      "tools": [{ "name": "Write", "detail": "assets/khien-go/v1.svg" }],
       "sessionId": "sess_...",
       "error": null,
       "createdAt": "2026-12-29T02:45:00.000Z",
@@ -62,8 +56,8 @@ Mỗi asset nằm ở `assets/<id>/`, gồm:
 }
 ```
 
-- `turns` lưu các lượt trên nhánh hội thoại hiện tại (khi người dùng Undo, các lượt sau mốc Undo bị cắt và file ảnh tương ứng được xóa hẳn hoặc chuyển vào `assets/.trash/` tùy lựa chọn).
-- `activeTurnId` trỏ tới lượt hiện tại trên nhánh đang làm việc; lần ngược theo `parentTurnId` sẽ ra chuỗi hội thoại đang hiển thị.
+- `turns` là danh sách lượt theo thứ tự thời gian, lượt cuối là lượt hiện tại (khi người dùng Undo, các lượt sau mốc Undo bị cắt và file ảnh tương ứng được xóa hẳn hoặc chuyển vào `assets/.trash/` tùy lựa chọn).
+- `sessionId` là session của CLI đã chạy lượt đó. Lượt sau đi tiếp session của lượt ngay trước nếu cùng provider; `sessionClosed: true` nghĩa là session đó còn chứa các bước đã Undo nên không đi tiếp nữa.
 
 ## Giá trị hợp lệ
 
@@ -78,7 +72,7 @@ Server từ chối (`400`) giá trị ngoài các danh sách trên khi tạo ho�
 ## Lưu ý
 
 - Asset cũ còn trường thừa (như `status`, `feedback` từ phiên bản trước) vẫn đọc bình thường; server bỏ qua trên giao diện và giữ nguyên trường riêng khi lưu.
-- Trong workspace tương tác, phiên bản đang làm việc bám theo `activeTurnId` trong `conversation.json` (khi Undo sẽ quay về bản cũ nhưng không xóa bản sau).
+- Trong workspace tương tác, phiên bản đang làm việc là bản của lượt cuối có tạo ảnh trong `conversation.json`; khi Undo, các lượt sau mốc Undo bị cắt và file ảnh tương ứng được đưa vào `assets/.trash/` hoặc xóa vĩnh viễn tùy lựa chọn.
 - `file` chỉ ghi tên file (ví dụ `v1.svg`). Nếu ghi kèm `assets/<id>/v1.svg`, server tự chuẩn hóa khi tạo URL.
 - `id` là tên thư mục. Nếu ghi khác, server dùng tên thư mục và sửa lại ở lần lưu sau.
 

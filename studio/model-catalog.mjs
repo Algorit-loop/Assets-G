@@ -195,7 +195,7 @@ export function parseAgyCatalog(stdout) {
 }
 
 // Chạy CLI, gửi `input`, gọi onLine cho từng dòng stdout; kết thúc khi onLine trả true, CLI thoát hoặc hết giờ.
-function runProbe(binPath, args, { cwd, input = [], onLine = () => false }) {
+export function runProbe(binPath, args, { cwd, input = [], onLine = () => false }) {
   return new Promise((resolve) => {
     let stdout = '';
     let stderr = '';
@@ -211,7 +211,22 @@ function runProbe(binPath, args, { cwd, input = [], onLine = () => false }) {
       if (settled) return;
       settled = true;
       clearTimeout(timer);
-      child.kill();
+      if (pending.trim()) {
+        onLine(pending);
+        pending = '';
+      }
+      try {
+        child.kill('SIGTERM');
+      } catch {
+        // ignore
+      }
+      setTimeout(() => {
+        try {
+          child.kill('SIGKILL');
+        } catch {
+          // ignore
+        }
+      }, 1500).unref();
       resolve({ stdout, stderr });
     };
     const timer = setTimeout(finish, PROBE_TIMEOUT_MS);
@@ -238,7 +253,7 @@ function runProbe(binPath, args, { cwd, input = [], onLine = () => false }) {
   });
 }
 
-function parseJson(line) {
+export function parseJson(line) {
   try {
     return JSON.parse(line);
   } catch {

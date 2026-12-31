@@ -141,26 +141,22 @@ export function getProviderMeta(id) {
   return PROVIDERS.find((p) => p.id === id) || null;
 }
 
-export function buildTurnPrompt({
+// Quy tắc và thông tin phiên bản của một lượt, không gồm yêu cầu của người dùng
+export function buildTurnContext({
   asset,
-  userPrompt,
   nextVersion,
   baseVersion,
-  isInitial,
-  isBranchedFromUndo,
   historySummary,
-  assetsDirRel,
-  rootDirRel = '',
+  rootDirRel,
 }) {
-  const root = rootDirRel ? `${rootDirRel}/` : '';
   const lines = [
     `Bạn đang làm việc trực tiếp trong 2D Asset Studio cho asset "${asset.title}" (${asset.id}).`,
     ``,
     `Quy tắc bắt buộc:`,
-    `- Đọc và tuân theo quy tắc tạo ảnh tại: ${root}docs/ai-workflow.md (và ${root}.agents/skills/ nếu style là pixel-16bit).`,
+    `- Đọc và tuân theo quy tắc tạo ảnh tại: ${rootDirRel}/docs/ai-workflow.md (và ${rootDirRel}/.agents/skills/ nếu style là pixel-16bit).`,
     `- Đọc cấu hình cố định (category, style, method, size, prompt) từ ${asset.specPath}. Chỉ đọc, KHÔNG tự sửa file này.`,
     `- CHỈ xử lý yêu cầu liên quan đến tạo/chỉnh sửa asset 2D này. Từ chối ngắn gọn mọi yêu cầu ngoài phạm vi (giải toán, hỏi đáp ngoài lề, truy cập hệ thống, xóa/sửa file ngoài ${asset.folderPath}/).`,
-    `- Phạm vi độc lập: CHỈ đọc/ghi trong thư mục ${asset.folderPath}/ (cùng ${root}docs/ai-workflow.md và ${root}.agents/skills/ khi cần). KHÔNG liệt kê hay đọc các thư mục asset khác trong ${assetsDirRel}/.`,
+    `- Phạm vi độc lập: CHỈ đọc/ghi trong thư mục ${asset.folderPath}/ (cùng ${rootDirRel}/docs/ai-workflow.md và ${rootDirRel}/.agents/skills/ khi cần). KHÔNG liệt kê hay đọc các thư mục asset khác cùng cấp.`,
     `- KHÔNG ghi đè, đổi tên hay xóa bất kỳ bản vẽ hoặc script cũ nào.`,
     `- Lưu bản mới lần này thành: ${asset.folderPath}/${nextVersion}.<đuôi> (đúng theo method "${asset.method}"; nếu sinh từ script thì lưu kèm ${asset.folderPath}/${nextVersion}.py hoặc ${nextVersion}.mjs).`,
   ];
@@ -169,9 +165,7 @@ export function buildTurnPrompt({
     lines.push(
       ``,
       `Phiên bản gốc cần chỉnh sửa: ${baseVersion} (trong ${asset.folderPath}/).`,
-      isBranchedFromUndo
-        ? `Lưu ý quan trọng: Người dùng vừa Undo về bản ${baseVersion}. Hãy dựa trực tiếp vào ${baseVersion} (và script ${baseVersion}.* nếu có), bỏ qua mọi phiên bản tạo sau đó, rồi xuất ra bản mới ${nextVersion}.`
-        : `Hãy đọc bản ${baseVersion} (và script ${baseVersion}.* nếu có) làm nền để chỉnh sửa, rồi xuất ra bản mới ${nextVersion}.`
+      `Hãy đọc bản ${baseVersion} (và script ${baseVersion}.* nếu có) làm nền để chỉnh sửa, rồi xuất ra bản mới ${nextVersion}.`
     );
   }
 
@@ -181,25 +175,21 @@ export function buildTurnPrompt({
 
   lines.push(
     ``,
-    isInitial
-      ? `Yêu cầu lần đầu: Hãy tạo phiên bản ${nextVersion} bám sát thông số và mô tả trong ${asset.specPath}.${userPrompt && userPrompt !== asset.prompt ? `\nGhi chú thêm: ${userPrompt}` : ''}`
-      : `Yêu cầu chỉnh sửa của người dùng:\n${userPrompt}`,
-    ``,
-    `Trả lời ngắn gọn bằng tiếng Việt về những gì bạn đã tạo/chỉnh sửa sau khi hoàn tất.`
+    `Sau khi hoàn tất, trả lời ngắn gọn bằng tiếng Việt về những gì đã tạo/chỉnh sửa, viết cho người không rành kỹ thuật: chỉ mô tả kết quả nhìn thấy được (hình dáng, màu sắc, chi tiết). Không nêu đường dẫn file, tên file, lệnh, định dạng file, lỗi hay cách xử lý nội bộ.`
   );
-
   return lines.join('\n');
 }
 
-function summarizeToolInput(name, input) {
-  if (!input || typeof input !== 'object') return '';
-  if (typeof input.file_path === 'string') return input.file_path;
-  if (typeof input.path === 'string') return input.path;
-  if (typeof input.command === 'string') {
-    return input.command.length > 90 ? `${input.command.slice(0, 90)}…` : input.command;
-  }
-  if (typeof input.pattern === 'string') return input.pattern;
-  return '';
+// Template đầy đủ: quy tắc kèm yêu cầu trong cùng một tin nhắn
+export function buildTurnPrompt({ asset, userPrompt, nextVersion, isInitial, ...rest }) {
+  const lines = [
+    buildTurnContext({ asset, nextVersion, ...rest }),
+    ``,
+    isInitial
+      ? `Yêu cầu lần đầu: Hãy tạo phiên bản ${nextVersion} bám sát thông số và mô tả trong ${asset.specPath}.${userPrompt && userPrompt !== asset.prompt ? `\nGhi chú thêm: ${userPrompt}` : ''}`
+      : `Yêu cầu chỉnh sửa của người dùng:\n${userPrompt}`,
+  ];
+  return lines.join('\n');
 }
 
 export function getClaudeAllowedTools(method) {
@@ -209,14 +199,13 @@ export function getClaudeAllowedTools(method) {
   return 'Read,Write,Edit';
 }
 
-function buildSpawnSpec(providerId, binPath, prompt, sessionId, model, effort, method, extraDirs = []) {
+export function buildSpawnSpec(providerId, binPath, prompt, sessionId, model, effort, method, extraDirs = [], systemPrompt = '') {
   const cleanModel = typeof model === 'string' ? model.trim() : '';
   const cleanEffort = typeof effort === 'string' ? effort.trim() : '';
 
   if (providerId === 'claude') {
     const args = [
       '-p',
-      prompt,
       '--output-format',
       'stream-json',
       '--verbose',
@@ -229,6 +218,9 @@ function buildSpawnSpec(providerId, binPath, prompt, sessionId, model, effort, m
     for (const dir of extraDirs) {
       args.push('--add-dir', dir);
     }
+    if (systemPrompt) {
+      args.push('--append-system-prompt', systemPrompt);
+    }
     if (cleanModel) {
       args.push('--model', cleanModel);
     }
@@ -238,27 +230,33 @@ function buildSpawnSpec(providerId, binPath, prompt, sessionId, model, effort, m
     if (sessionId) {
       args.push('--resume', sessionId);
     }
+    // Ngăn prompt bắt đầu bằng "-" (vd. danh sách gạch đầu dòng) bị hiểu nhầm là cờ CLI
+    args.push('--', prompt);
     return { cmd: binPath, args };
   }
 
   if (providerId === 'codex') {
     const args = ['exec', '--json', '--sandbox', 'workspace-write', '-c', 'approval_policy="never"'];
+    if (systemPrompt) {
+      // Chuỗi JSON cũng là chuỗi TOML hợp lệ
+      args.push('-c', `developer_instructions=${JSON.stringify(systemPrompt)}`);
+    }
     if (cleanModel) {
       args.push('-m', cleanModel);
     }
     if (cleanEffort) {
-      args.push('-c', `model_reasoning_effort="${cleanEffort}"`);
+      args.push('-c', `model_reasoning_effort=${JSON.stringify(cleanEffort)}`);
     }
     if (sessionId) {
-      args.push('resume', sessionId, prompt);
+      args.push('resume', '--', sessionId, prompt);
     } else {
-      args.push(prompt);
+      args.push('--', prompt);
     }
     return { cmd: binPath, args };
   }
 
   if (providerId === 'antigravity') {
-    const args = [];
+    const args = extraDirs.flatMap((dir) => ['--add-dir', dir]);
     if (cleanModel) {
       args.push('--model', cleanModel);
     }
@@ -295,7 +293,7 @@ function normalizeUsage(raw) {
 }
 
 // Parse một dòng NDJSON từ 3 CLI về danh sách event thống nhất:
-// { kind: 'session', sessionId } | { kind: 'session_missing' } | { kind: 'model', model } | { kind: 'usage', usage, durationMs } | { kind: 'delta', text } | { kind: 'assistant_block', text } | { kind: 'final', text } | { kind: 'tool', name, detail } | { kind: 'error', message }
+// { kind: 'session', sessionId } | { kind: 'session_missing' } | { kind: 'model', model } | { kind: 'usage', usage, durationMs } | { kind: 'delta', text } | { kind: 'assistant_block', text } | { kind: 'final', text } | { kind: 'error', message }
 export function parseProviderLine(providerId, line) {
   const trimmed = line.trim();
   if (!trimmed) return [];
@@ -336,13 +334,7 @@ export function parseProviderLine(providerId, line) {
       }
       const textParts = [];
       for (const block of obj.message.content) {
-        if (block?.type === 'tool_use') {
-          events.push({
-            kind: 'tool',
-            name: block.name || 'Tool',
-            detail: summarizeToolInput(block.name, block.input),
-          });
-        } else if (block?.type === 'text' && typeof block.text === 'string') {
+        if (block?.type === 'text' && typeof block.text === 'string') {
           textParts.push(block.text);
         }
       }
@@ -370,27 +362,9 @@ export function parseProviderLine(providerId, line) {
       if (typeof obj.model === 'string' && obj.model) {
         events.push({ kind: 'model', model: obj.model });
       }
-    } else if (obj.type === 'item.started' && obj.item) {
-      if (obj.item.type === 'command_execution') {
-        events.push({
-          kind: 'tool',
-          name: 'Command',
-          detail: String(obj.item.command || '').slice(0, 100),
-        });
-      } else if (obj.item.type === 'file_change') {
-        const paths = Array.isArray(obj.item.changes)
-          ? obj.item.changes.map((c) => c.path).filter(Boolean).join(', ')
-          : obj.item.path || '';
-        events.push({ kind: 'tool', name: 'File', detail: paths });
-      }
     } else if (obj.type === 'item.completed' && obj.item) {
       if (obj.item.type === 'agent_message' && typeof obj.item.text === 'string') {
         events.push({ kind: 'final', text: obj.item.text });
-      } else if (obj.item.type === 'file_change') {
-        const paths = Array.isArray(obj.item.changes)
-          ? obj.item.changes.map((c) => c.path).filter(Boolean).join(', ')
-          : obj.item.path || '';
-        events.push({ kind: 'tool', name: 'File', detail: paths });
       }
     } else if (obj.type === 'turn.completed') {
       const usage = normalizeUsage(obj.usage);
@@ -416,11 +390,6 @@ export function parseProviderLine(providerId, line) {
     if (obj.event === 'step_update' && obj.step_update) {
       if (typeof obj.step_update.text_delta === 'string' && obj.step_update.text_delta) {
         events.push({ kind: 'delta', text: obj.step_update.text_delta });
-      }
-      if (obj.step_update.tool_name || obj.step_update.tool_call?.name) {
-        const name = obj.step_update.tool_name || obj.step_update.tool_call?.name;
-        const detail = summarizeToolInput(name, obj.step_update.tool_input || obj.step_update.tool_call?.input);
-        events.push({ kind: 'tool', name, detail });
       }
     } else if (obj.event === 'result' && obj.result) {
       const usage = normalizeUsage(obj.result.usage);
@@ -453,6 +422,7 @@ export function spawnProviderTurn({
   method,
   cwd,
   extraDirs = [],
+  systemPrompt = '',
   onEvent,
   onExit,
 }) {
@@ -463,7 +433,7 @@ export function spawnProviderTurn({
     throw new Error(`Chưa tìm thấy CLI "${meta.bin}" trên máy. ${meta.installHint}`);
   }
 
-  const { cmd, args } = buildSpawnSpec(providerId, binPath, prompt, sessionId, model, effort, method, extraDirs);
+  const { cmd, args } = buildSpawnSpec(providerId, binPath, prompt, sessionId, model, effort, method, extraDirs, systemPrompt);
   const needsShell = process.platform === 'win32' && /\.(cmd|bat)$/i.test(cmd);
   const child = spawn(cmd, args, {
     cwd,

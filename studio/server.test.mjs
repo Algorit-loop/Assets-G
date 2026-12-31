@@ -60,7 +60,7 @@ function slowRequest(method, url, body, action) {
 before(async () => {
   dir = fs.mkdtempSync(path.join(os.tmpdir(), 'studio-test-'));
   child = spawn(process.execPath, [SERVER], {
-    env: { ...process.env, ASSETS_DIR: dir, HOST: '127.0.0.1', PORT: '0' },
+    env: { ...process.env, ASSETS_DIR: dir, CLAUDE_CONFIG_DIR: path.join(dir, '.claude-config'), HOST: '127.0.0.1', PORT: '0' },
     stdio: ['ignore', 'pipe', 'inherit'],
   });
   base = await new Promise((resolve, reject) => {
@@ -81,7 +81,10 @@ after(() => {
 });
 
 beforeEach(() => {
-  for (const name of fs.readdirSync(dir)) fs.rmSync(path.join(dir, name), { recursive: true, force: true });
+  for (const name of fs.readdirSync(dir)) {
+    if (name === '.claude-config') continue;
+    fs.rmSync(path.join(dir, name), { recursive: true, force: true });
+  }
 });
 
 test('tạo asset với giá trị mặc định, trùng tên thì đổi id', async () => {
