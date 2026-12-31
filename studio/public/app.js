@@ -117,7 +117,6 @@ function renderGalleryMeta() {
   const runningCount = state.assets.filter((a) => a.running).length;
 
   els.galleryStats.innerHTML = `
-    <span class="stat-chip"><strong>${state.assets.length}</strong> asset</span>
     <span class="stat-chip"><strong>${totalVersions}</strong> phiên bản</span>
     ${runningCount > 0 ? `<span class="stat-chip is-live"><span class="pulse-dot" aria-hidden="true"></span><strong>${runningCount}</strong> đang tạo</span>` : ''}
   `;
@@ -140,7 +139,7 @@ function renderGalleryMeta() {
   els.assetCategoryFilter.classList.remove('hidden');
   const pills = [
     `<button type="button" role="tab" aria-selected="${state.assetCategoryFilter === 'all'}" class="cat-filter-pill ${state.assetCategoryFilter === 'all' ? 'active' : ''}" data-cat-filter="all">
-      Tất cả <span class="cat-filter-count">${state.assets.length}</span>
+      Tất cả
     </button>`,
     ...usedCats.map((c) => {
       const shortLabel = c.label.split(/ [(/]/)[0];

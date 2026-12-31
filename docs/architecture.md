@@ -52,8 +52,8 @@ Test tự chạy server riêng ở cổng trống với thư mục tạm và moc
 
 ## Hành vi giao diện cần giữ
 
-- **Không có trạng thái tĩnh (`status`) hay "yêu cầu sửa" (`feedback`):** danh sách chính chỉ có 2 tab **Asset của tôi** và **Mẫu tham khảo** (cùng ô tìm kiếm); chỉ hiển thị chỉ báo động `Đang tạo...` khi tiến trình AI thực sự đang chạy.
-- **Đường dẫn theo asset:** bấm vào một asset hoặc bấm **Tạo** sẽ chuyển sang `/asset/<id>` trên cùng tab trình duyệt (hỗ trợ Back/Forward, mở trực tiếp bằng link hoặc Ctrl/Cmd+Click để mở tab mới); bấm **← Danh sách** sẽ đưa URL về `/`.
+- **Không có trạng thái tĩnh (`status`) hay "yêu cầu sửa" (`feedback`):** danh sách chính chỉ có 2 tab **Asset của tôi** và **Mẫu tham khảo** (kèm ô tìm kiếm và bộ lọc theo loại); chỉ hiển thị chỉ báo động `Đang tạo...` khi tiến trình AI thực sự đang chạy.
+- **Đường dẫn theo asset:** bấm vào một asset hoặc bấm **Tạo** sẽ chuyển sang `/asset/<id>` trên cùng tab trình duyệt (hỗ trợ Back/Forward, mở trực tiếp bằng link hoặc Ctrl/Cmd+Click để mở tab mới); bấm **← Thư viện** sẽ đưa URL về `/`.
 - **Chỉ dùng subscription local, chọn model & effort chuẩn extension:** chọn giữa 3 provider (`Claude`, `Codex`, `Antigravity`) với danh sách model kèm version lấy trực tiếp từ CLI (có ô lọc / nhập model tùy chỉnh) và **Effort** theo đúng các mức model đó hỗ trợ. Nút chọn luôn hiện tên model và effort thật sẽ chạy, không ghi chung chung "Mặc định". CLI đi kèm extension trong editor được ưu tiên hơn bản trong `PATH` (ghi đè bằng `STUDIO_CLAUDE_BIN`, `STUDIO_CODEX_BIN`, `STUDIO_AGY_BIN`). Toàn bộ hộp chọn dùng Custom Popover nổi đồng bộ, không dùng `<select>` native. Không yêu cầu API key.
 - **Chân mỗi câu trả lời:** bên trái là model, effort và thời gian chạy; bên phải là token của lượt đó (in / out / cache).
 - **Thanh kéo chia đôi:** có thanh kéo ở giữa để điều chỉnh tỷ lệ Conversation ↔ Preview (lưu vào `localStorage`, nhấp đúp để đặt lại). Không hiển thị thông tin kỹ thuật (thư mục, file lưu, session ID) trên giao diện.

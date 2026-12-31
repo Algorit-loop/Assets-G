@@ -872,8 +872,7 @@ code {
 }
 
 /* Category Color Tints */
-.cat-tag,
-.cat-filter-pill[data-cat] .cat-filter-dot {
+.cat-tag {
   --cat-fg: var(--accent-bright);
   --cat-bg: var(--accent-soft);
 }
@@ -1898,8 +1897,7 @@ code {
 .composer-bar {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
+  align-items: flex-end;
   gap: 8px;
   padding: 6px 10px 10px 12px;
 }
@@ -2997,6 +2995,13 @@ code {
   .field-row,
   .provider-cards {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .topbar [data-usage-open] span,
+  .topbar #newAssetBtn span {
+    display: none;
   }
 }
 
